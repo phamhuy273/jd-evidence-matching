@@ -3,8 +3,8 @@
 import json
 from typing import NamedTuple
 
-from engine.application.evidence_intent import evidence_role, purpose_tags
-from engine.application.evidence_scope import JWT_APPLICATION_TAGS, technologies_for_signals
+from engine.application.evidence.evidence_intent import evidence_role, purpose_tags
+from engine.application.evidence.evidence_scope import JWT_APPLICATION_TAGS, technologies_for_signals
 
 
 def role_tags(chunk, signals):

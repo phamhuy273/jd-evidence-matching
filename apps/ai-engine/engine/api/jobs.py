@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, UploadFile, status
-from engine.application.evidence_scope import retrievable_skill_names
-from engine.application.extractor_identity import extractor_fingerprint
-from engine.application.jd_skills import filter_jd_skills
+from engine.application.evidence.evidence_scope import retrievable_skill_names
+from engine.application.jd.extractor_identity import extractor_fingerprint
+from engine.application.jd.jd_skills import filter_jd_skills
 from engine.contracts import ExtractSkillsRequest, ExtractSkillsData, FilterSkillsRequest, StandardResponse
 from engine.infrastructure.documents import MAX_DOCUMENT_BYTES, document_text
 from engine.infrastructure.gemini import extract_skill_scope_from_jd

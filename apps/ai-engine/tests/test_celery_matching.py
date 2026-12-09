@@ -7,7 +7,7 @@ from celery import Celery
 from celery.contrib.testing.worker import start_worker
 from kombu.exceptions import OperationalError
 
-from engine.application import tasks
+from engine.application.workflows import tasks
 
 
 def wait_for_status(task_id, expected_status, expected_percent):

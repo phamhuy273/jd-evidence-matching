@@ -1,9 +1,9 @@
 import pytest
 
-from engine.application.evidence_intent import evidence_intent
-from engine.application.evidence_selection import select_evidence
-from engine.application.evidence_signals import chunk_evidence_tags
-from engine.chunking.enterprise import enterprise_chunks
+from engine.application.evidence.evidence_intent import evidence_intent
+from engine.application.evidence.evidence_selection import select_evidence
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
+from engine.chunking.core.enterprise import enterprise_chunks
 from engine.infrastructure.purpose_query import Candidate
 
 

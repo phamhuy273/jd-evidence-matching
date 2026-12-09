@@ -127,7 +127,7 @@ services:
 
   ai-worker:
     build: *ai-build
-    command: ["celery", "-A", "engine.application.tasks:celery_app", "worker", "--loglevel=INFO", "--concurrency=1"]
+    command: ["celery", "-A", "engine.application.workflows.tasks:celery_app", "worker", "--loglevel=INFO", "--concurrency=1"]
     env_file: *ai-env-files
     environment: *ai-environment
     restart: always

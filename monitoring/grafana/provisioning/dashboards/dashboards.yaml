@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: JD Matching Dashboards
+    orgId: 1
+    folder: JD-GitHub Evidence Matching
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards

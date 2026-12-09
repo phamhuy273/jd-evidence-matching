@@ -6,9 +6,9 @@ from urllib.parse import quote
 
 import pytest
 
-from engine.application.evidence_scope import extensions_for_tags, required_tags
-from engine.application.recruiting import skill_query
-from engine.application.scoring import MIN_SIMILARITY
+from engine.application.evidence.evidence_scope import extensions_for_tags, required_tags
+from engine.application.workflows.recruiting import skill_query
+from engine.application.evidence.scoring import MIN_SIMILARITY
 from engine.contracts import SkillItem
 from engine.infrastructure import postgres
 from engine.infrastructure.ollama import embed

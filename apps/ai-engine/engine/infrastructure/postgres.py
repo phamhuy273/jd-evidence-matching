@@ -4,8 +4,8 @@ import json
 
 import psycopg
 
-from engine.application.evidence_scope import JWT_APPLICATION_TAGS
-from engine.application.evidence_signals import chunk_evidence_tags
+from engine.application.evidence.evidence_scope import JWT_APPLICATION_TAGS
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
 from engine.config import DATABASE_URL
 from engine.infrastructure.purpose_query import ranked_source_candidates, role_tags
 

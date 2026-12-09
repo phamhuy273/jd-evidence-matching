@@ -1,5 +1,5 @@
 import pytest
-from engine.chunking.tree_sitter_loader import ASTParserLoader
+from engine.chunking.core.tree_sitter_loader import ASTParserLoader
 
 @pytest.fixture
 def parser_loader():

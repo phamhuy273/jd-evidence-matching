@@ -4,10 +4,10 @@ import argparse
 import json
 from urllib.parse import quote
 
-from engine.application.evidence_scope import extensions_for_tags, match_basis, required_tags
-from engine.application.indexing import enterprise_index_version
-from engine.application.recruiting import skill_query
-from engine.application.scoring import MIN_SIMILARITY, skill_score
+from engine.application.evidence.evidence_scope import extensions_for_tags, match_basis, required_tags
+from engine.application.workflows.indexing import enterprise_index_version
+from engine.application.workflows.recruiting import skill_query
+from engine.application.evidence.scoring import MIN_SIMILARITY, skill_score
 from engine.infrastructure import postgres
 from engine.infrastructure.github import canonical_repo
 from engine.infrastructure.ollama import check_embedding_fingerprint, embed, embedding_fingerprint

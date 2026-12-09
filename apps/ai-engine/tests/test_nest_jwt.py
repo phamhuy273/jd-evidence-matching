@@ -1,9 +1,9 @@
 from unittest.mock import MagicMock
 
-from engine.application import indexing
-from engine.application.evidence_signals import chunk_evidence_tags
-from engine.chunking.enterprise import enterprise_chunks
-from engine.chunking.nest_jwt import file_jwt_evidence
+from engine.application.workflows import indexing
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
+from engine.chunking.core.enterprise import enterprise_chunks
+from engine.chunking.typescript.nest_jwt import file_jwt_evidence
 
 
 PATH = "backend/auth.service.ts"

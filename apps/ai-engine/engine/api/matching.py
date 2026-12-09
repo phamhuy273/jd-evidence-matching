@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from engine.contracts import TaskStatusData, StandardResponse
-from engine.application.tasks import QUEUE_CONNECTION_ERRORS, matching_task_status
+from engine.application.workflows.tasks import QUEUE_CONNECTION_ERRORS, matching_task_status
 
 router = APIRouter(prefix="/api/v1/matching", tags=["Matching"])
 

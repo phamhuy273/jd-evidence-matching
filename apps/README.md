@@ -18,12 +18,19 @@ apps/
 │       ├── infrastructure/      WebClient và JPA repositories/entities
 │       └── configuration/       Spring beans, OpenAPI
 ├── ai-engine/                  FastAPI + Celery, Python 3.11+
-│   ├── main.py                 Khởi tạo FastAPI và đăng ký router
+│   ├── main.py                 Khởi tạo FastAPI, đăng ký router & Prometheus /metrics
 │   ├── scripts/                Công cụ truy vết xếp hạng truy xuất (trace_retrieval.py)
 │   └── engine/
 │       ├── api/                 Router JD, CV, trạng thái tác vụ và đối sánh Enterprise
-│       ├── application/         Lập chỉ mục, truy xuất lai, bộ luật bằng chứng, chấm điểm & Celery tasks
-│       ├── chunking/            Tree-sitter AST, quy tắc Spring Boot / NestJS / DB / JWT và fallback theo dòng
+│       ├── application/
+│       │   ├── jd/              Chuẩn hóa JD, lọc kỹ năng, ngữ cảnh kỹ năng & dấu vân tay bộ trích xuất
+│       │   ├── evidence/        Ý định truy vấn, tín hiệu bằng chứng, chọn Top-5, chấm điểm & xếp hạng hồ sơ
+│       │   └── workflows/       Lập chỉ mục, luồng đánh giá ứng viên, giải thích Gemini & tác vụ Celery
+│       ├── chunking/
+│       │   ├── core/            Tree-sitter loader, token fallback, source spans, enterprise orchestrator & DB images
+│       │   ├── java/            Java annotations/behavior/DB, Spring properties/YAML & Kotlin
+│       │   ├── typescript/      NestJS framework/behavior/integrations/JWT, TS bindings/contracts, JS ORM & Prisma
+│       │   └── python/          Python HTTP, JWT & PostgreSQL evidence extractors
 │       └── infrastructure/      GitHub, Gemini, Ollama (BGE-M3), PDF/DOCX và PostgreSQL/pgvector
 ├── database/init/              Schema PostgreSQL và pgvector (01-Schema.sql, 02-Enterprise.sql)
 └── tests/                      Smoke test end-to-end (smoke.mjs)
@@ -46,7 +53,7 @@ Hệ thống giúp nhà tuyển dụng trả lời câu hỏi: **“Trong các k
 ## Luồng xử lý chính (Enterprise Flow)
 
 1. **Tạo và chuẩn hóa JD**: Người tuyển dụng nhập văn bản hoặc tải tệp `TXT`, `Markdown`, `PDF`, `DOCX`. Spring Boot lưu JD nháp trong PostgreSQL.
-2. **Trích xuất và duyệt kỹ năng**: Spring Boot kiểm tra bộ nhớ đệm gợi ý theo nội dung JD và phiên bản bộ trích xuất. Nếu chưa có, **Gemini API** đề xuất kỹ năng; AI Engine đối chiếu với danh mục hỗ trợ, câu gốc, phủ định, mức ưu tiên và các nhóm lựa chọn “hoặc”. Người tuyển dụng kiểm tra và xác nhận danh sách yêu cầu ([SkillSuggestionService.java](backend-service/src/main/java/com/matching/application/service/SkillSuggestionService.java), [jd_skills.py](ai-engine/engine/application/jd_skills.py)).
+2. **Trích xuất và duyệt kỹ năng**: Spring Boot kiểm tra bộ nhớ đệm gợi ý theo nội dung JD và phiên bản bộ trích xuất. Nếu chưa có, **Gemini API** đề xuất kỹ năng; AI Engine đối chiếu với danh mục hỗ trợ, câu gốc, phủ định, mức ưu tiên và các nhóm lựa chọn “hoặc”. Người tuyển dụng kiểm tra và xác nhận danh sách yêu cầu ([SkillSuggestionService.java](backend-service/src/main/java/com/matching/application/service/SkillSuggestionService.java), [jd_skills.py](ai-engine/engine/application/jd/jd_skills.py)).
 3. **Nạp và lập chỉ mục kho GitHub**: Với từng kho GitHub của ứng viên, **Celery Worker** kiểm định repo công khai, không phải fork và có lịch sử tối thiểu 10 commit, chốt commit SHA và kiểm tra cache (`URL + SHA + phiên bản chỉ mục`). Worker lọc tệp hợp lệ (bỏ nhị phân/thư mục sinh tự động, tối đa 2 MiB), phân đoạn bằng **Tree-sitter AST** (Java, Kotlin, JS/JSX, TS/TSX, Python) và cửa sổ dòng cho cấu hình/SQL/YAML/Properties/Dockerfile, gắn nhãn công nghệ & vai trò thực thi (`enterprise-ast-bge-m3-v7.3`).
 4. **Nhúng vector trên GPU**: **Ollama `bge-m3`** (mặc định chạy trên **NVIDIA GPU**, ngữ cảnh 2.048 token) mã hóa từng đoạn mã kèm header thành vector 1.024 chiều và lưu vào **PostgreSQL 16 + `pgvector`**. Các đoạn giữ nguyên đầu vào giữa các commit được tái sử dụng vector đã lưu.
 5. **Truy xuất lai, lọc bằng chứng và tính điểm (`enterprise-evidence-v10.3`)**:
@@ -79,6 +86,10 @@ docker compose exec -T ai-engine python -m scripts.trace_retrieval `
 Từ thư mục gốc:
 ```bash
 docker compose up -d --build
+```
+Hoặc chạy kèm giám sát **Prometheus + Grafana + Redis Exporter**:
+```bash
+docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --build
 ```
 - Dịch vụ `embeddings` (Ollama `bge-m3`) được cấu hình mặc định sử dụng **NVIDIA GPU** và giữ model sẵn trong VRAM (`OLLAMA_KEEP_ALIVE=-1`).
 - React Frontend được build qua Vite và đóng gói vào thư mục `static` của Spring Boot JAR, phục vụ cùng origin tại `/` và `/landing.html` qua cổng `WEB_PORT` (mặc định `8080`).

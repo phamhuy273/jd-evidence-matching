@@ -1,7 +1,7 @@
 import pytest
 
-from engine.chunking.enterprise import enterprise_chunks
-from engine.chunking.tree_sitter_loader import ast_loader
+from engine.chunking.core.enterprise import enterprise_chunks
+from engine.chunking.core.tree_sitter_loader import ast_loader
 
 
 def tagged(source, tag="rest_server", path="src/catalog.ts", language="typescript"):
@@ -202,8 +202,8 @@ export class FakeGuard implements CanActivate {
 
 
 def test_nest_top5_selection_prefers_http_handlers_for_rest_and_allows_services_for_general_backend():
-    from engine.application.evidence_intent import evidence_intent
-    from engine.application.evidence_selection import select_evidence
+    from engine.application.evidence.evidence_intent import evidence_intent
+    from engine.application.evidence.evidence_selection import select_evidence
     from engine.infrastructure.purpose_query import Candidate
 
     sources = {"r1": ("https://github.com/org/nest-app", "a" * 40)}

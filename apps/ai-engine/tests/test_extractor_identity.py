@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from engine.api import jobs
-from engine.application import extractor_identity
+from engine.application.jd import extractor_identity
 from engine.contracts import ExtractSkillsData, ExtractSkillsRequest
 
 

@@ -14,12 +14,12 @@ from urllib.parse import quote
 import pytest
 from psycopg.types.json import Jsonb
 
-from engine.application import recruiting
-from engine.application.evidence_scope import extensions_for_tags, required_tags
-from engine.application.indexing import enterprise_index_version, index_snapshot
-from engine.application.jd_skills import filter_jd_skills
-from engine.application.recruiting import skill_query
-from engine.application.scoring import MIN_SIMILARITY, skill_score
+from engine.application.workflows import recruiting
+from engine.application.evidence.evidence_scope import extensions_for_tags, required_tags
+from engine.application.workflows.indexing import enterprise_index_version, index_snapshot
+from engine.application.jd.jd_skills import filter_jd_skills
+from engine.application.workflows.recruiting import skill_query
+from engine.application.evidence.scoring import MIN_SIMILARITY, skill_score
 from engine.contracts import SkillItem
 from engine.infrastructure import postgres, recruiting_store
 from engine.infrastructure.github import fetch_repo_files

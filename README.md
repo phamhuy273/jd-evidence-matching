@@ -58,7 +58,7 @@ Trong tuyển dụng kỹ sư phần mềm, đánh giá ứng viên chỉ dựa 
 | **AST & Code Rules** | Tree-sitter (Java, Kotlin, JS/TS/TSX), PyYAML | Phân đoạn cú pháp và bộ nhận diện tín hiệu Spring Boot / NestJS / DB / JWT |
 | **Vector & Embedding** | PostgreSQL 16 + `pgvector` (HNSW), Ollama (`bge-m3`) | Nhúng vector 1024 chiều trên NVIDIA GPU và truy vấn tương đồng cosine |
 | **LLM** | Google Gemini API | Gợi ý kỹ năng từ JD và sinh giải thích/tóm tắt bằng chứng tiếng Việt |
-| **Hạ tầng & CI/CD** | Docker Compose, GitHub Actions, GHCR | Đóng gói đa dịch vụ, kiểm thử tự động và xuất bản Docker image |
+| **Hạ tầng & CI/CD** | Docker Compose, Prometheus, Grafana, GitHub Actions, GHCR | Đóng gói đa dịch vụ, giám sát metrics real-time, kiểm thử tự động và xuất bản Docker image |
 
 ---
 
@@ -67,18 +67,50 @@ Trong tuyển dụng kỹ sư phần mềm, đánh giá ứng viên chỉ dựa 
 ```text
 jd-evidence-matching/
 ├── apps/
-│   ├── frontend/           # React + Vite web UI
-│   ├── backend-service/    # Spring Boot 3 (Java 21) gateway & JD/skill APIs
-│   ├── ai-engine/          # FastAPI + Celery + Tree-sitter AST + BGE-M3 retrieval engine
-│   ├── database/init/      # PostgreSQL + pgvector initialization & enterprise schema
-│   ├── tests/              # End-to-end smoke test (smoke.mjs)
-│   └── README.md           # Tài liệu kiến trúc chi tiết tầng ứng dụng
+│   ├── frontend/                        # React + Vite web UI (chia theo feature)
+│   │   └── src/
+│   │       ├── api/                     # HTTP client gọi cùng origin tới Backend Gateway
+│   │       ├── jobs/                    # Biểu mẫu JD, duyệt & lọc yêu cầu kỹ năng
+│   │       ├── candidates/              # Hồ sơ ứng viên & trạng thái lập chỉ mục repo
+│   │       ├── matching/                # Tải CV, bảng xếp hạng & giải thích bằng chứng
+│   │       ├── landing/                 # Trang giới thiệu sản phẩm
+│   │       └── ui/                      # Component & theme dùng chung
+│   ├── backend-service/                 # Spring Boot 3 (Java 21) — Clean / Hexagonal Architecture
+│   │   └── src/main/java/com/matching/
+│   │       ├── api/                     # REST Controllers & xử lý lỗi toàn cục
+│   │       ├── application/             # Nghiệp vụ JD/kỹ năng/đối sánh & port AiEngineGateway
+│   │       ├── contract/                # Request / Response DTO tách biệt khỏi entity
+│   │       ├── infrastructure/          # WebClient gọi AI Engine & JPA persistence
+│   │       └── configuration/           # Spring Beans & Swagger/OpenAPI
+│   ├── ai-engine/                       # FastAPI + Celery + Tree-sitter AST + BGE-M3
+│   │   ├── main.py                      # Khởi tạo FastAPI, routers & Prometheus /metrics
+│   │   ├── engine/
+│   │   │   ├── api/                     # FastAPI routers (jobs, cv, matching, enterprise)
+│   │   │   ├── application/
+│   │   │   │   ├── jd/                  # Chuẩn hóa JD, lọc kỹ năng & dấu vân tay bộ trích xuất
+│   │   │   │   ├── evidence/            # Intent, tín hiệu bằng chứng, chọn Top-5, chấm điểm & xếp hạng
+│   │   │   │   └── workflows/           # Indexing, đánh giá ứng viên, giải thích Gemini & Celery tasks
+│   │   │   ├── chunking/
+│   │   │   │   ├── core/                # Tree-sitter loader, token fallback, source spans & orchestrator
+│   │   │   │   ├── java/                # Luật Java/Spring Boot, YAML/Properties & Kotlin
+│   │   │   │   ├── typescript/          # Luật NestJS, TS contracts, JS ORM & Prisma
+│   │   │   │   └── python/              # Luật Python HTTP, JWT & PostgreSQL
+│   │   │   └── infrastructure/          # PostgreSQL/pgvector, Ollama GPU, Gemini, GitHub & PDF/DOCX
+│   │   ├── scripts/                     # Công cụ truy vết truy xuất (trace_retrieval.py)
+│   │   └── tests/                       # Bộ kiểm thử hồi quy & benchmark (pytest)
+│   ├── database/init/                   # Schema PostgreSQL 16 + pgvector (01-Schema, 02-Enterprise)
+│   ├── tests/                           # End-to-end smoke test (smoke.mjs)
+│   └── README.md                        # Tài liệu kỹ thuật chi tiết tầng ứng dụng
+├── monitoring/
+│   ├── prometheus/                      # Cấu hình scrape Spring Boot, FastAPI & Redis Exporter
+│   └── grafana/                         # Datasource & dashboard dựng sẵn (auto-provisioned)
 ├── docs/
-│   └── diagrams/           # Sơ đồ kiến trúc pipeline (.png, .svg, .excalidraw)
-├── .github/workflows/      # CI (test & build validation) và CD (push image lên GHCR)
-├── docker-compose.yml      # Điều phối toàn bộ stack (mặc định GPU cho BGE-M3)
-├── .env.example            # Mẫu biến môi trường
-└── pytest.ini              # Cấu hình chạy pytest cho AI Engine
+│   └── diagrams/                        # Sơ đồ kiến trúc pipeline (.png, .svg, .excalidraw)
+├── .github/workflows/                   # CI (test & build validation) và CD (push image lên GHCR)
+├── docker-compose.yml                   # Stack chính (mặc định NVIDIA GPU cho BGE-M3)
+├── docker-compose.monitoring.yml        # Overlay chạy thêm Prometheus, Grafana & Redis Exporter
+├── .env.example                         # Mẫu biến môi trường
+└── pytest.ini                           # Cấu hình pytest mặc định trỏ vào apps/ai-engine/tests
 ```
 
 Xem mô tả chi tiết luồng nghiệp vụ và kỹ thuật tại [apps/README.md](apps/README.md).
@@ -103,12 +135,19 @@ docker compose up -d --build
 ```
 Docker Compose sẽ tự động khởi chạy PostgreSQL + `pgvector`, chạy migration schema, kéo mô hình `bge-m3` vào Ollama (GPU), khởi động Redis, FastAPI AI Engine, Celery Worker và đóng gói React Frontend vào Spring Boot Backend.
 
+Để chạy kèm **giám sát Prometheus + Grafana + Redis Exporter**:
+```bash
+docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --build
+```
+
 ### 3. Địa chỉ truy cập
-- **Web Application (React + Spring Boot):** `http://localhost:8080`
+- **Web Application (React + Spring Boot):** `http://localhost:8080` (hoặc cổng `WEB_PORT` trong `.env`)
 - **Landing Page:** `http://localhost:8080/landing.html`
 - **AI Engine Swagger UI (FastAPI):** `http://localhost:8001/docs`
-- **AI Engine Health Check:** `http://localhost:8001/health`
+- **AI Engine Health & Metrics:** `http://localhost:8001/health` · `http://localhost:8001/metrics`
 - **PostgreSQL + pgvector:** `localhost:5433`
+- **Grafana Dashboard (khi bật monitoring):** `http://localhost:3000` (mặc định `admin` / `admin`)
+- **Prometheus UI (khi bật monitoring):** `http://localhost:9090`
 
 ---
 

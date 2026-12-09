@@ -1,8 +1,8 @@
 import pytest
 
-from engine.application.evidence_intent import evidence_intent, evidence_role, purpose_tags, role_priority, role_satisfies
-from engine.application.evidence_signals import chunk_evidence_tags
-from engine.chunking.enterprise import enterprise_chunks
+from engine.application.evidence.evidence_intent import evidence_intent, evidence_role, purpose_tags, role_priority, role_satisfies
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
+from engine.chunking.core.enterprise import enterprise_chunks
 
 
 @pytest.mark.parametrize(("name", "clause", "intent"), [

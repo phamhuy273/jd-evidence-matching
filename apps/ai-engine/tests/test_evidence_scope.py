@@ -2,8 +2,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from engine.application import recruiting
-from engine.application.evidence_scope import eligible_extensions
+from engine.application.workflows import recruiting
+from engine.application.evidence.evidence_scope import eligible_extensions
 from engine.infrastructure.purpose_query import Candidate
 
 

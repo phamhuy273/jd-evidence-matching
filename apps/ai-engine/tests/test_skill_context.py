@@ -1,4 +1,4 @@
-from engine.application.skill_context import resolve_skill_context
+from engine.application.jd.skill_context import resolve_skill_context
 
 
 def test_context_from_approved_excerpt_wins_over_legacy_inference():

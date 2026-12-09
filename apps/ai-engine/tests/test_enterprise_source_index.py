@@ -1,9 +1,9 @@
 from unittest.mock import MagicMock, patch
 import io
 
-from engine.application import indexing
-from engine.chunking.enterprise import enterprise_chunks
-from engine.chunking.token_fallback import TOKEN
+from engine.application.workflows import indexing
+from engine.chunking.core.enterprise import enterprise_chunks
+from engine.chunking.core.token_fallback import TOKEN
 from engine.infrastructure.github import fetch_repo_files
 from .test_full_snapshot import snapshot_bytes
 

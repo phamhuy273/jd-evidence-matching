@@ -1,9 +1,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from engine.application.evidence_scope import required_tags, retrievable_skill_name
-from engine.application.jd_requirements import alternative_id
-from engine.application.jd_skills import approved_choices_need_review
+from engine.application.evidence.evidence_scope import required_tags, retrievable_skill_name
+from engine.application.jd.jd_requirements import alternative_id
+from engine.application.jd.jd_skills import approved_choices_need_review
 from engine.infrastructure import gemini
 from main import app
 

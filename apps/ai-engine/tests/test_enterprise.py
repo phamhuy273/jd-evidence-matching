@@ -5,8 +5,8 @@ from xml.sax.saxutils import escape
 from zipfile import ZipFile
 
 from fastapi.testclient import TestClient
-from engine.application.scoring import overall_score, skill_score
-from engine.chunking.token_fallback import TOKEN, token_windows
+from engine.application.evidence.scoring import overall_score, skill_score
+from engine.chunking.core.token_fallback import TOKEN, token_windows
 from engine.infrastructure.github import canonical_repo
 from engine.infrastructure import gemini
 from main import app

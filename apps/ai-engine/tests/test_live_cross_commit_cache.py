@@ -5,7 +5,7 @@ from time import perf_counter
 
 import pytest
 
-from engine.application import indexing
+from engine.application.workflows import indexing
 from engine.infrastructure import ollama, postgres
 
 

@@ -5,9 +5,9 @@ from uuid import uuid4
 
 import pytest
 
-from engine.application.evidence_scope import required_tags
-from engine.application.evidence_signals import chunk_evidence_tags
-from engine.chunking.enterprise import enterprise_chunks
+from engine.application.evidence.evidence_scope import required_tags
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
+from engine.chunking.core.enterprise import enterprise_chunks
 from engine.infrastructure import postgres
 
 

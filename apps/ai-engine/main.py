@@ -1,6 +1,7 @@
 import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from prometheus_fastapi_instrumentator import Instrumentator
 from engine.api import jobs, matching, cv, enterprise
 from engine.config import AI_ENGINE_PORT
 
@@ -30,6 +31,8 @@ app.include_router(jobs.router)
 app.include_router(matching.router)
 app.include_router(cv.router)
 app.include_router(enterprise.router)
+
+Instrumentator().instrument(app).expose(app, endpoint="/metrics", include_in_schema=False)
 
 @app.get("/health", tags=["Health"])
 async def health_check():

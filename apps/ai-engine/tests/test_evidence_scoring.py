@@ -2,8 +2,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from engine.application import recruiting
-from engine.application.scoring import overall_score, skill_score
+from engine.application.workflows import recruiting
+from engine.application.evidence.scoring import overall_score, skill_score
 from engine.infrastructure.purpose_query import Candidate
 
 

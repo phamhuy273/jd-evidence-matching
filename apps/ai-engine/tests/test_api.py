@@ -14,6 +14,13 @@ def test_health_endpoint():
     assert data["service"] == "ai-engine"
 
 
+def test_metrics_endpoint():
+    client.get("/health")
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert "http_requests_total" in response.text
+
+
 def test_task_status_endpoint():
     with patch("engine.api.matching.matching_task_status", return_value={
         "progress_status": "PROCESSING", "progress_percent": 15,

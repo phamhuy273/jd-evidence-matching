@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import pytest
 
-from engine.application import recruiting
+from engine.application.workflows import recruiting
 from engine.infrastructure import postgres, recruiting_store
 
 

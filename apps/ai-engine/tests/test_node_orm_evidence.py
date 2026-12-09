@@ -1,7 +1,7 @@
 import pytest
 
-from engine.application.evidence_signals import chunk_evidence_tags
-from engine.chunking.enterprise import enterprise_chunks
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
+from engine.chunking.core.enterprise import enterprise_chunks
 from engine.infrastructure.github import _classify_file
 
 

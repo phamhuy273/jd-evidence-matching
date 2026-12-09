@@ -10,8 +10,8 @@ import math
 from time import perf_counter
 from unittest.mock import MagicMock, patch
 
-from engine.application import indexing
-from engine.application.evidence_signals import chunk_evidence_tags
+from engine.application.workflows import indexing
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
 from engine.infrastructure import gemini, ollama
 
 

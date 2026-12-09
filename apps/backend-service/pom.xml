@@ -61,10 +61,14 @@
 			<artifactId>spring-boot-starter-webflux</artifactId>
 		</dependency>
 
-		<!-- 6. Actuator (Healthcheck cho Docker Container) -->
+		<!-- 6. Actuator & Prometheus Metrics (Healthcheck + Monitoring) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
 		</dependency>
 
 		<!-- 7. Lombok & MapStruct (Mapping DTO <-> Entity) -->

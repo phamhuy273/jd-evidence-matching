@@ -8,9 +8,9 @@ import time
 import requests
 from pydantic import ValidationError
 
-from engine.application.evidence_scope import retrievable_skill_names
-from engine.application.jd_skills import filter_jd_skills
-from engine.application.jd_requirements import exact_excerpt
+from engine.application.evidence.evidence_scope import retrievable_skill_names
+from engine.application.jd.jd_skills import filter_jd_skills
+from engine.application.jd.jd_requirements import exact_excerpt
 from engine.config import GEMINI_API_KEY
 from engine.contracts import SkillItem
 

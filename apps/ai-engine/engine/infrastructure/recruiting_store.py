@@ -1,10 +1,10 @@
 """PostgreSQL queries for the enterprise recruiting workflow."""
 
 from psycopg.types.json import Jsonb
-from engine.application.evidence_scope import retrievable_skill_name
-from engine.application.jd_skills import approved_choices_need_review, exclusion_reason
-from engine.application.portfolio_ranking import rank_portfolios
-from engine.application.skill_context import resolve_skill_context
+from engine.application.evidence.evidence_scope import retrievable_skill_name
+from engine.application.jd.jd_skills import approved_choices_need_review, exclusion_reason
+from engine.application.evidence.portfolio_ranking import rank_portfolios
+from engine.application.jd.skill_context import resolve_skill_context
 
 ASSESSMENT_VERSION = "enterprise-evidence-v10.3"
 

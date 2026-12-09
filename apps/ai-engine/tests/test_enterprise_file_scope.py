@@ -6,10 +6,10 @@ from unittest.mock import patch
 
 import pytest
 
-from engine.application.evidence_scope import eligible_extensions, required_tags
-from engine.application.evidence_signals import chunk_evidence_tags
-from engine.application.source_kind import source_kind
-from engine.chunking.enterprise import enterprise_chunks
+from engine.application.evidence.evidence_scope import eligible_extensions, required_tags
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
+from engine.application.evidence.source_kind import source_kind
+from engine.chunking.core.enterprise import enterprise_chunks
 from engine.infrastructure import postgres
 from engine.infrastructure.github import fetch_repo_files
 from .test_full_snapshot import snapshot_bytes

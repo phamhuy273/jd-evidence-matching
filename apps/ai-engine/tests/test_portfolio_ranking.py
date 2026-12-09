@@ -4,8 +4,8 @@ from uuid import uuid4
 import pytest
 
 from engine.api import enterprise
-from engine.application.jd_skills import filter_jd_skills
-from engine.application.portfolio_ranking import rank_portfolios, technology_coverage
+from engine.application.jd.jd_skills import filter_jd_skills
+from engine.application.evidence.portfolio_ranking import rank_portfolios, technology_coverage
 from engine.contracts import SkillItem
 
 

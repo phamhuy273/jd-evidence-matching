@@ -1,7 +1,7 @@
 import pytest
 
-from engine.application.evidence_scope import required_tags
-from engine.application.evidence_signals import chunk_evidence_tags
+from engine.application.evidence.evidence_scope import required_tags
+from engine.application.evidence.evidence_signals import chunk_evidence_tags
 
 
 def signals(path, text, *imports, kind="AST_METHOD"):
