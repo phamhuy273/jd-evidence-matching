@@ -1,4 +1,3 @@
-from pathlib import Path
 from io import BytesIO
 import json
 from unittest.mock import Mock
@@ -13,12 +12,23 @@ from engine.infrastructure import gemini
 from main import app
 
 
+SAMPLE_VIETNAMESE_JD = """Vị trí: Backend Developer (Java / Spring Boot)
+
+Mô tả công việc:
+- Tham gia phát triển và bảo trì hệ thống backend cho nền tảng thương mại điện tử sử dụng Java 17 và Spring Boot 3.
+- Thiết kế, xây dựng các RESTful API hiệu năng cao, chuẩn hóa xử lý ngoại lệ và kiểm soát quyền truy cập với Spring Security, JWT.
+- Làm việc với cơ sở dữ liệu quan hệ PostgreSQL hoặc MySQL thông qua Spring Data JPA và Hibernate, tối ưu hóa truy vấn SQL phức tạp.
+- Phối hợp với nhóm frontend và QA để tích hợp API, viết kiểm thử đơn vị và kiểm thử tích hợp đảm bảo chất lượng phần mềm.
+
+Yêu cầu ứng viên:
+- Có kinh nghiệm lập trình Java 17 trở lên và nắm vững hệ sinh thái Spring Boot, Spring Data JPA, Spring Security.
+- Hiểu biết tốt về thiết kế cơ sở dữ liệu quan hệ, giao dịch dữ liệu và sử dụng Docker trong môi trường phát triển.
+- Biết sử dụng Git theo quy trình làm việc nhóm, có tinh thần chủ động học hỏi và giải quyết vấn đề hiệu quả.
+"""
+
+
 def test_upload_uses_real_vietnamese_pilot_jd():
-    root = Path(__file__).resolve().parents[3]
-    archive_path = next((root / "docs").rglob("pilot_dataset*.zip"))
-    with ZipFile(archive_path) as archive:
-        name = next(path for path in archive.namelist() if "jd_java_01" in path and path.endswith(".txt"))
-        content = archive.read(name)
+    content = ("\ufeff" + SAMPLE_VIETNAMESE_JD).encode("utf-8")
     client = TestClient(app)
     response = client.post("/api/v1/jobs/document", files={"file": ("jd.txt", content, "text/plain")})
     assert response.status_code == 200

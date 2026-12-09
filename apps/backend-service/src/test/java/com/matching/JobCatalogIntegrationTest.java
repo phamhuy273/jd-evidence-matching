@@ -22,16 +22,12 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
-import java.util.zip.ZipFile;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -215,16 +211,19 @@ class JobCatalogIntegrationTest {
                 .andExpect(jsonPath("$.data.revision").value(1));
     }
 
-    private String pilotJd() throws Exception {
-        try (var paths = Files.walk(Path.of("..", "..", "docs"))) {
-            Path archive = paths.filter(path -> path.getFileName().toString().startsWith("pilot_dataset-"))
-                    .findFirst().orElseThrow();
-            try (var zip = new ZipFile(archive.toFile())) {
-                var entry = zip.stream().filter(item -> item.getName().contains("jd_java_01")).findFirst().orElseThrow();
-                try (var source = zip.getInputStream(entry)) {
-                    return new String(source.readAllBytes(), StandardCharsets.UTF_8).replace("\uFEFF", "");
-                }
-            }
-        }
+    private String pilotJd() {
+        return """
+                Vị trí: Backend Developer (Java / Spring Boot)
+
+                Mô tả công việc:
+                - Tham gia phát triển và bảo trì hệ thống backend cho ứng dụng thương mại điện tử sử dụng Java 17 và Spring Boot 3.
+                - Thiết kế và xây dựng hệ thống RESTful API bảo mật với Spring Security, xác thực người dùng bằng JWT và phân quyền chi tiết.
+                - Thiết kế lược đồ cơ sở dữ liệu PostgreSQL hoặc MySQL, làm việc với Spring Data JPA và Hibernate để tối ưu truy vấn dữ liệu.
+                - Phối hợp cùng đội ngũ kỹ thuật triển khai dịch vụ qua Docker, viết bài kiểm thử tích hợp và đảm bảo độ ổn định khi vận hành.
+
+                Yêu cầu ứng viên:
+                - Nắm vững ngôn ngữ lập trình Java 17 và có kinh nghiệm thực tế phát triển dự án web backend bằng Spring Boot.
+                - Có kiến thức tốt về thiết kế cơ sở dữ liệu quan hệ, xử lý giao dịch và quản lý mã nguồn bằng Git trong quy trình phát triển nhóm.
+                """;
     }
 }
