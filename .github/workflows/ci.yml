@@ -21,6 +21,19 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: apps/frontend/package-lock.json
+
+      - name: Build React frontend
+        working-directory: apps/frontend
+        run: |
+          npm ci
+          npm run build
+
       - name: Grant execute permission for mvnw
         run: chmod +x apps/backend-service/mvnw
 
@@ -79,7 +92,8 @@ jobs:
       - name: Test Build Backend Docker Image
         uses: docker/build-push-action@v5
         with:
-          context: ./apps/backend-service
+          context: .
+          file: apps/backend-service/Dockerfile
           push: false
           tags: jd-matching-backend:ci-check
 

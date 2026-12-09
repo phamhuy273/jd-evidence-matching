@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS repositories (
     repo_url VARCHAR(255) NOT NULL,
     commit_hash VARCHAR(40) NOT NULL,
     indexed_file_count INTEGER,
+    evidence_tag_version INTEGER NOT NULL DEFAULT 0,
     default_branch VARCHAR(50) NOT NULL DEFAULT 'main',
     has_pom BOOLEAN NOT NULL DEFAULT FALSE,
     has_package_json BOOLEAN NOT NULL DEFAULT FALSE,
@@ -53,6 +54,7 @@ CREATE TABLE IF NOT EXISTS code_chunks (
     end_line INTEGER NOT NULL,
     context_header TEXT NOT NULL,
     chunk_content TEXT NOT NULL,
+    evidence_tags TEXT[] NOT NULL DEFAULT '{}',
     chunk_type VARCHAR(30) NOT NULL DEFAULT 'AST_METHOD',
     embedding VECTOR(1024) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

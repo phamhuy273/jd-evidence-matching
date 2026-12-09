@@ -1,0 +1,31 @@
+from fastapi import APIRouter, HTTPException, status
+from engine.contracts import TaskStatusData, StandardResponse
+from engine.application.tasks import QUEUE_CONNECTION_ERRORS, matching_task_status
+
+router = APIRouter(prefix="/api/v1/matching", tags=["Matching"])
+
+
+@router.get("/tasks/{task_id}/status", response_model=StandardResponse[TaskStatusData])
+def get_task_status(task_id: str):
+    """Truy vấn trạng thái thực thi hiện tại của tác vụ Celery để cập nhật tiến trình."""
+    try:
+        task_info = matching_task_status(task_id)
+    except QUEUE_CONNECTION_ERRORS as exc:
+        raise HTTPException(status_code=503, detail="Hàng đợi đối sánh chưa sẵn sàng.") from exc
+    if task_info is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Không tìm thấy task_id: {task_id}"
+        )
+
+    return StandardResponse(
+        code=status.HTTP_200_OK,
+        status="SUCCESS",
+        message="Truy vấn trạng thái tác vụ thành công.",
+        data=TaskStatusData(
+            task_id=task_id,
+            progress_status=task_info["progress_status"],
+            error=task_info.get("error"),
+            progress_percent=task_info["progress_percent"]
+        )
+    )

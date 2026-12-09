@@ -1,4 +1,18 @@
-version: '3.8'
+x-ai-build: &ai-build
+  context: ./apps/ai-engine
+  dockerfile: Dockerfile
+
+x-ai-env-files: &ai-env-files
+  - path: ./apps/ai-engine/.env
+    required: false
+  - path: ./.env
+    required: false
+
+x-ai-environment: &ai-environment
+  DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-password_db_secret}@postgres-vector:5432/${POSTGRES_DB:-jd_matching_db}
+  OLLAMA_URL: http://embeddings:11434
+  CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/0}
+  CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:-redis://redis:6379/1}
 
 services:
   postgres-vector:
@@ -14,11 +28,44 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./apps/database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - app-network
+
+  database-migrations:
+    image: pgvector/pgvector:pg16
+    environment:
+      PGHOST: postgres-vector
+      PGDATABASE: ${POSTGRES_DB:-jd_matching_db}
+      PGUSER: ${POSTGRES_USER:-postgres}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-password_db_secret}
+    volumes:
+      - ./apps/database/init/02-Enterprise.sql:/migrations/02-Enterprise.sql:ro
+    entrypoint: ["psql", "--single-transaction", "--set", "ON_ERROR_STOP=1", "--file", "/migrations/02-Enterprise.sql"]
+    depends_on:
+      postgres-vector:
+        condition: service_healthy
     networks:
       - app-network
 
   embeddings:
     image: ollama/ollama:latest
+    restart: always
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:--1}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     volumes:
       - modeldata:/root/.ollama
     networks:
@@ -29,40 +76,71 @@ services:
     environment:
       OLLAMA_HOST: http://embeddings:11434
     entrypoint: ["/bin/sh", "-ec"]
-    command: ["until ollama list >/dev/null 2>&1; do sleep 2; done; exec ollama pull bge-m3"]
+    command:
+      - |
+        until ollama list >/dev/null 2>&1; do sleep 2; done
+        ollama pull bge-m3
+        if [ "$${BGE_PRELOAD:-0}" = 1 ]; then
+          # Use a code-sized sequence, like the first chunk during indexing.
+          sample="class IndexWarmup {"
+          for n in 1 2 3 4 5 6 7 8; do
+            sample="$$sample public int value$$n(int x) { return x + $$n; }"
+          done
+          ollama run bge-m3 "$$sample }" >/dev/null
+        fi
     depends_on:
       - embeddings
     networks:
       - app-network
 
   ai-engine:
-    build:
-      context: ./apps/ai-engine
-      dockerfile: Dockerfile
-    env_file:
-      - path: ./apps/ai-engine/.env
-        required: false
-      - path: ./.env
-        required: false
+    build: *ai-build
+    env_file: *ai-env-files
     container_name: jd_matching_fastapi
     restart: always
     ports:
       - "8001:8001"
-    environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-password_db_secret}@postgres-vector:5432/${POSTGRES_DB:-jd_matching_db}
-      - OLLAMA_URL=http://embeddings:11434
+    environment: *ai-environment
     depends_on:
-      postgres-vector:
-        condition: service_started
+      redis:
+        condition: service_healthy
+      database-migrations:
+        condition: service_completed_successfully
       load-embedding-model:
         condition: service_completed_successfully
     networks:
       - app-network
 
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    restart: always
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      - app-network
+
+  ai-worker:
+    build: *ai-build
+    command: ["celery", "-A", "engine.application.tasks:celery_app", "worker", "--loglevel=INFO", "--concurrency=1"]
+    env_file: *ai-env-files
+    environment: *ai-environment
+    restart: always
+    depends_on:
+      ai-engine:
+        condition: service_started
+    networks:
+      - app-network
+
   backend-service:
     build:
-      context: ./apps/backend-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: apps/backend-service/Dockerfile
     container_name: jd_matching_springboot
     restart: always
     ports:
@@ -75,6 +153,7 @@ services:
     depends_on:
       - postgres-vector
       - ai-engine
+      - ai-worker
     networks:
       - app-network
 
@@ -84,5 +163,6 @@ networks:
 
 volumes:
   pgdata:
+  redisdata:
   modeldata:
     driver: local

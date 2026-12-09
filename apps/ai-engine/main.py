@@ -1,8 +1,8 @@
 import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import jobs, matching, cv
-from config import AI_ENGINE_PORT
+from engine.api import jobs, matching, cv, enterprise
+from engine.config import AI_ENGINE_PORT
 
 logging.basicConfig(
     level=logging.INFO,
@@ -29,6 +29,7 @@ app.add_middleware(
 app.include_router(jobs.router)
 app.include_router(matching.router)
 app.include_router(cv.router)
+app.include_router(enterprise.router)
 
 @app.get("/health", tags=["Health"])
 async def health_check():

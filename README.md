@@ -1,139 +1,147 @@
-# JD–GitHub Evidence Matching (Đồ Án 1 - UIT & IEEE SANER 2027)
+# JD–GitHub Evidence Matching
 
 <div align="center">
 
-[![Tests](https://img.shields.io/badge/Tests-100%2F100%20PASSED-brightgreen.svg?style=flat-square)](research/tests/)
-[![Paper](https://img.shields.io/badge/IEEE%20SANER%202027-ERA%20Track%20(Submitted)-blue.svg?style=flat-square)](research/paper/main.pdf)
-[![Data](https://img.shields.io/badge/Ground%20Truth-882%20pairs%20(%CE%BA%3D0.9822)-purple.svg?style=flat-square)](research/dataset/ground_truth_final.csv)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=flat-square)](research/requirements.txt)
 [![Java](https://img.shields.io/badge/Java-21%20(Spring%20Boot%203)-orange.svg?style=flat-square)](apps/backend-service/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-blue.svg?style=flat-square)](apps/database/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](research/LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B%20(FastAPI%20%2B%20Celery)-blue.svg?style=flat-square)](apps/ai-engine/)
+[![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61dafb.svg?style=flat-square)](apps/frontend/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-336791.svg?style=flat-square)](apps/database/)
+[![Ollama](https://img.shields.io/badge/Embedding-BGE--M3%20(NVIDIA%20GPU)-2f9e44.svg?style=flat-square)](docker-compose.yml)
+[![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
-**HỆ THỐNG ĐỐI SÁNH NĂNG LỰC ỨNG VIÊN TỪ MÃ NGUỒN GITHUB DỰA TRÊN MÔ HÌNH RAG VÀ PHÂN ĐOẠN AST**  
-*Đề tài Đồ án 1 / Nghiên cứu Khoa học Sinh viên – Trường Đại học Công nghệ Thông tin (UIT - VNU-HCM)*  
-*Công trình nghiên cứu: "An Empirical Evaluation of Source Code Chunking and Context Headers for Requirement Evidence Retrieval" (IEEE SANER 2027 ERA Track)*
+**Hệ thống đánh giá năng lực ứng viên phần mềm từ mã nguồn GitHub dựa trên Tree-sitter AST, Hybrid RAG (`BGE-M3` + `pgvector`) và đối chiếu bằng chứng theo Job Description (JD).**
 
 </div>
 
 ---
 
-## 📖 Giới Thiệu Dự Án
+## Giới thiệu
 
-Trong quy trình tuyển dụng kỹ sư phần mềm, việc thẩm định năng lực thực tế qua CV thường gặp hiện tượng phóng đại kỹ năng (keyword stuffing). Thay vào đó, việc đối sánh yêu cầu công việc (Job Description - JD) trực tiếp với mã nguồn trên GitHub của ứng viên mang lại bằng chứng thực nghiệm khách quan nhất.
+Trong tuyển dụng kỹ sư phần mềm, đánh giá ứng viên chỉ dựa trên CV thường gặp tình trạng liệt kê từ khóa phóng đại (*keyword stuffing*). **JD–GitHub Evidence Matching** giải quyết bài toán này bằng cách đối chiếu trực tiếp các yêu cầu kỹ thuật trong **Job Description (JD)** với **mã nguồn thực tế trên GitHub** của ứng viên, trả về **điểm độ phủ yêu cầu** cùng **Top-5 đoạn bằng chứng mã nguồn** kèm đường dẫn tệp, commit SHA và số dòng chính xác để nhà tuyển dụng kiểm chứng ngay.
 
-Dự án này giải quyết bài toán trên thông qua hai trụ cột:
-1. **Trụ cột Kỹ thuật Công nghệ (Enterprise Platform - `apps/`):** Hệ thống phần mềm doanh nghiệp 3 tầng hỗ trợ nhà tuyển dụng tải lên JD, quét kho lưu trữ GitHub của ứng viên, tự động phân tích cú pháp mã nguồn bằng **Tree-sitter AST**, tính toán vector nhúng ngữ nghĩa qua **BGE-M3** và đối sánh tìm ra bằng chứng năng lực thực tế.
-2. **Trụ cột Nghiên cứu Khoa học (Research & Empirical Benchmark - `research/`):** Thực nghiệm ma trận nhân tố $2 \times 2$ (AST vs. Line-based 50 LOC $\times$ Có Header vs. Không Header) trên **40 repository** (Java Spring Boot & React/TypeScript), **25 JDs**, đánh giá qua **882 cặp nhãn vàng mù đôi** ($\kappa_w = 0.9822$).
+### Tính năng chính
+- **Quản lý JD & trích xuất kỹ năng có kiểm soát**: Hỗ trợ nhập trực tiếp hoặc tải tệp `TXT`, `Markdown`, `PDF`, `DOCX`; trích xuất gợi ý kỹ năng qua **Google Gemini**, gắn trích dẫn câu gốc, phân biệt yêu cầu bắt buộc / ưu tiên và nhóm thay thế (*"hoặc"*), cho phép nhà tuyển dụng duyệt trước khi đánh giá.
+- **Bóc tách CV PDF thông minh**: Tự động trích xuất tên ứng viên và các liên kết kho GitHub từ cả văn bản thuần lẫn hyperlink ẩn trong file PDF.
+- **Lập chỉ mục mã nguồn bằng Tree-sitter AST + Commit Cache**: Phân tách chính xác theo đơn vị cú pháp (Java/Spring Boot, Kotlin, TypeScript/JavaScript/NestJS, Python, SQL, YAML, Properties, Dockerfile) và tái sử dụng vector đã nhúng theo `repo + commit SHA`.
+- **Truy xuất lai (Hybrid Retrieval) & Bộ quy tắc bằng chứng (`v10.3`)**: Kết hợp **BGE-M3** (1024 chiều, hỗ trợ song ngữ Anh–Việt và mã nguồn trên **NVIDIA GPU**) trên **PostgreSQL + `pgvector` (HNSW)** với tín hiệu AST/Lexical, phân tách rõ mã ứng dụng, cấu hình và kiểm thử, hạn chế tối đa bằng chứng giả (*false positives*).
+- **Xử lý bất đồng bộ & Giải thích bằng chứng**: Dùng **Redis + Celery Worker** cho các tác vụ nặng; cung cấp giải thích chi tiết từng đoạn bằng chứng qua **Gemini API** và xếp hạng nhiều ứng viên trên cùng một JD.
 
 ---
 
-## 🏛️ Cấu Trúc Dự Án (Monorepo Architecture)
+## Kiến trúc & Pipeline Hệ thống
 
-Dự án được phân tách rạch ròi thành 3 miền độc lập, sạch sẽ và chuyên nghiệp:
+![Architecture Pipeline](docs/diagrams/architecture-pipeline.png)
+
+> File nguồn chỉnh sửa được lưu tại [docs/diagrams/architecture-pipeline.excalidraw](docs/diagrams/architecture-pipeline.excalidraw) (mở trực tiếp trên [excalidraw.com](https://excalidraw.com)) và bản vector tại [docs/diagrams/architecture-pipeline.svg](docs/diagrams/architecture-pipeline.svg).
+
+### Luồng xử lý chính
+
+1. **Lập chỉ mục kho mã nguồn (Indexing — bất đồng bộ qua Celery):**
+   - Kiểm định kho GitHub công khai (không phải fork, có đủ lịch sử commit), chốt **commit SHA** và kiểm tra **Commit Cache**.
+   - Phân tách tệp nguồn bằng **Tree-sitter AST**, gắn ngữ cảnh tệp/lớp/hàm và bộ nhãn công nghệ (Java Spring Boot, NestJS, JPA, JWT, SQL/ORM, cấu hình YAML/Properties...).
+   - Nhúng vector 1024 chiều qua **Ollama `bge-m3` (NVIDIA GPU)** và lưu vào **PostgreSQL 16 + `pgvector`**.
+2. **Đánh giá & truy xuất bằng chứng (Evaluation):**
+   - **Spring Boot Gateway + React UI (`:8080`)** tiếp nhận JD đã duyệt cùng danh sách repo của ứng viên và điều phối sang **FastAPI AI Engine (`:8001`)**.
+   - **Celery Worker** tạo câu truy vấn kỹ năng kèm trích đoạn JD, nhúng vector bằng **BGE-M3**, thực hiện truy vấn lai (**Vector Cosine + Lexical + AST signals**) trên `pgvector`.
+   - **AST & Evidence Rule Engine (`v10.3`)** lọc bằng chứng hợp lệ theo ngữ cảnh thực thi (chống khớp nhầm import/mock/handler phụ) và chọn tối đa **Top-5 đoạn bằng chứng** cho mỗi yêu cầu.
+   - Tính điểm độ phủ theo nhóm bắt buộc (70%) và ưu tiên (30%), đồng hạng minh bạch và hỗ trợ sinh giải thích chi tiết từng bằng chứng qua **Google Gemini API**.
+
+---
+
+## Công nghệ sử dụng
+
+| Tầng | Công nghệ | Vai trò |
+|---|---|---|
+| **Frontend** | React, Vite | Giao diện quản lý JD, duyệt kỹ năng, tải CV, xem bảng xếp hạng & bằng chứng mã nguồn |
+| **Backend Gateway** | Java 21, Spring Boot 3, JPA, WebClient | API Gateway, quản lý JD/kỹ năng, phục vụ giao diện React cùng origin |
+| **AI Engine & Worker** | Python 3.11+, FastAPI, Celery, Redis (AOF) | Điều phối tác vụ nền, phân tích AST, truy xuất bằng chứng và tính điểm |
+| **AST & Code Rules** | Tree-sitter (Java, Kotlin, JS/TS/TSX), PyYAML | Phân đoạn cú pháp và bộ nhận diện tín hiệu Spring Boot / NestJS / DB / JWT |
+| **Vector & Embedding** | PostgreSQL 16 + `pgvector` (HNSW), Ollama (`bge-m3`) | Nhúng vector 1024 chiều trên NVIDIA GPU và truy vấn tương đồng cosine |
+| **LLM** | Google Gemini API | Gợi ý kỹ năng từ JD và sinh giải thích/tóm tắt bằng chứng tiếng Việt |
+| **Hạ tầng & CI/CD** | Docker Compose, GitHub Actions, GHCR | Đóng gói đa dịch vụ, kiểm thử tự động và xuất bản Docker image |
+
+---
+
+## Cấu trúc dự án
 
 ```text
 jd-evidence-matching/
-│
-├── 📁 apps/                  ──► [HỆ THỐNG PHẦN MỀM DOANH NGHIỆP]
-│   ├── frontend/             (Giao diện Web: React + Vite + TailwindCSS - Đang phát triển)
-│   ├── backend-service/      (Cổng nghiệp vụ: Spring Boot 3 & Java 21, Port 8080)
-│   ├── ai-engine/            (Tầng AI & Parser: FastAPI, Tree-sitter AST, BGE-M3, Port 8001)
-│   ├── database/             (Cơ sở dữ liệu Vector: PostgreSQL 16 + pgvector init)
-│   └── docker-compose.yml    (Khởi chạy toàn bộ hệ sinh thái ứng dụng)
-│
-├── 📁 research/              ──► [NGHIÊN CỨU THỰC NGHIỆM & SANER 2027 REPLICATION]
-│   ├── dataset/              (Kho ngữ liệu kép 872 chunks, 882 ground-truth pairs, 12 retrieval runs)
-│   ├── scripts/              (Kịch bản đo lường: evaluate_retrieval, evaluate_syntax, calculate_kappa...)
-│   ├── tests/                (Bộ 100/100 unit tests tự động - kiểm tra toán học và tính bất biến)
-│   ├── paper/                (Bản thảo LaTeX modular & File PDF 5 trang chính thức đã nộp)
-│   ├── report/               (Báo cáo kỹ thuật chi tiết results_report.pdf & tables_compendium.pdf)
-│   ├── requirements.txt      (Môi trường Python phục vụ tái lập nghiên cứu)
-│   ├── run_all.bat / .sh     (Lệnh 1-click tái lập toàn bộ thí nghiệm)
-│   └── README.md             (Đặc tả chi tiết 34.5 KB dành cho Reviewer hội nghị)
-│
-├── 📁 docs/                  ──► [HỒ SƠ HỌC THUẬT & TÀI LIỆU ĐỒ ÁN UIT]
-│   └── Đồ án 1/              (Tài liệu Thiết kế kỹ thuật DOC-03, Đặc tả yêu cầu FR/NFR, Đề cương)
-│
-├── docker-compose.yml        (Lệnh 1-click chạy toàn bộ dịch vụ web từ root)
-├── pytest.ini                (Cấu hình test tự động từ thư mục gốc)
-├── .env                      (Biến môi trường)
-└── .gitignore                (Quy tắc loại trừ mã nguồn rác)
+├── apps/
+│   ├── frontend/           # React + Vite web UI
+│   ├── backend-service/    # Spring Boot 3 (Java 21) gateway & JD/skill APIs
+│   ├── ai-engine/          # FastAPI + Celery + Tree-sitter AST + BGE-M3 retrieval engine
+│   ├── database/init/      # PostgreSQL + pgvector initialization & enterprise schema
+│   ├── tests/              # End-to-end smoke test (smoke.mjs)
+│   └── README.md           # Tài liệu kiến trúc chi tiết tầng ứng dụng
+├── docs/
+│   └── diagrams/           # Sơ đồ kiến trúc pipeline (.png, .svg, .excalidraw)
+├── .github/workflows/      # CI (test & build validation) và CD (push image lên GHCR)
+├── docker-compose.yml      # Điều phối toàn bộ stack (mặc định GPU cho BGE-M3)
+├── .env.example            # Mẫu biến môi trường
+└── pytest.ini              # Cấu hình chạy pytest cho AI Engine
 ```
 
----
-
-## 📊 Kết Quả Nghiên Cứu Thực Nghiệm Cốt Lõi (SANER 2027)
-
-Thực nghiệm trên 25 JDs, 40 repositories và 3 tầng truy xuất (BM25, Dense Bi-Encoder BGE-M3, Cross-Encoder Reranker) mang lại những phát hiện quan trọng:
-
-1. **Hiệu ứng đột phá của Progressive Context Header đối với AST:**  
-   Gắn Context Header (`// File: ... // Class: ... // Method: ...`) giúp AST tăng vọt $\text{NDCG@10}$ từ **0.341 lên 0.487** ($\Delta = +0.146, p_{\text{Holm}} < 0.001$, thắng 23/25 JDs).
-2. **Ưu thế mật độ token của Line-based (50 LOC):**  
-   Cửa sổ 50 dòng có Header đạt hiệu năng truy xuất tổng thể cao nhất ($\text{NDCG@10} = \mathbf{0.621}$).
-3. **Bảo toàn ranh giới cú pháp:**  
-   AST bảo toàn **87.2% – 90.9%** ranh giới cú pháp nguyên vẹn (với tỷ lệ fallback lỗi là **0.0%**), trong khi Line-based chém đứt **56.0%** ranh giới cú pháp (cắt ngang hàm, `if`, `try-catch`).
-
-| Cấu hình Thực nghiệm (Reranking Tier) | Context Header | NDCG@10 [95% CI] | NDCG@1 | MRR@10 | bpref | Tính Toàn Vẹn Cú Pháp |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Line-based (50 LOC)** | Có | **0.621** [0.555, 0.682] | **0.800** | 0.950 | **0.353** | 44.0% (56.0% bị vỡ) |
-| **Line-based (50 LOC)** | Không | 0.580 [0.505, 0.649] | **0.800** | **0.953** | 0.300 | 44.0% (56.0% bị vỡ) |
-| **AST Progressive (Method-level)** | Có | 0.487 [0.419, 0.551] | 0.740 | 0.896 | 0.241 | **87.2% – 90.9%** (Nguyên vẹn) |
-| **AST Progressive (Method-level)** | Không | 0.341 [0.263, 0.421] | 0.340 | 0.699 | 0.170 | **87.2% – 90.9%** (Nguyên vẹn) |
+Xem mô tả chi tiết luồng nghiệp vụ và kỹ thuật tại [apps/README.md](apps/README.md).
 
 ---
 
-## 🚀 Hướng Dẫn Cài Đặt & Khởi Chạy
+## Cài đặt & Khởi chạy
 
-### 1. Khởi chạy Ứng dụng Web Doanh nghiệp (`apps/`)
-Yêu cầu đã cài đặt **Docker** và **Docker Compose**:
+### Yêu cầu
+- **Docker** và **Docker Compose** (hỗ trợ **NVIDIA Container Toolkit** cho dịch vụ `embeddings` chạy `bge-m3` trên GPU).
+- API key của **Google Gemini** (`GEMINI_API_KEY`) để dùng tính năng gợi ý kỹ năng JD và giải thích bằng chứng.
+
+### 1. Cấu hình biến môi trường
 ```bash
-# Khởi động đồng bộ PostgreSQL (pgvector), FastAPI (AI Engine) và Spring Boot (Backend):
-docker-compose up -d
+cp .env.example .env
 ```
-* **Backend Service (Spring Boot):** `http://localhost:8080`
-* **AI Engine Swagger API (FastAPI):** `http://localhost:8001/docs`
-* **Cơ sở dữ liệu PostgreSQL Vector:** `localhost:5433`
+Cập nhật các giá trị cần thiết trong `.env` (đặc biệt là `GEMINI_API_KEY` và tùy chọn `GITHUB_PERSONAL_TOKEN` để tăng giới hạn gọi GitHub API).
 
----
-
-### 2. Tái Lập Thí Nghiệm & Chạy Bộ Kiểm Thử (`research/`)
-Yêu cầu Python 3.11+:
+### 2. Khởi chạy toàn bộ hệ thống bằng Docker Compose
 ```bash
-# Cài đặt các thư viện cần thiết
-pip install -r research/requirements.txt
-
-# 1. Chạy toàn bộ bộ 100/100 unit tests (Toán học, Mã băm bảo toàn nhãn, Kiểm toán văn bản):
-python -m pytest
-
-# 2. Đo hệ số đồng thuận liên thẩm định viên (Bảng 3.1, Kappa = 0.9822):
-python research/scripts/calculate_kappa.py
-
-# 3. Đo lường ranh giới cú pháp Tree-sitter & độ dài token (Bảng 3.2):
-python research/scripts/evaluate_syntax.py
-
-# 4. Tái lập ma trận 2x2 Factorial & Kiểm định Wilcoxon Holm-Bonferroni (Bảng 1, Bảng 2):
-python research/scripts/evaluate_retrieval.py
-
-# 5. Chạy kịch bản kiểm toán toàn diện tính trung thực khoa học:
-python research/scripts/audit_code_and_data_integrity.py
+docker compose up -d --build
 ```
+Docker Compose sẽ tự động khởi chạy PostgreSQL + `pgvector`, chạy migration schema, kéo mô hình `bge-m3` vào Ollama (GPU), khởi động Redis, FastAPI AI Engine, Celery Worker và đóng gói React Frontend vào Spring Boot Backend.
+
+### 3. Địa chỉ truy cập
+- **Web Application (React + Spring Boot):** `http://localhost:8080`
+- **Landing Page:** `http://localhost:8080/landing.html`
+- **AI Engine Swagger UI (FastAPI):** `http://localhost:8001/docs`
+- **AI Engine Health Check:** `http://localhost:8001/health`
+- **PostgreSQL + pgvector:** `localhost:5433`
 
 ---
 
-## 👥 Nhóm Tác Giả & Đơn Vị Thực Hiện
+## Kiểm thử
 
-* **Sinh viên nghiên cứu & thực hiện (Khoa Công nghệ Phần mềm, UIT - VNU-HCM):**
-  * **Phạm Viết Quang Huy** – MSSV: 24520692
-  * **Nguyễn Ngọc Thu An**  – MSSV: 24520063
-* **Cán bộ hướng dẫn khoa học:**
-  * **ThS. Trần Thị Hồng Yến** – Giảng viên Khoa Công nghệ Phần mềm, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM
-* **Trích dẫn nghiên cứu (BibTeX):**
-```bibtex
-@inproceedings{huy2027empirical,
-  title={An Empirical Evaluation of Source Code Chunking and Context Headers for Requirement Evidence Retrieval},
-  author={Anonymous Authors},
-  booktitle={Proceedings of the 34th IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER 2027) - Early Research Achievements (ERA) Track},
-  year={2027}
-}
-```
+- **AI Engine (Python / pytest):**
+  ```bash
+  # Chạy từ thư mục gốc (đã cấu hình sẵn trong pytest.ini)
+  python -m pytest -v
+  ```
+- **Backend Service (Spring Boot / Maven):**
+  ```bash
+  cd apps/backend-service
+  ./mvnw test          # Trên Windows: .\mvnw.cmd test
+  ```
+- **Frontend (React / Node 22+):**
+  ```bash
+  cd apps/frontend
+  npm ci
+  node --test tests/*.test.mjs
+  npm run build
+  ```
+- **Kiểm tra cấu hình Docker Compose:**
+  ```bash
+  docker compose config --quiet
+  ```
+- **Smoke Test End-to-End (khi stack đang chạy tại `http://localhost:8080`):**
+  ```bash
+  node apps/tests/smoke.mjs
+  ```
+
+---
+
+## Giấy phép
+
+Dự án được phát hành theo giấy phép **MIT** — xem chi tiết tại [LICENSE](LICENSE).

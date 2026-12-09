@@ -1,5 +1,6 @@
 package com.matching;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,19 +9,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.multipart.MultipartFile;
 import reactor.core.publisher.Mono;
-import com.matching.client.AiEngineClient;
-import com.matching.dto.request.EvaluateAsyncRequest;
-import com.matching.dto.request.ExtractSkillsRequest;
-import com.matching.dto.response.*;
+import com.matching.infrastructure.aiengine.AiEngineClient;
+import com.matching.contract.response.*;
 
 import java.util.List;
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -39,39 +42,7 @@ public class MatchingFlowIntegrationTest {
     private AiEngineClient aiEngineClient;
 
     @Test
-    @DisplayName("Test 1: Kích hoạt đối sánh bất đồng bộ nhận mã 202 Accepted (Mục 4.3)")
-    void testEvaluateAsyncFlow() throws Exception {
-        UUID jobId = UUID.randomUUID();
-        String taskId = UUID.randomUUID().toString();
-
-        EvaluateAsyncResponse mockResponse = EvaluateAsyncResponse.builder()
-                .taskId(taskId)
-                .status("PROCESSING")
-                .isCached(false)
-                .build();
-
-        Mockito.when(aiEngineClient.evaluateAsync(Mockito.any(EvaluateAsyncRequest.class)))
-                .thenReturn(Mono.just(ApiResponse.accepted("Đã tiếp nhận yêu cầu phân tích.", mockResponse)));
-
-        EvaluateAsyncRequest request = EvaluateAsyncRequest.builder()
-                .jobId(jobId)
-                .candidateName("Nguyễn Văn A")
-                .githubRepoUrl("https://github.com/nguyenvana/spring-ecommerce-api")
-                .commitHash("7b8f9e0123456789abcdef0123456789abcdef01")
-                .build();
-
-        mockMvc.perform(post("/api/v1/matching/evaluate-async")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isAccepted())
-                .andExpect(jsonPath("$.code", is(202)))
-                .andExpect(jsonPath("$.status", is("ACCEPTED")))
-                .andExpect(jsonPath("$.data.task_id", is(taskId)))
-                .andExpect(jsonPath("$.data.status", is("PROCESSING")));
-    }
-
-    @Test
-    @DisplayName("Test 2: Polling trạng thái tác vụ ngầm nhận mã 200 OK (Mục 4.4 Endpoint 1)")
+    @DisplayName("Test 1: Polling trạng thái tác vụ ngầm nhận mã 200 OK")
     void testPollingTaskStatusFlow() throws Exception {
         String taskId = UUID.randomUUID().toString();
 
@@ -95,94 +66,110 @@ public class MatchingFlowIntegrationTest {
     }
 
     @Test
-    @DisplayName("Test 3: Truy vấn danh sách xếp hạng ứng viên và minh chứng code (Mục 4.4 Endpoint 2)")
-    void testGetJobResultsFlow() throws Exception {
+    @DisplayName("Test 2: Chuyển tiếp luồng Enterprise lấy kết quả xếp hạng ứng viên")
+    void testEnterpriseResultsFlow() throws Exception {
         UUID jobId = UUID.randomUUID();
+        JsonNode mockNode = objectMapper.readTree("""
+                {
+                  "code": 200,
+                  "status": "SUCCESS",
+                  "data": {
+                    "outdated_count": 0,
+                    "ranking": [
+                      {
+                        "rank": 1,
+                        "candidate_name": "Nguyễn Văn A",
+                        "coverage_score": 100.0,
+                        "total_score": 78.5,
+                        "skills_assessment": [
+                          { "skill_name": "Spring Boot", "score": 82.0, "evidence_level": "intent_match" }
+                        ]
+                      }
+                    ]
+                  }
+                }
+                """);
 
-        JobResultsResponse mockResponse = JobResultsResponse.builder()
-                .jobId(jobId)
-                .ranking(List.of(
-                        JobResultsResponse.CandidateRankingDto.builder()
-                                .rank(1)
-                                .candidateName("Nguyễn Văn A")
-                                .totalScore(88.5)
-                                .faithfulnessScore(0.92)
-                                .skillsAssessment(List.of(
-                                        JobResultsResponse.SkillAssessmentDto.builder()
-                                                .skillName("Spring Boot")
-                                                .score(95.0)
-                                                .evidenceCodeChunk(JobResultsResponse.EvidenceCodeChunkDto.builder()
-                                                        .filePath("src/main/java/com/app/controller/OrderController.java")
-                                                        .codeSnippet("@PostMapping(\"/orders\")...")
-                                                        .build())
-                                                .llmExplanation("Hiện thực đầy đủ REST Controller.")
-                                                .build()
-                                ))
-                                .build()
-                ))
-                .build();
+        Mockito.when(aiEngineClient.enterpriseRequest(
+                        Mockito.eq(HttpMethod.GET),
+                        Mockito.eq("/jobs/" + jobId + "/results"),
+                        Mockito.isNull()))
+                .thenReturn(Mono.just(mockNode));
 
-        Mockito.when(aiEngineClient.getJobResults(jobId))
-                .thenReturn(Mono.just(ApiResponse.success(mockResponse)));
-
-        mockMvc.perform(get("/api/v1/matching/jobs/{job_id}/results", jobId)
+        mockMvc.perform(get("/api/v1/enterprise/jobs/{job_id}/results", jobId)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code", is(200)))
-                .andExpect(jsonPath("$.status", is("SUCCESS")))
                 .andExpect(jsonPath("$.data.ranking[0].candidate_name", is("Nguyễn Văn A")))
                 .andExpect(jsonPath("$.data.ranking[0].skills_assessment[0].skill_name", is("Spring Boot")));
     }
 
     @Test
-    @DisplayName("Test 4: Bóc tách kỹ năng từ JD và lưu vào CSDL (Mục 4.2)")
-    void testExtractSkillsFlow() throws Exception {
-        ExtractSkillsRequest request = ExtractSkillsRequest.builder()
-                .jobTitle("Backend Java Software Engineer")
-                .rawJdText("Yêu cầu thành thạo Java 17, Spring Boot, JPA, Docker.")
-                .build();
+    @DisplayName("Test 3: Chuyển tiếp luồng Enterprise kích hoạt đối sánh ứng viên (202 Accepted)")
+    void testEnterpriseEvaluateFlow() throws Exception {
+        UUID jobId = UUID.randomUUID();
+        UUID candidateId = UUID.randomUUID();
+        String taskId = UUID.randomUUID().toString();
+        JsonNode mockNode = objectMapper.readTree(
+                "{\"code\":202,\"status\":\"ACCEPTED\",\"data\":{\"task_id\":\"" + taskId + "\"}}");
 
-        ExtractSkillsResponse mockResponse = ExtractSkillsResponse.builder()
-                .skills(List.of(
-                        ExtractSkillsResponse.SkillItemDto.builder()
-                                .skillName("Java")
-                                .category("LANGUAGE")
-                                .importance("MANDATORY")
-                                .weight(0.3)
-                                .build(),
-                        ExtractSkillsResponse.SkillItemDto.builder()
-                                .skillName("Spring Boot")
-                                .category("FRAMEWORK")
-                                .importance("MANDATORY")
-                                .weight(0.3)
+        Mockito.when(aiEngineClient.enterpriseRequest(
+                        Mockito.eq(HttpMethod.POST),
+                        Mockito.eq("/jobs/" + jobId + "/candidates/" + candidateId + "/evaluate"),
+                        Mockito.any(JsonNode.class)))
+                .thenReturn(Mono.just(mockNode));
+
+        mockMvc.perform(post("/api/v1/enterprise/jobs/{job_id}/candidates/{candidate_id}/evaluate", jobId, candidateId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"revision\":1}"))
+                .andExpect(status().isAccepted())
+                .andExpect(jsonPath("$.data.task_id", is(taskId)));
+    }
+
+    @Test
+    @DisplayName("Test 4: Upload CV PDF và bóc tách tên ứng viên + kho GitHub")
+    void testExtractCvPdfFlow() throws Exception {
+        CvExtractResponse mockResponse = CvExtractResponse.builder()
+                .candidateName("Nguyễn Văn A")
+                .githubRepos(List.of(
+                        CvExtractResponse.GitHubRepoDto.builder()
+                                .url("https://github.com/example-org/sample-backend")
+                                .owner("example-org")
+                                .repoName("sample-backend")
+                                .source("annotation")
                                 .build()
                 ))
                 .build();
 
-        Mockito.when(aiEngineClient.extractSkills(Mockito.any(ExtractSkillsRequest.class)))
+        Mockito.when(aiEngineClient.extractCv(Mockito.any(MultipartFile.class)))
                 .thenReturn(Mono.just(ApiResponse.success(mockResponse)));
 
-        mockMvc.perform(post("/api/v1/jobs/extract-skills")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
+        MockMultipartFile pdfFile = new MockMultipartFile(
+                "file",
+                "candidate-cv.pdf",
+                MediaType.APPLICATION_PDF_VALUE,
+                "%PDF-1.4 fake pdf content".getBytes()
+        );
+
+        mockMvc.perform(multipart("/api/v1/cv/extract").file(pdfFile))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code", is(200)))
-                .andExpect(jsonPath("$.data.job_id", not(emptyOrNullString())))
-                .andExpect(jsonPath("$.data.skills[0].skill_name", is("Java")))
-                .andExpect(jsonPath("$.data.skills[1].skill_name", is("Spring Boot")));
+                .andExpect(jsonPath("$.data.candidate_name", is("Nguyễn Văn A")))
+                .andExpect(jsonPath("$.data.github_repos[0].repo_name", is("sample-backend")))
+                .andExpect(jsonPath("$.data.github_repos[0].source", is("annotation")));
     }
 
     @Test
-    @DisplayName("Test 5: Validation xử lý lỗi INVALID_INPUT_DATA (400)")
-    void testValidationErrorFlow() throws Exception {
-        ExtractSkillsRequest badRequest = ExtractSkillsRequest.builder()
-                .jobTitle("") // Trống tiêu đề
-                .rawJdText("ngắn") // Dưới 10 ký tự
-                .build();
+    @DisplayName("Test 5: Từ chối tệp CV không phải định dạng PDF (400)")
+    void testExtractCvRejectsNonPdf() throws Exception {
+        MockMultipartFile docFile = new MockMultipartFile(
+                "file",
+                "resume.docx",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "fake docx".getBytes()
+        );
 
-        mockMvc.perform(post("/api/v1/jobs/extract-skills")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(badRequest)))
+        mockMvc.perform(multipart("/api/v1/cv/extract").file(docFile))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code", is(400)))
                 .andExpect(jsonPath("$.status", is("INVALID_INPUT_DATA")));

@@ -3,12 +3,10 @@
     "*.sql": "postgres"
   },
   "python.analysis.extraPaths": [
-    "./ai-engine",
-    "./scripts"
+    "./apps/ai-engine"
   ],
   "python.autoComplete.extraPaths": [
-    "./ai-engine",
-    "./scripts"
+    "./apps/ai-engine"
   ],
   "files.exclude": {
     "**/scratch/temp_repos_cache/**": true,

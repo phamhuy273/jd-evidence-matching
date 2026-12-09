@@ -5,12 +5,13 @@ và các API endpoints liên quan.
 """
 
 import io
+import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfWriter
 from pypdf.annotations import Link
 
 from main import app
-from services.cv_extractor import (
+from engine.infrastructure.pdf import (
     _find_github_in_text,
     _guess_candidate_name,
     extract_cv_info
@@ -19,14 +20,16 @@ from services.cv_extractor import (
 client = TestClient(app)
 
 
-def _create_sample_pdf(with_link: bool = True) -> bytes:
+def _create_sample_pdf(
+    with_link: bool = True, url: str = "https://github.com/example-candidate/hidden-portfolio"
+) -> bytes:
     """Helper tạo file PDF nhị phân trong bộ nhớ để phục vụ test."""
     writer = PdfWriter()
     writer.add_blank_page(width=300, height=300)
     if with_link:
         link = Link(
             rect=(10, 10, 200, 30),
-            url="https://github.com/phamhuy273/hidden-portfolio"
+            url=url
         )
         writer.add_annotation(page_number=0, annotation=link)
     buf = io.BytesIO()
@@ -64,7 +67,7 @@ def test_annotation_link_detection():
     pdf_bytes = _create_sample_pdf(with_link=True)
     result = extract_cv_info(pdf_bytes)
     assert len(result.github_repos) >= 1
-    assert result.github_repos[0].owner == "phamhuy273"
+    assert result.github_repos[0].owner == "example-candidate"
     assert result.github_repos[0].repo_name == "hidden-portfolio"
     assert result.github_repos[0].source == "annotation"
 
@@ -90,14 +93,24 @@ def test_api_extract_invalid_file_type():
     assert "chỉ hỗ trợ định dạng file PDF" in response.json()["detail"]
 
 
-def test_api_evaluate_with_cv():
-    pdf_bytes = _create_sample_pdf(with_link=True)
+def test_api_extract_valid_pdf_without_repo():
     response = client.post(
-        "/api/v1/cv/evaluate-with-cv",
-        data={"job_id": "job-abc-123", "candidate_name": "Phạm Huy"},
-        files={"file": ("cv.pdf", pdf_bytes, "application/pdf")}
+        "/api/v1/cv/extract",
+        files={"file": ("cv.pdf", _create_sample_pdf(with_link=False), "application/pdf")},
     )
-    assert response.status_code == 202
-    res = response.json()
-    assert res["status"] == "ACCEPTED"
-    assert "task_id" in res["data"]
+    assert response.status_code == 200
+    assert response.json()["data"]["github_repos"] == []
+
+
+def test_corrupted_pdf_returns_400():
+    response = client.post(
+        "/api/v1/cv/extract",
+        files={"file": ("broken.pdf", b"%PDF-1.4\nBroken file", "application/pdf")},
+    )
+    assert response.status_code == 400
+    assert "Không thể đọc tệp PDF" in response.json()["detail"]
+
+
+def test_annotation_subpath_resolves_to_repo_root():
+    data = extract_cv_info(_create_sample_pdf(url="https://github.com/example/project/tree/main/src?tab=readme"))
+    assert data.github_repos[0].url == "https://github.com/example/project"

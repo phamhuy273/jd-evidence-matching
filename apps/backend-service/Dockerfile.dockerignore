@@ -1,0 +1,15 @@
+**
+!apps/
+!apps/backend-service/
+!apps/backend-service/mvnw
+!apps/backend-service/pom.xml
+!apps/backend-service/.mvn/
+!apps/backend-service/.mvn/**
+!apps/backend-service/src/
+!apps/backend-service/src/**
+!apps/frontend/
+!apps/frontend/package.json
+!apps/frontend/package-lock.json
+!apps/frontend/vite.config.js
+!apps/frontend/src/
+!apps/frontend/src/**
