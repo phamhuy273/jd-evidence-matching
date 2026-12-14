@@ -31,6 +31,7 @@ export function CandidateForm({ jobId, onSaved, disabled }) {
 
   return <section aria-labelledby="candidates-heading" className="recruit-section">
     <h2 id="candidates-heading" className="sub-legend">Nạp ứng viên và kho GitHub</h2>
+    <p className="section-sub">Tải CV PDF để tự điền thông tin hoặc nhập trực tiếp kho GitHub công khai.</p>
     <form onSubmit={submit}>
       <fieldset disabled={busy || disabled} className="recruit-fields">
         <CvUpload key={jobId} onExtract={applyCv} onClear={() => {
@@ -38,8 +39,12 @@ export function CandidateForm({ jobId, onSaved, disabled }) {
           if (cv.repo) setUrls((previous) => previous.split(/\s+/).filter((url) => url && url !== cv.repo).join("\n"));
           setCv({});
         }} selectedRepo={cv.repo} disabled={busy || disabled} />
-        <label>Họ tên<input required type="text" value={name} maxLength={150} onChange={(e) => setName(e.target.value)} /></label>
-        <label>Email <span className="field-hint">Tùy chọn</span><input type="email" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label>Họ tên
+          <input required type="text" placeholder="Nguyễn Văn A" value={name} maxLength={150} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label>Email <span className="field-hint">Tùy chọn</span>
+          <input type="email" placeholder="ungvien@email.com" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
+        </label>
         <label>Kho GitHub công khai <span className="field-hint">Mỗi URL một dòng</span>
           <textarea required rows={3} value={urls} onChange={(e) => setUrls(e.target.value)} placeholder="https://github.com/owner/repo" />
         </label>

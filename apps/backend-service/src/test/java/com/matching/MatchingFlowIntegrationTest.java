@@ -30,6 +30,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(AuthenticatedApiTestSetup.class)
+@org.springframework.security.test.context.support.WithMockUser(roles = "EMPLOYER")
 public class MatchingFlowIntegrationTest {
 
     @Autowired
@@ -40,6 +42,17 @@ public class MatchingFlowIntegrationTest {
 
     @MockBean
     private AiEngineClient aiEngineClient;
+
+    @MockBean
+    private com.matching.application.service.RecruitmentIdentity identity;
+
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate database;
+
+    @org.junit.jupiter.api.BeforeEach
+    void prepareTaskTable() {
+        database.execute("CREATE TABLE IF NOT EXISTS employer_tasks(task_id UUID PRIMARY KEY, job_id UUID NOT NULL)");
+    }
 
     @Test
     @DisplayName("Test 1: Polling trạng thái tác vụ ngầm nhận mã 200 OK")

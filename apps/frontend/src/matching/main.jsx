@@ -1,6 +1,9 @@
 import { createRoot } from "react-dom/client";
-import { Workspace } from "./Workspace.jsx";
+import { RecruitmentApp } from "../auth/RecruitmentApp.jsx";
 import "../styles/matching.css";
 import "../styles/workspace-tabs.css";
 
-createRoot(document.getElementById("root")).render(<Workspace />);
+import "../styles/recruitment.css";
+
+createRoot(document.getElementById("root")).render(<RecruitmentApp />);
+import "../styles/auth.css";

@@ -96,7 +96,6 @@ jd-evidence-matching/
 │   │   │   │   ├── typescript/          # Luật NestJS, TS contracts, JS ORM & Prisma
 │   │   │   │   └── python/              # Luật Python HTTP, JWT & PostgreSQL
 │   │   │   └── infrastructure/          # PostgreSQL/pgvector, Ollama GPU, Gemini, GitHub & PDF/DOCX
-│   │   ├── scripts/                     # Công cụ truy vết truy xuất (trace_retrieval.py)
 │   │   └── tests/                       # Bộ kiểm thử hồi quy & benchmark (pytest)
 │   ├── database/init/                   # Schema PostgreSQL 16 + pgvector (01-Schema, 02-Enterprise)
 │   ├── tests/                           # End-to-end smoke test (smoke.mjs)
@@ -142,9 +141,8 @@ docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --bu
 
 ### 3. Địa chỉ truy cập
 - **Web Application (React + Spring Boot):** `http://localhost:8080` (hoặc cổng `WEB_PORT` trong `.env`)
-- **Landing Page:** `http://localhost:8080/landing.html`
-- **AI Engine Swagger UI (FastAPI):** `http://localhost:8001/docs`
-- **AI Engine Health & Metrics:** `http://localhost:8001/health` · `http://localhost:8001/metrics`
+- Trang giới thiệu mở tại `/`. Chọn **Đăng nhập** để mở `/workspace.html`. Khi đã đăng nhập, chọn **Vào làm việc** để trở lại phân hệ của bạn.
+- **AI Engine nội bộ:** `http://ai-engine:8001/docs`, `/health` và `/metrics` trong mạng Docker Compose.
 - **PostgreSQL + pgvector:** `localhost:5433`
 - **Grafana Dashboard (khi bật monitoring):** `http://localhost:3000` (mặc định `admin` / `admin`)
 - **Prometheus UI (khi bật monitoring):** `http://localhost:9090`

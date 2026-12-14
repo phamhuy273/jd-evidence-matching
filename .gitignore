@@ -23,3 +23,7 @@ __pycache__/
 # Archives & local logs
 *.log
 *.zip
+
+# Local scratch, QA artifacts, and generated exports
+/tmp/
+/output/

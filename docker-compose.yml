@@ -13,6 +13,13 @@ x-ai-environment: &ai-environment
   OLLAMA_URL: http://embeddings:11434
   CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/0}
   CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:-redis://redis:6379/1}
+  EVI_ENABLED: ${EVI_ENABLED:-false}
+  EVI_STUDENT_ENABLED: ${EVI_STUDENT_ENABLED:-false}
+  EVI_LIVE_TRANSCRIBE_ENABLED: ${EVI_LIVE_TRANSCRIBE_ENABLED:-false}
+  EVI_VOICE_ENABLED: ${EVI_VOICE_ENABLED:-false}
+  EVI_REALTIME_ENABLED: ${EVI_REALTIME_ENABLED:-false}
+  EVI_PRACTICE_ASSESSMENT_ENABLED: ${EVI_PRACTICE_ASSESSMENT_ENABLED:-false}
+  EVI_INTERNAL_TOKEN: ${EVI_INTERNAL_TOKEN:-}
 
 services:
   postgres-vector:
@@ -24,7 +31,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password_db_secret}
     ports:
-      - "${POSTGRES_PORT:-5433}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./apps/database/init:/docker-entrypoint-initdb.d
@@ -45,7 +52,13 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:-password_db_secret}
     volumes:
       - ./apps/database/init/02-Enterprise.sql:/migrations/02-Enterprise.sql:ro
-    entrypoint: ["psql", "--single-transaction", "--set", "ON_ERROR_STOP=1", "--file", "/migrations/02-Enterprise.sql"]
+      - ./apps/database/init/03-Recruitment.sql:/migrations/03-Recruitment.sql:ro
+      - ./apps/database/init/04-EvaluationRuns.sql:/migrations/04-EvaluationRuns.sql:ro
+      - ./apps/database/init/05-Interviews.sql:/migrations/05-Interviews.sql:ro
+      - ./apps/database/init/06-PracticeAssessment.sql:/migrations/06-PracticeAssessment.sql:ro
+      - ./apps/database/init/07-NativeInterview.sql:/migrations/07-NativeInterview.sql:ro
+      - ./apps/database/init/08-ExperienceBank.sql:/migrations/08-ExperienceBank.sql:ro
+    entrypoint: ["psql", "--single-transaction", "--set", "ON_ERROR_STOP=1", "--file", "/migrations/02-Enterprise.sql", "--file", "/migrations/03-Recruitment.sql", "--file", "/migrations/04-EvaluationRuns.sql", "--file", "/migrations/05-Interviews.sql", "--file", "/migrations/06-PracticeAssessment.sql", "--file", "/migrations/07-NativeInterview.sql", "--file", "/migrations/08-ExperienceBank.sql"]
     depends_on:
       postgres-vector:
         condition: service_healthy
@@ -93,13 +106,26 @@ services:
     networks:
       - app-network
 
+  evi-live:
+    profiles: ["native"]
+    build: *ai-build
+    command: ["uvicorn","engine.api.native_voice:app","--host","0.0.0.0","--port","8012","--ws-max-size","8192","--no-access-log"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-password_db_secret}@postgres-vector:5432/${POSTGRES_DB:-jd_matching_db}
+      EVI_LIVE_API_KEY: ${EVI_LIVE_API_KEY:-}
+      EVI_LIVE_ORIGINS: ${EVI_LIVE_ORIGINS:-http://localhost:8084,http://127.0.0.1:8084}
+    ports: ["127.0.0.1:8012:8012"]
+    depends_on:
+      database-migrations:
+        condition: service_completed_successfully
+    networks: [app-network]
+    restart: unless-stopped
+
   ai-engine:
     build: *ai-build
     env_file: *ai-env-files
     container_name: jd_matching_fastapi
     restart: always
-    ports:
-      - "8001:8001"
     environment: *ai-environment
     depends_on:
       redis:
@@ -137,6 +163,44 @@ services:
     networks:
       - app-network
 
+  evaluation-worker:
+    build: *ai-build
+    command: ["celery", "-A", "engine.application.workflows.tasks:celery_app", "worker", "--loglevel=INFO", "--concurrency=1", "-Q", "evaluations"]
+    env_file: *ai-env-files
+    environment: *ai-environment
+    restart: always
+    depends_on:
+      ai-engine:
+        condition: service_started
+    networks:
+      - app-network
+
+  interview-worker:
+    build: *ai-build
+    command: ["celery", "-A", "engine.application.workflows.tasks:celery_app", "worker", "--loglevel=INFO", "--concurrency=2", "-Q", "interviews"]
+    env_file: *ai-env-files
+    environment: *ai-environment
+    restart: always
+    depends_on:
+      ai-engine:
+        condition: service_started
+    networks:
+      - app-network
+
+  index-dispatcher:
+    build: *ai-build
+    command: ["python", "-m", "engine.application.workflows.outbox"]
+    env_file: *ai-env-files
+    environment: *ai-environment
+    restart: always
+    depends_on:
+      database-migrations:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    networks:
+      - app-network
+
   backend-service:
     build:
       context: .
@@ -150,6 +214,18 @@ services:
       - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-postgres}
       - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD:-password_db_secret}
       - AI_ENGINE_URL=http://ai-engine:8001
+      - RECRUITMENT_EMPLOYER_EMAIL=${RECRUITMENT_EMPLOYER_EMAIL:-}
+      - RECRUITMENT_EMPLOYER_PASSWORD=${RECRUITMENT_EMPLOYER_PASSWORD:-}
+      - RECRUITMENT_EMPLOYER_NAME=${RECRUITMENT_EMPLOYER_NAME:-}
+      - SERVER_SERVLET_SESSION_COOKIE_SECURE=${RECRUITMENT_SECURE_COOKIE:-false}
+      - EVI_ENABLED=${EVI_ENABLED:-false}
+      - EVI_STUDENT_ENABLED=${EVI_STUDENT_ENABLED:-false}
+      - EVI_NATIVE_URL=${EVI_NATIVE_URL:-}
+      - EVI_LIVE_TRANSCRIBE_ENABLED=${EVI_LIVE_TRANSCRIBE_ENABLED:-false}
+      - EVI_VOICE_ENABLED=${EVI_VOICE_ENABLED:-false}
+      - EVI_REALTIME_ENABLED=${EVI_REALTIME_ENABLED:-false}
+      - EVI_PRACTICE_ASSESSMENT_ENABLED=${EVI_PRACTICE_ASSESSMENT_ENABLED:-false}
+      - EVI_INTERNAL_TOKEN=${EVI_INTERNAL_TOKEN:-}
     depends_on:
       - postgres-vector
       - ai-engine

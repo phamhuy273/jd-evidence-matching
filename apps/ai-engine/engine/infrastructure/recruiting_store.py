@@ -27,35 +27,59 @@ def add_candidate(cur, job_id, name, email, repositories):
 
 
 def candidate_list(cur, job_id):
-    cur.execute("""SELECT c.id,c.name,c.email,cr.id,cr.url,cr.status,cr.error,r.commit_hash
+    cur.execute("""SELECT c.id,c.name,c.email,c.status,c.source,c.cv_document_id,cr.id,cr.url,cr.status,cr.error,
+                          coalesce(r.commit_hash,case when length(cr.requested_ref)=40 then cr.requested_ref end),
+                          c.status_version,latest.id,latest.status,latest.progress,latest.error_code,
+                          latest.partial,latest.job_revision,latest.snapshot_ids,latest.assessment_version,j.revision,cr.repo_id
                    FROM candidates c JOIN candidate_repositories cr ON cr.candidate_id=c.id
+                   JOIN job_descriptions j ON j.id=c.jd_id
+                   LEFT JOIN LATERAL (
+                       SELECT * FROM evaluation_runs WHERE candidate_id=c.id ORDER BY created_at DESC,id DESC LIMIT 1
+                   ) latest ON true
                    LEFT JOIN repositories r ON r.id=cr.repo_id WHERE c.jd_id=%s
-                   ORDER BY c.created_at,c.id,cr.url""", (job_id,))
+                   ORDER BY c.created_at DESC,c.id,cr.url""", (job_id,))
     candidates = {}
-    for cid, name, email, rid, url, state, error, sha in cur.fetchall():
-        candidate = candidates.setdefault(str(cid), dict(id=str(cid), name=name, email=email, repositories=[]))
-        candidate["repositories"].append(dict(id=str(rid), url=url, status=state, error=error, commit_hash=sha))
+    for (cid, name, email, status, source, cv, rid, url, state, error, sha, version, run_id,
+         run_state, progress, code, partial, revision, snapshots, assessment_version, current_revision,
+         repo_id) in cur.fetchall():
+        withdrawn = status == "WITHDRAWN"
+        candidate = candidates.setdefault(str(cid), dict(id=str(cid), name=name, email=None if withdrawn else email,
+                                          status=status, source=source, has_cv=bool(cv) and not withdrawn, repositories=[]))
+        if not withdrawn:
+            candidate["version"] = version
+            if run_id:
+                run = candidate.setdefault("run", dict(id=str(run_id), status=run_state, progress=progress,
+                                                       error_code=code, partial=partial, revision=revision))
+                if run_state == "SUCCEEDED" and (
+                    revision != current_revision or assessment_version != ASSESSMENT_VERSION
+                    or state in ("PENDING", "PROCESSING") or (state == "COMPLETED" and repo_id not in snapshots)
+                ):
+                    run["status"] = "STALE"
+            candidate["repositories"].append(dict(id=str(rid), url=url, status=state, error=error, commit_hash=sha))
     return list(candidates.values())
 
 
 def start_index(cur, repository_id, task_id):
-    cur.execute("""UPDATE candidate_repositories SET status='PROCESSING'
-                   WHERE id=%s AND status IN ('PENDING','PROCESSING') AND task_id=%s RETURNING url,requested_ref""",
+    cur.execute("""UPDATE candidate_repositories r SET status='PROCESSING',heartbeat_at=now()
+                   FROM candidates c WHERE r.candidate_id=c.id AND c.status<>'WITHDRAWN'
+                   AND r.id=%s AND r.status IN ('PENDING','PROCESSING') AND r.task_id=%s
+                   RETURNING r.url,r.requested_ref,r.resolved_at""",
                 (repository_id, task_id))
     return cur.fetchone()
 
 
 def finish_index(cur, repository_id, task_id, repo_id=None, error=None):
     cur.execute("""UPDATE candidate_repositories SET repo_id=%s,status=%s,error=%s
-                   WHERE id=%s AND task_id=%s""",
+                   WHERE id=%s AND task_id=%s AND status IN ('PENDING','PROCESSING')""",
                 (repo_id, "FAILED" if error else "COMPLETED", error, repository_id, task_id))
 
 
 def prepare_index(cur, repository_id, task_id, retry=False):
     states = ("FAILED",) if retry else ("PENDING",)
-    cur.execute("""UPDATE candidate_repositories SET status='PENDING',task_id=%s,error=NULL
-                   WHERE id=%s AND status=ANY(%s)
-                   AND (task_id IS NULL OR status='FAILED') RETURNING id""", (task_id, repository_id, list(states)))
+    cur.execute("""UPDATE candidate_repositories r SET status='PENDING',task_id=%s,error=NULL,recovery_count=0
+                   FROM candidates c WHERE c.id=r.candidate_id AND c.status<>'WITHDRAWN'
+                   AND r.id=%s AND r.status=ANY(%s)
+                   AND (r.task_id IS NULL OR r.status='FAILED') RETURNING r.id""", (task_id, repository_id, list(states)))
     return cur.fetchone() is not None
 
 
@@ -72,24 +96,28 @@ def job_skills(cur, job_id, revision):
     return skills
 
 
-def ready_repositories(cur, candidate_id, job_id):
+def ready_repositories(cur, candidate_id, job_id, allow_partial=False):
     cur.execute("""SELECT cr.repo_id,r.repo_url,r.commit_hash,c.name
                    FROM candidates c JOIN candidate_repositories cr ON cr.candidate_id=c.id
                    JOIN repositories r ON r.id=cr.repo_id
-                   WHERE c.id=%s AND c.jd_id=%s AND cr.status='COMPLETED'
+                   WHERE c.id=%s AND c.jd_id=%s AND c.status<>'WITHDRAWN' AND cr.status='COMPLETED'
+                   AND (%s OR NOT EXISTS (SELECT 1 FROM candidate_repositories incomplete
+                           WHERE incomplete.candidate_id=c.id AND incomplete.status<>'COMPLETED'))
                    AND NOT EXISTS (SELECT 1 FROM candidate_repositories pending
                                    WHERE pending.candidate_id=c.id AND pending.status IN ('PENDING','PROCESSING'))
-                   ORDER BY r.repo_url,r.id""", (candidate_id, job_id))
+                   ORDER BY r.repo_url,r.id""", (candidate_id, job_id, allow_partial))
     return cur.fetchall()
 
 
-def outdated_indexes(cur, candidate_id, job_id, version):
+def outdated_indexes(cur, candidate_id, job_id, version, allow_partial=False):
     cur.execute("""SELECT r.id,r.repo_url,r.commit_hash
                    FROM candidate_repositories cr JOIN repositories r ON cr.repo_id=r.id
                    JOIN candidates c ON c.id=cr.candidate_id
-                   WHERE c.id=%s AND c.jd_id=%s AND cr.status='COMPLETED'
+                   WHERE c.id=%s AND c.jd_id=%s AND c.status<>'WITHDRAWN' AND cr.status='COMPLETED'
+                   AND (%s OR NOT EXISTS (SELECT 1 FROM candidate_repositories incomplete
+                           WHERE incomplete.candidate_id=c.id AND incomplete.status<>'COMPLETED'))
                      AND r.pipeline_version<>%s
-                   ORDER BY r.repo_url,r.commit_hash""", (candidate_id, job_id, version))
+                   ORDER BY r.repo_url,r.commit_hash""", (candidate_id, job_id, allow_partial, version))
     return cur.fetchall()
 
 
@@ -100,6 +128,9 @@ def replace_candidate_index(cur, candidate_id, previous_id, current_id):
 
 
 def add_assessment(cur, job_id, revision, candidate_id, repo_id, name, score, assessments, *, repository_ids):
+    cur.execute("SELECT 1 FROM candidates WHERE id=%s AND status<>'WITHDRAWN' FOR UPDATE", (candidate_id,))
+    if cur.fetchone() is None:
+        return False
     snapshot_ids = sorted(repository_ids)
     cur.execute("""INSERT INTO evaluation_results(jd_id,job_revision,candidate_id,repo_id,candidate_name,total_score,
                                                    skills_detail,assessment_version,snapshot_ids)
@@ -111,10 +142,11 @@ def add_assessment(cur, job_id, revision, candidate_id, repo_id, name, score, as
                                      AND status IN ('PENDING','PROCESSING')) RETURNING id""",
                 (revision, candidate_id, repo_id, name, score, Jsonb(assessments), ASSESSMENT_VERSION,
                  snapshot_ids, job_id, revision, snapshot_ids, candidate_id, candidate_id))
-    return cur.fetchone() is not None
+    row = cur.fetchone()
+    return row[0] if row else False
 
 
-def rankings(cur, job_id):
+def rankings(cur, job_id, index_version=None):
     cur.execute("""WITH scope AS (
                        SELECT j.id,j.revision,j.excluded_skills,ARRAY(SELECT skill_name FROM required_skills
                            WHERE jd_id=j.id ORDER BY skill_name) AS names
@@ -122,10 +154,11 @@ def rankings(cur, job_id):
                    latest AS (
                        SELECT DISTINCT ON (e.candidate_id) e.* FROM evaluation_results e
                        JOIN scope s ON e.jd_id=s.id AND e.job_revision=s.revision
+                       JOIN candidates c ON c.id=e.candidate_id AND c.status<>'WITHDRAWN'
                        WHERE e.candidate_id IS NOT NULL
                        ORDER BY e.candidate_id,e.created_at DESC,e.id DESC)
                    SELECT e.id,e.candidate_id,e.candidate_name,e.total_score,e.skills_detail,
-                          e.assessment_version=%s AND e.snapshot_ids=coverage.ready AND NOT coverage.pending,
+                          e.assessment_version=%s AND e.snapshot_ids=coverage.ready AND NOT coverage.pending AND NOT EXISTS (SELECT 1 FROM repositories r WHERE r.id=ANY(e.snapshot_ids) AND %s::text IS NOT NULL AND r.pipeline_version<>%s),
                           coverage.completed,coverage.total,scope.excluded_skills,scope.names
                    FROM latest e CROSS JOIN scope CROSS JOIN LATERAL (
                        SELECT array_agg(DISTINCT cr.repo_id ORDER BY cr.repo_id)
@@ -133,7 +166,7 @@ def rankings(cur, job_id):
                               count(*) FILTER (WHERE cr.status='COMPLETED' AND cr.repo_id IS NOT NULL) AS completed,
                               bool_or(cr.status IN ('PENDING','PROCESSING')) AS pending,count(*) AS total
                          FROM candidate_repositories cr WHERE cr.candidate_id=e.candidate_id) coverage""",
-                (job_id, ASSESSMENT_VERSION))
+                (job_id, ASSESSMENT_VERSION, index_version, index_version))
     ranking = []
     outdated = 0
     excluded = None
@@ -156,8 +189,13 @@ def rankings(cur, job_id):
 def assessment(cur, evaluation_id):
     cur.execute("""SELECT e.skills_detail FROM evaluation_results e
                    JOIN job_descriptions j ON j.id=e.jd_id AND j.revision=e.job_revision
+                   JOIN candidates c ON c.id=e.candidate_id AND c.status<>'WITHDRAWN'
                    WHERE e.id=%s AND e.assessment_version=%s AND e.candidate_id IS NOT NULL
-                     AND j.status='APPROVED'""", (evaluation_id, ASSESSMENT_VERSION))
+                     AND j.status='APPROVED'
+                     AND e.snapshot_ids=ARRAY(SELECT DISTINCT cr.repo_id FROM candidate_repositories cr
+                                              WHERE cr.candidate_id=c.id AND cr.status='COMPLETED' ORDER BY cr.repo_id)
+                     AND NOT EXISTS (SELECT 1 FROM candidate_repositories cr WHERE cr.candidate_id=c.id
+                                     AND cr.status IN ('PENDING','PROCESSING'))""", (evaluation_id, ASSESSMENT_VERSION))
     row = cur.fetchone()
     return row[0] if row else None
 

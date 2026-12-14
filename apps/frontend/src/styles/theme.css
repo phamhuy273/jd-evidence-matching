@@ -1,99 +1,243 @@
+/* Code Evidence Design System — Official Brand Identity (#FFFFFF / Frost #E8F9FF / Blue #2563EB / Violet #7C5CFF + Dark IDE Code) */
 :root {
   color-scheme: light;
-  --bg: #faf9f5;
-  --bg-alt: #f0f2fa;
+
+  /* Crisp Pure-White & Icy Frost Surfaces (Zero dull gray, zero beige/cream/yellow) */
+  --background: #ffffff;
+  --background-subtle: #fafcff;
+  --background-muted: #f1f6ff;
   --surface: #ffffff;
-  --surface-subtle: #f8faff;
-  --surface-muted: #eef2fb;
-  --surface-glass: rgb(250 249 245 / 92%);
-  --ink: #17233e;
-  --muted: #435371;
-  --subtle: #586a87;
-  --border: #dce4f2;
-  --border-strong: #aab9d3;
+  --surface-blue: #edf4ff;
+  --frost-light: #e8f9ff;
+  --canvas: #e9f0fb;
 
-  --primary: #244fc5;
-  --primary-hi: #2146aa;
-  --primary-hover: #193995;
+  /* Legacy aliases synced cleanly */
+  --bg: var(--background-subtle);
+  --bg-page: var(--background);
+  --bg-band: var(--background-subtle);
+  --surface-subtle: var(--background-subtle);
+  --surface-head: var(--background-subtle);
+  --surface-muted: var(--background-muted);
+  --surface-glass: rgb(255 255 255 / 92%);
+
+  /* Brand Cool Blue, Cyan & Subtle Logo Violet */
+  --primary: #2563eb;
+  --primary-hi: #1d4ed8;
+  --primary-hover: #1d4ed8;
+  --primary-light: #60a5fa;
+  --primary-soft-tint: #c4d9ff;
+  --accent-cyan: #0ea5e9;
+  --accent-violet: #7c5cff;
+  --accent-violet-soft: #c5baff;
   --on-primary: #ffffff;
-  --primary-rgb: 36 79 197;
-  --accent: #2f4293;
-  --accent-rgb: 47 66 147;
-  --ambient-rgb: 40 79 174;
+  --primary-rgb: 37 99 235;
+  --cyan-rgb: 14 165 233;
+  --primary-tint: #edf4ff;
+  --primary-border: #bfdbfe;
 
-  --warn-text: #92400e;
-  --warn-tint: #fffbeb;
-  --warn-border: #fde68a;
-  --danger: #dc2626;
+  /* High-Legibility Deep Navy Ink (Strong contrast, never pale/washed-out) */
+  --text-primary: #0b1220;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --ink: var(--text-primary);
+  --ink-secondary: #1e293b;
+  --muted: var(--text-secondary);
+  --subtle: var(--text-muted);
+
+  /* Crisp Cool Hairline Borders & Dividers */
+  --border: #d3deee;
+  --divider: #e6edf7;
+  --border-subtle: var(--divider);
+  --border-strong: #b9cadf;
+
+  /* Semantic Status (Crisp, unmistakable, high legibility) */
+  --success: #059669;
+  --success-text: #047857;
+  --success-soft: #ecfdf5;
+  --success-tint: var(--success-soft);
+  --success-border: #a7f3d0;
+
+  --partial: #2563eb;
+  --partial-text: #1d4ed8;
+  --partial-soft: #edf4ff;
+  --partial-border: #bfdbfe;
+
+  --missing: #475569;
+  --missing-soft: #f1f5fb;
+  --missing-border: #dce5f2;
+
+  --warn: #0284c7;
+  --warn-text: #0369a1;
+  --warn-tint: #f0f9ff;
+  --warn-border: #bae6fd;
+
+  --error: #dc2626;
+  --danger: var(--error);
   --danger-text: #b91c1c;
   --danger-tint: #fef2f2;
   --danger-border: #fecaca;
 
-  --shadow-sm: 0 1px 3px rgb(33 50 91 / 8%);
-  --shadow-panel: 0 18px 42px -27px rgb(33 50 91 / 24%), var(--shadow-sm);
-  --code-bg: #f4f7ff;
-  --code-head: #eaf0fd;
-  --tok-kw: #263ca7;
-  --tok-ann: #40539f;
-  --tok-str: #23566e;
-  --tok-num: #983b19;
-  --tok-cmt: #576884;
-  --tok-ln: #5c6e8a;
-}
+  /* Cool Natural Shadows */
+  --shadow-xs: 0 1px 2px rgb(11 18 32 / 5%);
+  --shadow-sm: 0 2px 8px -2px rgb(11 18 32 / 7%), 0 1px 2px rgb(11 18 32 / 4%);
+  --shadow-md: 0 16px 36px -14px rgb(15 23 42 / 14%), 0 4px 12px -4px rgb(37 99 235 / 8%);
+  --shadow-lg: 0 26px 60px -18px rgb(15 23 42 / 18%), 0 8px 22px -8px rgb(37 99 235 / 12%);
+  --shadow-panel: 0 1px 2px rgb(15 35 80 / 7%), 0 12px 30px -12px rgb(37 80 190 / 22%);
+  --shadow-card-hover: 0 2px 4px rgb(15 35 80 / 8%), 0 18px 38px -14px rgb(37 80 190 / 30%);
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #111827;
-  --bg-alt: #14203a;
-  --surface: #18243c;
-  --surface-subtle: #141e32;
-  --surface-muted: #212f4c;
-  --surface-glass: rgb(17 24 39 / 90%);
-  --ink: #f4f6ff;
-  --muted: #bac7df;
-  --subtle: #a0b0cc;
-  --border: #303e5b;
-  --border-strong: #566a91;
+  /* High-Contrast Dark IDE Code Viewer (Always dark slate for crisp developer focus) */
+  --code-bg: #0b1220;
+  --code-head: #111b2e;
+  --code-toolbar: #111b2e;
+  --code-border: #1e2d47;
+  --code-divider: #1a2740;
+  --code-hl: rgb(56 189 248 / 15%);
+  --code-hl-border: #38bdf8;
+  --code-ink: #e2e8f0;
+  --code-muted: #94a3b8;
+  --code-btn-bg: #162238;
+  --code-btn-hover: #1e2f4d;
+  --code-btn-border: #2a3d5e;
+  --tok-kw: #7dd3fc;
+  --tok-ann: #60a5fa;
+  --tok-str: #6ee7b7;
+  --tok-num: #93c5fd;
+  --tok-cmt: #64748b;
+  --tok-ln: #475569;
 
-  --primary: #8baaff;
-  --primary-hi: #aec3ff;
-  --primary-hover: #9db8ff;
-  --on-primary: #132145;
-  --primary-rgb: 139 170 255;
-  --accent: #a9bbf3;
-  --accent-rgb: 169 187 243;
-  --ambient-rgb: 165 187 249;
-
-  --warn-text: #fde68a;
-  --warn-tint: rgb(245 158 11 / 13%);
-  --warn-border: rgb(251 191 36 / 34%);
-  --danger: #f87171;
-  --danger-text: #fca5a5;
-  --danger-tint: rgb(239 68 68 / 14%);
-  --danger-border: rgb(248 113 113 / 36%);
-
-  --shadow-sm: 0 2px 6px rgb(0 0 0 / 36%);
-  --shadow-panel: 0 20px 48px -26px rgb(0 0 0 / 65%), var(--shadow-sm);
-  --code-bg: #111b30;
-  --code-head: #1b2945;
-  --tok-kw: #abc2ff;
-  --tok-ann: #c4d1fc;
-  --tok-str: #a3d8f0;
-  --tok-num: #ffc79c;
-  --tok-cmt: #a0b0cc;
-  --tok-ln: #9aabc8;
-}
-
-:root {
-  --primary-tint: rgb(var(--primary-rgb) / 10%);
-  --primary-border: rgb(var(--primary-rgb) / 34%);
-  --accent-tint: rgb(var(--accent-rgb) / 10%);
-  --accent-border: rgb(var(--accent-rgb) / 30%);
+  /* Spacing & Radii */
+  --radius-control: 9px;
+  --radius-surface: 16px;
   --ring: var(--primary);
-  --spot: rgb(var(--primary-rgb) / 9%);
 
-  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography */
+  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+html[data-theme="dark"],
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #090e1a;
+  --background-subtle: #0d1526;
+  --background-muted: #142038;
+  --surface: #10192d;
+  --surface-blue: #162647;
+  --frost-light: #13233f;
+  --canvas: #060a14;
+
+  --bg: var(--background);
+  --bg-page: var(--background);
+  --bg-band: var(--background-subtle);
+  --surface-subtle: #142038;
+  --surface-head: #121d33;
+  --surface-muted: #182644;
+  --surface-glass: rgb(9 14 26 / 90%);
+
+  --primary: #3b82f6;
+  --primary-hi: #60a5fa;
+  --primary-hover: #2563eb;
+  --primary-light: #93c5fd;
+  --accent-cyan: #38bdf8;
+  --accent-violet: #a78bfa;
+  --on-primary: #ffffff;
+  --primary-rgb: 59 130 246;
+  --cyan-rgb: 56 189 248;
+  --primary-tint: #162647;
+  --primary-border: #2a4678;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --ink: var(--text-primary);
+  --ink-secondary: #e2e8f0;
+  --muted: var(--text-secondary);
+  --subtle: var(--text-muted);
+
+  --border: #25385a;
+  --divider: #17233a;
+  --border-subtle: var(--divider);
+  --border-strong: #35507d;
+
+  --success: #10b981;
+  --success-text: #34d399;
+  --success-soft: #0e2a24;
+  --success-tint: var(--success-soft);
+  --success-border: #195948;
+
+  --partial: #60a5fa;
+  --partial-text: #93c5fd;
+  --partial-soft: #162647;
+  --partial-border: #2a4678;
+
+  --missing: #94a3b8;
+  --missing-soft: #172238;
+  --missing-border: #253452;
+
+  --warn: #38bdf8;
+  --warn-text: #7dd3fc;
+  --warn-tint: #11273f;
+  --warn-border: #1f4c75;
+
+  --error: #f87171;
+  --danger: var(--error);
+  --danger-text: #fca5a5;
+  --danger-tint: #311722;
+  --danger-border: #63283b;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 34%);
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 40%);
+  --shadow-md: 0 18px 40px -14px rgb(0 0 0 / 64%);
+  --shadow-lg: 0 26px 60px -16px rgb(0 0 0 / 74%);
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 50%), 0 14px 30px -12px rgb(0 0 0 / 70%);
+  --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 55%), 0 20px 40px -14px rgb(0 0 0 / 78%);
+
+  --code-bg: #070c17;
+  --code-head: #0d1526;
+  --code-toolbar: #0d1526;
+  --code-border: #223250;
+  --code-divider: #1a2740;
+  --code-hl: rgb(56 189 248 / 16%);
+  --code-hl-border: #38bdf8;
+  --code-ink: #e2e8f0;
+  --code-muted: #94a3b8;
+  --code-btn-bg: #152138;
+  --code-btn-hover: #1e2f4f;
+  --code-btn-border: #2c4066;
+}
+
+/* Official Code Evidence Logo Mark & Two-Tone Brand Wordmark */
+.ce-logo-mark {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.brand-word-code {
+  color: var(--text-primary);
+}
+
+.brand-word-evidence {
+  background: linear-gradient(100deg, #2563eb 0%, #5b5fef 55%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="dark"] .brand-word-evidence {
+  background: linear-gradient(100deg, #93c5fd 0%, #a5b4fc 55%, #c5baff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

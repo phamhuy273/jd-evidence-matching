@@ -156,7 +156,7 @@ def canonical_repo(url):
     return owner.lower(), repo
 
 
-def public_snapshot(url: str, ref: str, strict=False):
+def public_snapshot(url: str, ref: str, strict=False, *, require_portfolio_history=True):
     owner, repo = canonical_repo(url)
     if not re.fullmatch(r"HEAD|[0-9a-fA-F]{7,40}", ref):
         raise ValueError("Cần commit SHA hợp lệ hoặc HEAD.")
@@ -169,13 +169,13 @@ def public_snapshot(url: str, ref: str, strict=False):
     metadata = get(base, headers)
     if not metadata or metadata.get("private") is not False:
         raise ValueError("Không truy cập được repo GitHub công khai.")
-    if strict and metadata.get("fork") is not False:
+    if strict and require_portfolio_history and metadata.get("fork") is not False:
         raise ValueError("Chỉ nhận repository gốc, không nhận fork.")
     commit = get(f"{base}/commits/{ref}", headers) or {}
     sha = commit.get("sha", "")
     if not re.fullmatch(r"[a-f0-9]{40}", sha) or (ref != "HEAD" and not sha.startswith(ref.lower())):
         raise ValueError("Không xác định được commit của repo.")
-    if strict:
+    if strict and require_portfolio_history:
         commits = get(f"{base}/commits?sha={sha}&per_page=10", headers)
         if not isinstance(commits, list) or len(commits) < 10:
             raise ValueError("Snapshot cần tối thiểu 10 commit trong lịch sử.")

@@ -9,11 +9,12 @@ export default defineConfig({
   build: {
     outDir: "../dist",
     emptyOutDir: true,
-    rollupOptions: { input: [fromSource("index.html"), fromSource("landing.html")] },
+    rollupOptions: { input: [fromSource("index.html"), fromSource("landing.html"), fromSource("workspace.html")] },
   },
   server: {
     proxy: {
-      "/api": process.env.FRONTEND_API_TARGET || "http://localhost:8080",
+      "/api/v1": process.env.FRONTEND_API_TARGET || "http://localhost:8080",
     },
   },
 });
+

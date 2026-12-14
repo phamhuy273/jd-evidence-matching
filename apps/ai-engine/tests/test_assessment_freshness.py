@@ -19,7 +19,8 @@ def test_stale_single_database_choice_requests_reapproval_before_queueing(monkey
     cur.fetchall.return_value = [("PostgreSQL", "DATABASE", "MANDATORY", jd, jd, None)]
     monkeypatch.setattr(postgres, "connect", db)
     publish = MagicMock()
-    monkeypatch.setattr(enterprise, "publish_task", publish)
+    monkeypatch.setattr(enterprise.runs, "request_run", publish)
+    monkeypatch.setattr(enterprise, "current_version", lambda: "test")
     url = f"/api/v1/enterprise/jobs/{uuid4()}/candidates/{uuid4()}/evaluate"
     response = TestClient(app).post(url, json={"revision": 1})
     assert response.status_code == 409
@@ -54,7 +55,7 @@ def test_upgrade_uses_saved_sha_and_attaches_new_index_before_retrieval(monkeypa
 def test_rankings_do_not_mix_old_scores_revisions_or_changed_snapshot_sets():
     job, candidate, first, second = (uuid4() for _ in range(4))
     with postgres.connect() as conn, conn.cursor() as cur:
-        for table in ("job_descriptions", "required_skills", "candidate_repositories", "evaluation_results"):
+        for table in ("job_descriptions", "required_skills", "candidates", "candidate_repositories", "evaluation_results"):
             cur.execute(f"CREATE TEMP TABLE {table} (LIKE public.{table} INCLUDING DEFAULTS) ON COMMIT DROP")
         cur.execute("SET LOCAL search_path=pg_temp,public")
         cur.execute("INSERT INTO job_descriptions(id,title,domain,raw_content) VALUES (%s,'Test','test','test')", (job,))
@@ -64,6 +65,7 @@ def test_rankings_do_not_mix_old_scores_revisions_or_changed_snapshot_sets():
                         [(job, name) for name in ("JWT", "OOP", "Git")])
         cur.execute("INSERT INTO candidate_repositories(candidate_id,url,status,repo_id) VALUES (%s,'one','COMPLETED',%s)", (candidate,first))
         cur.execute("INSERT INTO candidate_repositories(candidate_id,url,status) VALUES (%s,'two','FAILED')", (candidate,))
+        cur.execute("INSERT INTO candidates(id,jd_id,name) VALUES (%s,%s,'Test')", (candidate, job))
         def save(ids):
             details = [dict(skill_name="JWT", importance="MANDATORY", evidence=[{"similarity": 0.48}])]
             return recruiting_store.add_assessment(cur, job, 0, candidate, first, "Test", 48, details, repository_ids=ids)

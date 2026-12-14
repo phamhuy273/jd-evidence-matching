@@ -10,5 +10,7 @@ public record SaveJobRequest(
         @NotBlank String content,
         @NotBlank @Pattern(regexp = "INTERN|FRESHER") String level,
         LocalDate deadline,
-        boolean confirmDuplicate) {
+        boolean confirmDuplicate,
+        @Size(max=120) String location,
+        @Pattern(regexp = "ONSITE|HYBRID|REMOTE|^$") String workMode) {
 }

@@ -31,11 +31,12 @@ test("only an explicit refresh adds the query parameter to the extraction reques
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
     calls.push([url, options.method]);
-    return Response.json({ data: { skills: [] } });
+    return Response.json({ data: url.endsWith("/csrf") ? { token: "test-token" } : { skills: [] } });
   });
   await jobs.extract("jd");
   await jobs.extract("jd", true);
   assert.deepEqual(calls, [
+    ["/api/v1/auth/csrf", "GET"],
     ["/api/v1/jobs/jd/skills/extract", "POST"],
     ["/api/v1/jobs/jd/skills/extract?refresh=true", "POST"],
   ]);

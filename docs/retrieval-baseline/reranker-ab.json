@@ -1,0 +1,3859 @@
+{
+ "index_version": "enterprise-ast-bge-m3-v7.3:Ypd-rZApXuniUWRUu9TGf1S0imUhPTdumO4ovUZLdXg",
+ "cosine_cutoff": 0.35,
+ "cases": [
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "pilot",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API để xóa chuyến đi.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/trips/trips\\.controller\\.ts$",
+     "@Delete\\(':id'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     75,
+     82
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 75,
+     "last": 82,
+     "cosine": 0.620234805948701,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -2.629805088043213
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 175,
+     "last": 193,
+     "cosine": 0.6052333187054175,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": 1.0447615385055542
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "cosine": 0.5657409260947566,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -0.24101608991622925
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "cosine": 0.5534294832268605,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.832712173461914
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "cosine": 0.5508975361632044,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.347732067108154
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.5504677312119614,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.2338643074035645
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 32,
+     "last": 38,
+     "cosine": 0.5439062489988338,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.421341419219971
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.5424902156702714,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.772499084472656
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 50,
+     "last": 56,
+     "cosine": 0.540872860629007,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.307145118713379
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 84,
+     "last": 92,
+     "cosine": 0.5406820758433285,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -6.723738193511963
+    }
+   ],
+   "first_reference_rank": 1,
+   "baseline_ms": [
+    157.75,
+    46.48,
+    39.41
+   ],
+   "reranker_ms": [
+    5587.16,
+    5714.41,
+    5416.97
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 75,
+      "last": 82,
+      "role": "implementation",
+      "cosine": 0.620234805948701,
+      "reference": true,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L75-L82"
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 175,
+      "last": 193,
+      "role": "implementation",
+      "cosine": 0.6052333187054175,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L175-L193"
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "role": "implementation",
+      "cosine": 0.5657409260947566,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L70-L90"
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 27,
+      "last": 30,
+      "role": "implementation",
+      "cosine": 0.5534294832268605,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L27-L30"
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 66,
+      "last": 73,
+      "role": "implementation",
+      "cosine": 0.5508975361632044,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L66-L73"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 175,
+      "last": 193,
+      "cosine": 0.6052333187054175,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 1.0447615385055542
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "cosine": 0.5657409260947566,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -0.24101608991622925
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 75,
+      "last": 82,
+      "cosine": 0.620234805948701,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -2.629805088043213
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 66,
+      "last": 73,
+      "cosine": 0.5508975361632044,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.347732067108154
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 32,
+      "last": 38,
+      "cosine": 0.5439062489988338,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.421341419219971
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 175,
+      "last": 193,
+      "cosine": 0.6052333187054175,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 1.0447615385055542
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "cosine": 0.5657409260947566,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -0.24101608991622925
+     }
+    ]
+   }
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "pilot",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Implement a REST API endpoint for trip statistics.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/trips/trips\\.controller\\.ts$",
+     "@Get\\('statistics'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     45,
+     48
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.6589972972869873,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": 1.6861644983291626
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "cosine": 0.5971554170291506,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.208845615386963
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.588772093580491,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.3688230514526367
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 50,
+     "last": 56,
+     "cosine": 0.588347890770955,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.750213623046875
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "cosine": 0.5814261457319094,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.0361392498016357
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 32,
+     "last": 38,
+     "cosine": 0.5811797823631467,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.3441574573516846
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 58,
+     "last": 64,
+     "cosine": 0.5804831135560948,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.7916109561920166
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "cosine": 0.5803216118291529,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.2166590690612793
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 96,
+     "last": 113,
+     "cosine": 0.5722423368078243,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.588173866271973
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 40,
+     "last": 64,
+     "cosine": 0.5705015915333286,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.474761724472046
+    }
+   ],
+   "first_reference_rank": 1,
+   "baseline_ms": [
+    54.67,
+    47.26,
+    30.37
+   ],
+   "reranker_ms": [
+    7673.13,
+    9300.11,
+    8986.92
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 45,
+      "last": 48,
+      "role": "implementation",
+      "cosine": 0.6589972972869873,
+      "reference": true,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L45-L48"
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "role": "implementation",
+      "cosine": 0.5971554170291506,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L70-L90"
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 40,
+      "last": 43,
+      "role": "implementation",
+      "cosine": 0.588772093580491,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L40-L43"
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 50,
+      "last": 56,
+      "role": "implementation",
+      "cosine": 0.588347890770955,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L50-L56"
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 66,
+      "last": 73,
+      "role": "implementation",
+      "cosine": 0.5814261457319094,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L66-L73"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 45,
+      "last": 48,
+      "cosine": 0.6589972972869873,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": 1.6861644983291626
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 66,
+      "last": 73,
+      "cosine": 0.5814261457319094,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.0361392498016357
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "cosine": 0.5971554170291506,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.208845615386963
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 27,
+      "last": 30,
+      "cosine": 0.5803216118291529,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.2166590690612793
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 32,
+      "last": 38,
+      "cosine": 0.5811797823631467,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.3441574573516846
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 45,
+      "last": 48,
+      "cosine": 0.6589972972869873,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": 1.6861644983291626
+     }
+    ]
+   }
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "pilot",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API để thêm ngày vào chuyến đi.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/trips/trips\\.controller\\.ts$",
+     "@Post\\(':id/days'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     58,
+     64
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 58,
+     "last": 64,
+     "cosine": 0.6667568683463271,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": 0.543327271938324
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "cosine": 0.5635048964590491,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": 0.5889797806739807
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "cosine": 0.5563945604445727,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.273823261260986
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 40,
+     "last": 64,
+     "cosine": 0.5552455320222669,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": 0.48468324542045593
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "cosine": 0.5495263174317934,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.4477219581604
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.5483725878526357,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.923153877258301
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 146,
+     "last": 169,
+     "cosine": 0.5452510119819054,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -1.9384502172470093
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.5417043467273039,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.163556098937988
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 50,
+     "last": 56,
+     "cosine": 0.5244029643998316,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.58181095123291
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 32,
+     "last": 38,
+     "cosine": 0.5228223489033231,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.7424750328063965
+    }
+   ],
+   "first_reference_rank": 1,
+   "baseline_ms": [
+    29.21,
+    42.29,
+    29.39
+   ],
+   "reranker_ms": [
+    7347.99,
+    7212.92,
+    7238.72
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 58,
+      "last": 64,
+      "role": "implementation",
+      "cosine": 0.6667568683463271,
+      "reference": true,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L58-L64"
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "role": "implementation",
+      "cosine": 0.5635048964590491,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L70-L90"
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 66,
+      "last": 73,
+      "role": "implementation",
+      "cosine": 0.5563945604445727,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L66-L73"
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 40,
+      "last": 64,
+      "role": "implementation",
+      "cosine": 0.5552455320222669,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L40-L64"
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 27,
+      "last": 30,
+      "role": "implementation",
+      "cosine": 0.5495263174317934,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L27-L30"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "cosine": 0.5635048964590491,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 0.5889797806739807
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 58,
+      "last": 64,
+      "cosine": 0.6667568683463271,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": 0.543327271938324
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 40,
+      "last": 64,
+      "cosine": 0.5552455320222669,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 0.48468324542045593
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 146,
+      "last": 169,
+      "cosine": 0.5452510119819054,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -1.9384502172470093
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 40,
+      "last": 43,
+      "cosine": 0.5483725878526357,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.923153877258301
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 70,
+      "last": 90,
+      "cosine": 0.5635048964590491,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 0.5889797806739807
+     },
+     {
+      "path": "backend/src/modules/trips/trips.controller.ts",
+      "first": 58,
+      "last": 64,
+      "cosine": 0.6667568683463271,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": 0.543327271938324
+     },
+     {
+      "path": "backend/src/modules/places/places.controller.ts",
+      "first": 40,
+      "last": 64,
+      "cosine": 0.5552455320222669,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 0.48468324542045593
+     }
+    ]
+   }
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "pilot",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Implement a REST API endpoint that refreshes authentication tokens.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/auth/auth\\.controller\\.ts$",
+     "@Post\\('refresh-token'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     74,
+     82
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 74,
+     "last": 82,
+     "cosine": 0.7117516994477128,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": 2.104300022125244
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 106,
+     "last": 110,
+     "cosine": 0.6068893202411706,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.176375389099121
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 84,
+     "last": 92,
+     "cosine": 0.60382911058168,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": 1.4579288959503174
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 50,
+     "last": 54,
+     "cosine": 0.5950842130385122,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.406979560852051
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 56,
+     "last": 63,
+     "cosine": 0.5552400749065157,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.302884101867676
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 100,
+     "last": 104,
+     "cosine": 0.5520975117916054,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.479062080383301
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.5494270979675523,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.8335304260253906
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 119,
+     "last": 140,
+     "cosine": 0.5475295299362172,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.919543266296387
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.5453531850226522,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.530961513519287
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 94,
+     "last": 98,
+     "cosine": 0.5432155985925228,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.034056663513184
+    }
+   ],
+   "first_reference_rank": 1,
+   "baseline_ms": [
+    37.86,
+    51.47,
+    29.14
+   ],
+   "reranker_ms": [
+    7205.5,
+    7146.58,
+    7212.27
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 74,
+      "last": 82,
+      "role": "implementation",
+      "cosine": 0.7117516994477128,
+      "reference": true,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L74-L82"
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 106,
+      "last": 110,
+      "role": "implementation",
+      "cosine": 0.6068893202411706,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L106-L110"
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 84,
+      "last": 92,
+      "role": "implementation",
+      "cosine": 0.60382911058168,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L84-L92"
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 50,
+      "last": 54,
+      "role": "implementation",
+      "cosine": 0.5950842130385122,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L50-L54"
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 56,
+      "last": 63,
+      "role": "implementation",
+      "cosine": 0.5552400749065157,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L56-L63"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 74,
+      "last": 82,
+      "cosine": 0.7117516994477128,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": 2.104300022125244
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 84,
+      "last": 92,
+      "cosine": 0.60382911058168,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 1.4579288959503174
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 45,
+      "last": 48,
+      "cosine": 0.5494270979675523,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.8335304260253906
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 106,
+      "last": 110,
+      "cosine": 0.6068893202411706,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.176375389099121
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 56,
+      "last": 63,
+      "cosine": 0.5552400749065157,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.302884101867676
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 74,
+      "last": 82,
+      "cosine": 0.7117516994477128,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": 2.104300022125244
+     },
+     {
+      "path": "backend/src/modules/auth/auth.controller.ts",
+      "first": 84,
+      "last": 92,
+      "cosine": 0.60382911058168,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": 1.4579288959503174
+     }
+    ]
+   }
+  },
+  {
+   "repo": "angel-raa/spring-security-jwt-authentication-and-authorization",
+   "sha": "f6670a91711b6852123fa9b98c6b81a0b3d6b7a7",
+   "split": "new_repos",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API để vô hiệu hóa sản phẩm.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/ProductController\\.java$",
+     "\\bdisableOneById\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     104,
+     116
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 117,
+     "last": 128,
+     "cosine": 0.5859394073486328,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.983757734298706
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 104,
+     "last": 116,
+     "cosine": 0.5785210979866338,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -0.7121261954307556
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 81,
+     "last": 92,
+     "cosine": 0.5395230376436146,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.766221761703491
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 93,
+     "last": 103,
+     "cosine": 0.5387492914495663,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.08689546585083
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 76,
+     "last": 87,
+     "cosine": 0.5266891372163731,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -6.531372547149658
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 45,
+     "last": 55,
+     "cosine": 0.5191715846717796,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.063807487487793
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 68,
+     "last": 79,
+     "cosine": 0.5077269086512254,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.084698677062988
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 34,
+     "last": 44,
+     "cosine": 0.5065799371194833,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.843686819076538
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 37,
+     "last": 45,
+     "cosine": 0.5039601922035217,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -7.0934858322143555
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 27,
+     "last": 32,
+     "cosine": 0.49935621027015475,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 54,
+     "last": 62,
+     "cosine": 0.49891261720775626,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -6.33409309387207
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CustomerController.java",
+     "first": 19,
+     "last": 23,
+     "cosine": 0.47373450428618247,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 24,
+     "last": 28,
+     "cosine": 0.4688519900938415,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AdministratorController.java",
+     "first": 21,
+     "last": 26,
+     "cosine": 0.4509131639651567,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 24,
+     "last": 29,
+     "cosine": 0.442704902340163,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    }
+   ],
+   "first_reference_rank": 2,
+   "baseline_ms": [
+    54.57,
+    37.55,
+    36.18
+   ],
+   "reranker_ms": [
+    6495.07,
+    6591.47,
+    6785.64
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "role": "implementation",
+      "cosine": 0.5859394073486328,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L117-L128"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 104,
+      "last": 116,
+      "role": "implementation",
+      "cosine": 0.5785210979866338,
+      "reference": true,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L104-L116"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 81,
+      "last": 92,
+      "role": "implementation",
+      "cosine": 0.5395230376436146,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L81-L92"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 93,
+      "last": 103,
+      "role": "implementation",
+      "cosine": 0.5387492914495663,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L93-L103"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 76,
+      "last": 87,
+      "role": "implementation",
+      "cosine": 0.5266891372163731,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/CategoryController.java#L76-L87"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 104,
+      "last": 116,
+      "cosine": 0.5785210979866338,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -0.7121261954307556
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 34,
+      "last": 44,
+      "cosine": 0.5065799371194833,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.843686819076538
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "cosine": 0.5859394073486328,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.983757734298706
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 45,
+      "last": 55,
+      "cosine": 0.5191715846717796,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.063807487487793
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 81,
+      "last": 92,
+      "cosine": 0.5395230376436146,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.766221761703491
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 104,
+      "last": 116,
+      "cosine": 0.5785210979866338,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -0.7121261954307556
+     }
+    ]
+   }
+  },
+  {
+   "repo": "angel-raa/spring-security-jwt-authentication-and-authorization",
+   "sha": "f6670a91711b6852123fa9b98c6b81a0b3d6b7a7",
+   "split": "new_repos",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Implement a REST API for paginated product listing.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/ProductController\\.java$",
+     "\\bfindAll\\(.*Pageable"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     56,
+     66
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 56,
+     "last": 66,
+     "cosine": 0.567408253970231,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -0.2646077871322632
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 68,
+     "last": 79,
+     "cosine": 0.5260649668094466,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.127044677734375
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 45,
+     "last": 55,
+     "cosine": 0.5146662781237571,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.7070202827453613
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 93,
+     "last": 103,
+     "cosine": 0.508094582358745,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.910703659057617
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 117,
+     "last": 128,
+     "cosine": 0.5048058333877234,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.362168312072754
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 27,
+     "last": 32,
+     "cosine": 0.5001372098922765,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 104,
+     "last": 116,
+     "cosine": 0.4940152764320409,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.4952409267425537
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 34,
+     "last": 44,
+     "cosine": 0.4938773792616742,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.052053689956665
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 81,
+     "last": 92,
+     "cosine": 0.48104607832981094,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.027585983276367
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CustomerController.java",
+     "first": 25,
+     "last": 32,
+     "cosine": 0.4795678890524322,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -6.075166702270508
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 41,
+     "last": 51,
+     "cosine": 0.46864231496673203,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.711359024047852
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CustomerController.java",
+     "first": 19,
+     "last": 23,
+     "cosine": 0.4481315705541147,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AdministratorController.java",
+     "first": 21,
+     "last": 26,
+     "cosine": 0.42728644609451605,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 24,
+     "last": 29,
+     "cosine": 0.4222494430093364,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 24,
+     "last": 28,
+     "cosine": 0.4005188466819407,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    }
+   ],
+   "first_reference_rank": 1,
+   "baseline_ms": [
+    45.81,
+    33.86,
+    36.32
+   ],
+   "reranker_ms": [
+    7202.52,
+    7130.78,
+    6854.95
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 56,
+      "last": 66,
+      "role": "implementation",
+      "cosine": 0.567408253970231,
+      "reference": true,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L56-L66"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 68,
+      "last": 79,
+      "role": "implementation",
+      "cosine": 0.5260649668094466,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L68-L79"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 45,
+      "last": 55,
+      "role": "implementation",
+      "cosine": 0.5146662781237571,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L45-L55"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 93,
+      "last": 103,
+      "role": "implementation",
+      "cosine": 0.508094582358745,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L93-L103"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "role": "implementation",
+      "cosine": 0.5048058333877234,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L117-L128"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 56,
+      "last": 66,
+      "cosine": 0.567408253970231,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -0.2646077871322632
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 34,
+      "last": 44,
+      "cosine": 0.4938773792616742,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.052053689956665
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 45,
+      "last": 55,
+      "cosine": 0.5146662781237571,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.7070202827453613
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 68,
+      "last": 79,
+      "cosine": 0.5260649668094466,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.127044677734375
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 104,
+      "last": 116,
+      "cosine": 0.4940152764320409,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.4952409267425537
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 56,
+      "last": 66,
+      "cosine": 0.567408253970231,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -0.2646077871322632
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 34,
+      "last": 44,
+      "cosine": 0.4938773792616742,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.052053689956665
+     }
+    ]
+   }
+  },
+  {
+   "repo": "angel-raa/spring-security-jwt-authentication-and-authorization",
+   "sha": "f6670a91711b6852123fa9b98c6b81a0b3d6b7a7",
+   "split": "new_repos",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API để xóa danh mục sản phẩm.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/CategoryController\\.java$",
+     "\\bdeleteCategory\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     76,
+     87
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 117,
+     "last": 128,
+     "cosine": 0.6150682845346286,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -0.6795834302902222
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 76,
+     "last": 87,
+     "cosine": 0.5720133862400042,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -2.297029495239258
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 104,
+     "last": 116,
+     "cosine": 0.5489757961179665,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -0.07551968097686768
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 45,
+     "last": 55,
+     "cosine": 0.5275927244569345,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.1787548065185547
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 93,
+     "last": 103,
+     "cosine": 0.5222051401965666,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.766481399536133
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 34,
+     "last": 44,
+     "cosine": 0.5114506150930822,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.2831106185913086
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 68,
+     "last": 79,
+     "cosine": 0.5108516469025799,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.542119979858398
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 81,
+     "last": 92,
+     "cosine": 0.5055968734757017,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.9368839263916016
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 27,
+     "last": 32,
+     "cosine": 0.5020566570421688,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 54,
+     "last": 62,
+     "cosine": 0.4932168289270513,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.276244640350342
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 56,
+     "last": 66,
+     "cosine": 0.49220577114663255,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.6386406421661377
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CustomerController.java",
+     "first": 19,
+     "last": 23,
+     "cosine": 0.4806003422853893,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 24,
+     "last": 29,
+     "cosine": 0.4585955862417447,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AdministratorController.java",
+     "first": 21,
+     "last": 26,
+     "cosine": 0.44608828658568767,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 24,
+     "last": 28,
+     "cosine": 0.436644556230418,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    }
+   ],
+   "first_reference_rank": 2,
+   "baseline_ms": [
+    30.62,
+    32.75,
+    32.76
+   ],
+   "reranker_ms": [
+    6884.76,
+    6551.43,
+    6742.2
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "role": "implementation",
+      "cosine": 0.6150682845346286,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L117-L128"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 76,
+      "last": 87,
+      "role": "implementation",
+      "cosine": 0.5720133862400042,
+      "reference": true,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/CategoryController.java#L76-L87"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 104,
+      "last": 116,
+      "role": "implementation",
+      "cosine": 0.5489757961179665,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L104-L116"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 45,
+      "last": 55,
+      "role": "implementation",
+      "cosine": 0.5275927244569345,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L45-L55"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 93,
+      "last": 103,
+      "role": "implementation",
+      "cosine": 0.5222051401965666,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L93-L103"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 104,
+      "last": 116,
+      "cosine": 0.5489757961179665,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -0.07551968097686768
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "cosine": 0.6150682845346286,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -0.6795834302902222
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 45,
+      "last": 55,
+      "cosine": 0.5275927244569345,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.1787548065185547
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 34,
+      "last": 44,
+      "cosine": 0.5114506150930822,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.2831106185913086
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 76,
+      "last": 87,
+      "cosine": 0.5720133862400042,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -2.297029495239258
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 104,
+      "last": 116,
+      "cosine": 0.5489757961179665,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -0.07551968097686768
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "cosine": 0.6150682845346286,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -0.6795834302902222
+     }
+    ]
+   }
+  },
+  {
+   "repo": "angel-raa/spring-security-jwt-authentication-and-authorization",
+   "sha": "f6670a91711b6852123fa9b98c6b81a0b3d6b7a7",
+   "split": "new_repos",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Build REST APIs to create and delete product categories.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/CategoryController\\.java$",
+     "\\bsaveCategory\\("
+    ],
+    [
+     "/CategoryController\\.java$",
+     "\\bdeleteCategory\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     52,
+     63
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     76,
+     87
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 76,
+     "last": 87,
+     "cosine": 0.5980063922382383,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -0.8219635486602783
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 117,
+     "last": 128,
+     "cosine": 0.5965874320410409,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.039574146270752
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 52,
+     "last": 63,
+     "cosine": 0.5759873695471905,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -2.2075717449188232
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 81,
+     "last": 92,
+     "cosine": 0.5580215980981034,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.6464412212371826
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 27,
+     "last": 32,
+     "cosine": 0.5428560273990605,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 45,
+     "last": 55,
+     "cosine": 0.5277080097111863,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.534580230712891
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 41,
+     "last": 51,
+     "cosine": 0.5274887733262583,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.9193029403686523
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 93,
+     "last": 103,
+     "cosine": 0.527422164813743,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.465942859649658
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 24,
+     "last": 29,
+     "cosine": 0.5271674708824301,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 31,
+     "last": 40,
+     "cosine": 0.5267867759935585,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.229764938354492
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 68,
+     "last": 79,
+     "cosine": 0.5263596459413019,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.4625420570373535
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 104,
+     "last": 116,
+     "cosine": 0.5252053677546139,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.114935398101807
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CustomerController.java",
+     "first": 19,
+     "last": 23,
+     "cosine": 0.5073254375888081,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AdministratorController.java",
+     "first": 21,
+     "last": 26,
+     "cosine": 0.4697993469716708,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 24,
+     "last": 28,
+     "cosine": 0.4575930050844118,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    }
+   ],
+   "first_reference_rank": 1,
+   "baseline_ms": [
+    36.67,
+    40.2,
+    35.99
+   ],
+   "reranker_ms": [
+    7318.63,
+    6703.14,
+    7389.88
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 76,
+      "last": 87,
+      "role": "implementation",
+      "cosine": 0.5980063922382383,
+      "reference": true,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/CategoryController.java#L76-L87"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "role": "implementation",
+      "cosine": 0.5965874320410409,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L117-L128"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 52,
+      "last": 63,
+      "role": "implementation",
+      "cosine": 0.5759873695471905,
+      "reference": true,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/CategoryController.java#L52-L63"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 81,
+      "last": 92,
+      "role": "implementation",
+      "cosine": 0.5580215980981034,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L81-L92"
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 45,
+      "last": 55,
+      "role": "implementation",
+      "cosine": 0.5277080097111863,
+      "reference": false,
+      "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/controller/ProductController.java#L45-L55"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 76,
+      "last": 87,
+      "cosine": 0.5980063922382383,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -0.8219635486602783
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "cosine": 0.5965874320410409,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.039574146270752
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 52,
+      "last": 63,
+      "cosine": 0.5759873695471905,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -2.2075717449188232
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 81,
+      "last": 92,
+      "cosine": 0.5580215980981034,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.6464412212371826
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 41,
+      "last": 51,
+      "cosine": 0.5274887733262583,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.9193029403686523
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 76,
+      "last": 87,
+      "cosine": 0.5980063922382383,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -0.8219635486602783
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+      "first": 117,
+      "last": 128,
+      "cosine": 0.5965874320410409,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.039574146270752
+     },
+     {
+      "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+      "first": 52,
+      "last": 63,
+      "cosine": 0.5759873695471905,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -2.2075717449188232
+     }
+    ]
+   }
+  },
+  {
+   "repo": "phamhuy273/thesishub",
+   "sha": "eb146d4f11561d551e0da9fef1a2e77fbe6e9e02",
+   "split": "new_repos",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API cho giảng viên duyệt đề tài.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/DeTaiController\\.java$",
+     "\\bgiangVienDuyet\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     72,
+     78
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 52,
+     "last": 55,
+     "cosine": 0.5321995211836973,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.364919185638428
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 47,
+     "last": 50,
+     "cosine": 0.5317048302497634,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.19911527633667
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 98,
+     "last": 102,
+     "cosine": 0.5313248951032932,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.2538774013519287
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 67,
+     "last": 70,
+     "cosine": 0.5287613060359088,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.537425994873047
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 34,
+     "last": 45,
+     "cosine": 0.5285791473734105,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.742260932922363
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 62,
+     "last": 65,
+     "cosine": 0.5284070406445464,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.9622886180877686
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 57,
+     "last": 60,
+     "cosine": 0.52729339058242,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.156699180603027
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 23,
+     "last": 26,
+     "cosine": 0.5150963718043703,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 80,
+     "last": 86,
+     "cosine": 0.5144847393866295,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.818658828735352
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 93,
+     "last": 96,
+     "cosine": 0.512845876895402,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.714000225067139
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 72,
+     "last": 78,
+     "cosine": 0.5108368422596115,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -4.9698357582092285
+    }
+   ],
+   "first_reference_rank": null,
+   "baseline_ms": [
+    54.34,
+    40.8,
+    31.7
+   ],
+   "reranker_ms": [
+    5507.81,
+    5595.98,
+    5287.25
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 52,
+      "last": 55,
+      "role": "implementation",
+      "cosine": 0.5321995211836973,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L52-L55"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 47,
+      "last": 50,
+      "role": "implementation",
+      "cosine": 0.5317048302497634,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L47-L50"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 98,
+      "last": 102,
+      "role": "implementation",
+      "cosine": 0.5313248951032932,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L98-L102"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 67,
+      "last": 70,
+      "role": "implementation",
+      "cosine": 0.5287613060359088,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L67-L70"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 34,
+      "last": 45,
+      "role": "implementation",
+      "cosine": 0.5285791473734105,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L34-L45"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 98,
+      "last": 102,
+      "cosine": 0.5313248951032932,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.2538774013519287
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 62,
+      "last": 65,
+      "cosine": 0.5284070406445464,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.9622886180877686
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 93,
+      "last": 96,
+      "cosine": 0.512845876895402,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.714000225067139
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 34,
+      "last": 45,
+      "cosine": 0.5285791473734105,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.742260932922363
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 80,
+      "last": 86,
+      "cosine": 0.5144847393866295,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.818658828735352
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 98,
+      "last": 102,
+      "cosine": 0.5313248951032932,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.2538774013519287
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 62,
+      "last": 65,
+      "cosine": 0.5284070406445464,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.9622886180877686
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 93,
+      "last": 96,
+      "cosine": 0.512845876895402,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.714000225067139
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 34,
+      "last": 45,
+      "cosine": 0.5285791473734105,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.742260932922363
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 80,
+      "last": 86,
+      "cosine": 0.5144847393866295,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.818658828735352
+     }
+    ]
+   }
+  },
+  {
+   "repo": "phamhuy273/thesishub",
+   "sha": "eb146d4f11561d551e0da9fef1a2e77fbe6e9e02",
+   "split": "new_repos",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Build a REST API to apply to join a thesis project.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/DeTaiController\\.java$",
+     "\\bungTuyenGhepDoi\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     67,
+     70
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 34,
+     "last": 45,
+     "cosine": 0.5684623555034743,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.646462440490723
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 47,
+     "last": 50,
+     "cosine": 0.5585932871326336,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.2101945877075195
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 52,
+     "last": 55,
+     "cosine": 0.554579840475353,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.799131870269775
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 62,
+     "last": 65,
+     "cosine": 0.5502124040939095,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.526249885559082
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 67,
+     "last": 70,
+     "cosine": 0.5485512614250339,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -5.316639423370361
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 57,
+     "last": 60,
+     "cosine": 0.5413664256712031,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.5917792320251465
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 80,
+     "last": 86,
+     "cosine": 0.5394912409176267,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.811219692230225
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 88,
+     "last": 91,
+     "cosine": 0.5391051722639633,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.764567852020264
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 93,
+     "last": 96,
+     "cosine": 0.5376180089939914,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -6.097829818725586
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 72,
+     "last": 78,
+     "cosine": 0.5350337305644997,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -5.399697303771973
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 23,
+     "last": 26,
+     "cosine": 0.5275167541216104,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    }
+   ],
+   "first_reference_rank": 5,
+   "baseline_ms": [
+    57.42,
+    36.26,
+    32.1
+   ],
+   "reranker_ms": [
+    5018.7,
+    5068.59,
+    4836.73
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 34,
+      "last": 45,
+      "role": "implementation",
+      "cosine": 0.5684623555034743,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L34-L45"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 47,
+      "last": 50,
+      "role": "implementation",
+      "cosine": 0.5585932871326336,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L47-L50"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 52,
+      "last": 55,
+      "role": "implementation",
+      "cosine": 0.554579840475353,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L52-L55"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 62,
+      "last": 65,
+      "role": "implementation",
+      "cosine": 0.5502124040939095,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L62-L65"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 67,
+      "last": 70,
+      "role": "implementation",
+      "cosine": 0.5485512614250339,
+      "reference": true,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L67-L70"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 34,
+      "last": 45,
+      "cosine": 0.5684623555034743,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.646462440490723
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 47,
+      "last": 50,
+      "cosine": 0.5585932871326336,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -5.2101945877075195
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 67,
+      "last": 70,
+      "cosine": 0.5485512614250339,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -5.316639423370361
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 72,
+      "last": 78,
+      "cosine": 0.5350337305644997,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -5.399697303771973
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 62,
+      "last": 65,
+      "cosine": 0.5502124040939095,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -5.526249885559082
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 34,
+      "last": 45,
+      "cosine": 0.5684623555034743,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -4.646462440490723
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 47,
+      "last": 50,
+      "cosine": 0.5585932871326336,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -5.2101945877075195
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 67,
+      "last": 70,
+      "cosine": 0.5485512614250339,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -5.316639423370361
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 72,
+      "last": 78,
+      "cosine": 0.5350337305644997,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -5.399697303771973
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 62,
+      "last": 65,
+      "cosine": 0.5502124040939095,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -5.526249885559082
+     }
+    ]
+   }
+  },
+  {
+   "repo": "phamhuy273/thesishub",
+   "sha": "eb146d4f11561d551e0da9fef1a2e77fbe6e9e02",
+   "split": "new_repos",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API cho giảng viên duyệt và từ chối đề tài.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/DeTaiController\\.java$",
+     "\\bgiangVienDuyet\\("
+    ],
+    [
+     "/DeTaiController\\.java$",
+     "\\bgiangVienTuChoi\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     72,
+     78
+    ],
+    [
+     "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     80,
+     86
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 98,
+     "last": 102,
+     "cosine": 0.5994134547074285,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.470194101333618
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 47,
+     "last": 50,
+     "cosine": 0.5765320497511351,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.7532477378845215
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 52,
+     "last": 55,
+     "cosine": 0.5733212407402201,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.6745922565460205
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 62,
+     "last": 65,
+     "cosine": 0.570060713276697,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.8097338676452637
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 67,
+     "last": 70,
+     "cosine": 0.5671262403055538,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.6623435020446777
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 57,
+     "last": 60,
+     "cosine": 0.5604039954657719,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -3.7309072017669678
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 93,
+     "last": 96,
+     "cosine": 0.5594537783320374,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -2.767193078994751
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 80,
+     "last": 86,
+     "cosine": 0.5594471430449462,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -2.9934492111206055
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 34,
+     "last": 45,
+     "cosine": 0.5550956859899513,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": true,
+     "reranker_logit": -4.497698783874512
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 72,
+     "last": 78,
+     "cosine": 0.554908090244775,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true,
+     "eligible": true,
+     "reranker_logit": -4.164275646209717
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+     "first": 23,
+     "last": 26,
+     "cosine": 0.5265132188797333,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false,
+     "eligible": false
+    }
+   ],
+   "first_reference_rank": null,
+   "baseline_ms": [
+    37.42,
+    45.01,
+    34.14
+   ],
+   "reranker_ms": [
+    4703.16,
+    4860.36,
+    4403.14
+   ],
+   "scored_pairs": 10,
+   "results": {
+    "A": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 98,
+      "last": 102,
+      "role": "implementation",
+      "cosine": 0.5994134547074285,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L98-L102"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 47,
+      "last": 50,
+      "role": "implementation",
+      "cosine": 0.5765320497511351,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L47-L50"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 52,
+      "last": 55,
+      "role": "implementation",
+      "cosine": 0.5733212407402201,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L52-L55"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 62,
+      "last": 65,
+      "role": "implementation",
+      "cosine": 0.570060713276697,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L62-L65"
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 67,
+      "last": 70,
+      "role": "implementation",
+      "cosine": 0.5671262403055538,
+      "reference": false,
+      "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java#L67-L70"
+     }
+    ],
+    "B_order": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 93,
+      "last": 96,
+      "cosine": 0.5594537783320374,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.767193078994751
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 80,
+      "last": 86,
+      "cosine": 0.5594471430449462,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -2.9934492111206055
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 98,
+      "last": 102,
+      "cosine": 0.5994134547074285,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.470194101333618
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 67,
+      "last": 70,
+      "cosine": 0.5671262403055538,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.6623435020446777
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 52,
+      "last": 55,
+      "cosine": 0.5733212407402201,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.6745922565460205
+     }
+    ],
+    "B_filter": [
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 93,
+      "last": 96,
+      "cosine": 0.5594537783320374,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -2.767193078994751
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 80,
+      "last": 86,
+      "cosine": 0.5594471430449462,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": true,
+      "eligible": true,
+      "reranker_logit": -2.9934492111206055
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 98,
+      "last": 102,
+      "cosine": 0.5994134547074285,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.470194101333618
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 67,
+      "last": 70,
+      "cosine": 0.5671262403055538,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.6623435020446777
+     },
+     {
+      "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/controller/DeTaiController.java",
+      "first": 52,
+      "last": 55,
+      "cosine": 0.5733212407402201,
+      "role": "implementation",
+      "priority": 5,
+      "preferred_stack": false,
+      "preferred_signal": false,
+      "reference": false,
+      "eligible": true,
+      "reranker_logit": -3.6745922565460205
+     }
+    ]
+   }
+  }
+ ],
+ "model": "onnx-community/bge-reranker-v2-m3-ONNX",
+ "revision": "90213ff",
+ "model_sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+ "onnxruntime": "1.23.2",
+ "device": "CPU",
+ "threads": 4,
+ "max_tokens": 384,
+ "logit_gap": 2.0,
+ "model_load_ms": 3225.48,
+ "warmup_ms": 60.87
+}

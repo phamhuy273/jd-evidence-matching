@@ -32,6 +32,7 @@ public class JobSkillService {
     private final AiEngineGateway ai;
     private final SkillSuggestionService suggestions;
     private final TransactionTemplate transaction;
+    private final jakarta.persistence.EntityManager entityManager;
 
     public JobDetails extract(UUID id) {
         return extract(id, false);
@@ -39,6 +40,7 @@ public class JobSkillService {
 
     public JobDetails extract(UUID id, boolean refresh) {
         JobDetails draft = catalog.get(id);
+        JobCatalogService.ensureDraft(draft.publicationStatus());
         if ("APPROVED".equals(draft.status()) && !refresh) return draft;
         if (draft.content().strip().split("(?U)\\s+").length < 100) {
             throw new AppException(ErrorCode.INVALID_INPUT_DATA, "JD cần tối thiểu 100 từ để phân tích.");
@@ -63,6 +65,7 @@ public class JobSkillService {
             throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Thêm ít nhất một kỹ năng trước khi xác nhận.");
         }
         JobDetails draft = catalog.get(id);
+        JobCatalogService.ensureDraft(draft.publicationStatus());
         checkRevision(draft.revision(), revision);
         if (skills.size() > 20) {
             throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Chỉ duyệt tối đa 20 kỹ năng.");
@@ -106,6 +109,7 @@ public class JobSkillService {
             if ("APPROVED".equals(job.getStatus())) return catalog.details(job);
             job.setStatus("MANUAL_REVIEW_REQUIRED");
             job.setRevision(job.getRevision() + 1);
+            entityManager.flush();
             return catalog.details(job);
         });
     }
@@ -148,6 +152,7 @@ public class JobSkillService {
             if (suggestionKey != null) job.setLastSuggestionKey(suggestionKey);
             job.setStatus(state);
             job.setRevision(job.getRevision() + 1);
+            entityManager.flush();
             return catalog.details(job);
         });
     }

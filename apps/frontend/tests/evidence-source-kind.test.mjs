@@ -4,15 +4,16 @@ import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
+import { evidenceCoverage } from "../src/matching/evidenceCoverage.js";
 
-let server, Evidence, purposeLabel;
+let server, Evidence, EvidenceResults, purposeLabel;
 before(async () => {
   server = await createServer({
     configFile: fileURLToPath(new URL("../vite.config.js", import.meta.url)),
     server: { middlewareMode: true, hmr: false, watch: null },
     appType: "custom",
   });
-  ({ Evidence, purposeLabel } = await server.ssrLoadModule("/matching/EvidenceResults.jsx"));
+  ({ Evidence, EvidenceResults, purposeLabel } = await server.ssrLoadModule("/matching/EvidenceResults.jsx"));
 });
 after(async () => { await server?.close(); });
 
@@ -69,4 +70,33 @@ test("shows the verified operation for API contracts, PostgreSQL writes and a Th
     assert.ok(purposeLabel({ evidence_level: "intent_match", query_intent: intent }).includes(expected));
     assert.ok(purposeLabel({ evidence_level: "technology_only", query_intent: intent }).includes("chưa xác nhận"));
   }
+});
+
+test("counts each alternative group once per priority and only confirms concrete actions", () => {
+  const implemented = { query_intent: "testing", evidence_level: "intent_match", evidence: [{}] };
+  const technology = { ...implemented, query_intent: "technology" };
+  const weakAction = { ...implemented, evidence: [{ technology_only: true }] };
+  const missing = { ...implemented, evidence_level: "none", evidence: [] };
+  const alternative_group = "test-framework";
+  const mandatory = { importance: "MANDATORY", alternative_group };
+  const preferred = { importance: "PREFERRED", alternative_group };
+
+  assert.deepEqual(evidenceCoverage({ skills_assessment: [
+    { ...technology, ...mandatory }, { ...missing, ...mandatory },
+    { ...implemented, ...preferred }, { ...implemented, ...preferred },
+    { ...weakAction, importance: "MANDATORY" },
+    { importance: "PREFERRED", evidence_code_chunk: {} },
+    { ...missing, importance: "PREFERRED" },
+  ] }), { technologyCovered: 4, technologyTotal: 5, actionCovered: 1, actionTotal: 4 });
+});
+
+test("renders separate coverage counts and explains a technology-only JD", () => {
+  const detection = { importance: "MANDATORY", query_intent: "technology", evidence_level: "intent_match", evidence: [{}] };
+  const renderRanking = (skills) => renderToStaticMarkup(createElement(EvidenceResults, {
+    run: { skills: [], ranking: [{ id: "example", coverage_score: 100, skills_assessment: skills }] },
+  }));
+  const withAction = renderRanking([detection, { ...detection, query_intent: "testing" }]);
+  assert.match(withAction, /Bằng chứng công nghệ<\/dt><dd><strong>2\/2<\/strong>/);
+  assert.match(withAction, /Bằng chứng đúng thao tác<\/dt><dd><strong>1\/1<\/strong>/);
+  assert.match(renderRanking([detection]), /Bằng chứng đúng thao tác<\/dt><dd>JD chưa nêu thao tác cụ thể/);
 });

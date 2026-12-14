@@ -1,0 +1,189 @@
+/* The upper plane fades into the existing isometric repository. */
+main .hero-section, main .final-cta {
+  background:
+    radial-gradient(ellipse at 87% 28%, #6995ff40, transparent 48%),
+    radial-gradient(ellipse at 9% 0%, #49baff29, transparent 49%),
+    linear-gradient(180deg, var(--background-muted), var(--background) 78%);
+}
+main .hero-section::before, main .final-cta::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, var(--map-dot, #5782ca44) 1px, transparent 1.2px) 50% 0/22px 22px;
+  mask-image: linear-gradient(to bottom, black, #0005 42%, transparent 70%);
+}
+html[data-theme="dark"] main { --map-dot: #9bb6ff45; }
+.commit-lanes { pointer-events: none; position: absolute; inset: 65px 0 24%; overflow: hidden; mask-image: linear-gradient(black 65%,transparent); }
+.commit-lanes svg { width: clamp(45px, (100vw - 1230px)/2, 240px); height: 100%; position: absolute; color: color-mix(in srgb,var(--primary) 30%,transparent); }
+.commit-lanes svg + svg { right: 0; transform: scaleX(-1) translateY(-6%); }
+.lane-commit { fill: var(--background); }
+.path-slot { height: 25px; margin-bottom: 19px; }
+.source-path { display: flex; align-items: center; gap: 10px; font: 500 14px/1.5 var(--font-mono); color: var(--text-secondary); }
+.source-path b { font-weight: 400; color: var(--text-muted); }
+.source-path strong, .source-path svg { color: var(--primary); }
+.source-path span { display: inline-flex; gap: 10px; }
+main .section-intro { max-width: none; position: relative; padding-right: 33%; }
+.section-art { position: absolute; width: 30%; top: 50%; right: 0; transform: translateY(-50%); color: var(--primary); pointer-events: none; }
+.lens-position, .step-sheet { transition: transform .55s cubic-bezier(.18,.85,.2,1),color .36s; }
+.step-sheet { color: var(--surface); }
+.step-sheet text { fill: var(--primary); font-family: var(--font-mono); }
+.step-sheet path { stroke: var(--primary); opacity: .4; }
+.step-sheet[data-current="true"] { color: var(--primary); transform: translateY(-17px); }
+.step-sheet[data-current="true"] path { stroke: white; opacity: .85; }
+.step-sheet[data-current="true"] text { fill: white; }
+.tree-branch { color: #314868; transition: color .3s; }
+.tree-branch[data-current="true"] { color: #70e0ff; }
+#technology .tech-card { position: relative; }
+#technology .tech-card::before {
+  position:absolute; content:""; height:2px; background:#6ae1ff; inset:-1px 12px auto 0;
+  transform-origin:left; transform:scaleX(0); transition:transform .42s var(--ease-out);
+}
+#technology .tech-card:hover::before { transform:scaleX(1); }
+.final-cta .commit-lanes { inset: 0; mask-image: linear-gradient(transparent,black 30%,black 70%,transparent); }
+.final-cta .commit-lanes svg { width: 22%; }
+@media (prefers-reduced-motion: no-preference) {
+  .lane-commit { animation: commit-light 6s ease-in-out calc(var(--tick) * .48s - 3s) infinite; }
+  .commit-lanes svg + svg .lane-commit { animation-direction: reverse; }
+  @keyframes commit-light { 0%,26%,100% {fill: var(--background)} 12% {fill:var(--primary); stroke:var(--primary)} }
+  .source-path span { animation: file-open .42s var(--ease-out) backwards; }
+  @keyframes file-open { from { opacity:0; transform:translateX(-8px); clip-path:inset(0 95% 0 0) } to { clip-path:inset(0); } }
+  .lens-mark { animation: lens-match .42s .18s var(--ease-out) backwards; transform-origin: 220px 68px; }
+  @keyframes lens-match { from { opacity:0; transform:scale(.6) } }
+  .tree-branch[data-current="true"] path { stroke-dasharray: 1; animation: follow-branch .32s var(--ease-out) backwards; }
+  @keyframes follow-branch { from { stroke-dashoffset:1; } }
+  .tree-branch[data-current="true"] rect { animation: vector-read 1.7s ease-in-out alternate infinite; transform-box:fill-box; transform-origin:center; }
+  .tree-branch rect:nth-child(even) { animation-delay: -.86s; }
+  @keyframes vector-read { from { transform: scaleY(.55) } to { transform: scaleY(1.25) } }
+  .arch-accordion[open] .arch-details-grid > div { animation: file-open .45s var(--ease-out) backwards; }
+  .arch-accordion[open] .arch-details-grid > div:nth-child(even) { animation-delay:.1s; }
+  .reveal-in .step-art > g { animation: sheets-in .58s var(--ease-out) backwards; }
+  .step-art > g:nth-child(2) { animation-delay: .08s; }
+  .step-art > g:nth-child(3) { animation-delay: .16s; }
+  .step-art > g:nth-child(4) { animation-delay: .24s; }
+  @keyframes sheets-in { from { opacity:0; translate:-26px 0; } }
+  @supports (animation-timeline: view()) {
+    .final-cta .commit-lanes { animation: close-in linear both; animation-timeline: view(); animation-range: entry 0% entry 92%; }
+    @keyframes close-in { from { transform:scaleX(1.45); opacity:0; } }
+  }
+}
+@media(max-width:1260px) {
+  .hero-section .commit-lanes { display:none; }
+  .source-path { font-size:13px; }
+}
+@media(max-width:960px) {
+  .hero-copy .path-slot { margin-bottom:12px; }
+  main .section-intro { padding-right: 30%; }
+  .section-art { width:28%; }
+}
+@media(max-width:720px) {
+  main .section-intro { padding-right:0; }
+  .section-art { position:relative; display:block; width:160px; margin: 0 auto 18px; transform:none; }
+  .source-path, .source-path span { font-size:12px; gap:6px; }
+  .final-cta .commit-lanes { opacity:.4; }
+}
+
+
+/* The evidence selector and the code share one editor surface. */
+main #verification {
+  background: radial-gradient(ellipse at 82% 24%, #164773, transparent 52%),
+    radial-gradient(ellipse at 4% 95%, #1b315b, transparent 50%), #081325;
+}
+#verification h2 { color: #f5f9ff; }
+#verification .section-intro p { color: #c1d3ed; }
+#verification .lens-art { color: #81cbff; --surface: #f0faff; }
+#verification .verify-grid {
+  align-items: stretch; gap: 0; overflow: hidden; border-radius: 20px;
+  background: var(--code-bg); border: 1px solid #456080;
+  box-shadow: 0 22px 60px #0004;
+}
+.evidence-browser {
+  padding: 0 12px 10px; background: #111f36; border-right: 1px solid #30415d;
+}
+.browser-heading {
+  display: flex; justify-content: space-between; padding: 15px 12px;
+  color: #a9c2df; font-size: .76rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+}
+#verification .verify-selector { gap: 4px; }
+#verification .verify-tab {
+  border-radius: 9px; padding: 12px; border-color: transparent;
+  background: transparent; box-shadow: none; --tone: #94bfff;
+}
+#verification .verify-tab--success { --tone: #51e4be; }
+#verification .verify-tab--missing { --tone: #bac8db; }
+#verification .verify-tab:hover { background: #20314c; }
+#verification .verify-tab.is-active {
+  background: linear-gradient(100deg,color-mix(in srgb,var(--tone) 17%,transparent),#192941);
+}
+#verification .verify-tab-icon { background: #233654; color: var(--tone); border-radius: 50%; }
+#verification .is-active .verify-tab-icon { background: var(--tone); color: #091b30; }
+#verification .verify-tab-copy strong { color: #f2f7ff; }
+#verification .verify-tab-meta code { background: none; border: none; color: #b2c4df; padding: 0; }
+#verification .verify-tab-meta em { color: var(--tone); }
+#verification .demo-playback { color: #a6caff; }
+#verification .demo-playback:hover { background: #20314c; }
+#verification .verify-panel {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-width: 0; border: none; box-shadow: none; border-radius: 0;
+}
+#verification .verify-conclusion {
+  --verdict: #b7c8df; background: #15233b; border-top: 1px solid #334762;
+}
+#verification .verify-conclusion--success { --verdict: #51e4be; background: #0c2e35; }
+#verification .verify-conclusion--partial { --verdict: #94bfff; }
+#verification .verify-verdict-dot { background: var(--verdict); }
+#verification .verify-conclusion strong { color: var(--verdict); }
+#verification .verify-conclusion p { color: #d3def0; }
+
+/* Horizontal chapter navigation above the live workflow. */
+main #workflow {
+  background:
+    linear-gradient(90deg,#517ae00c 1px,transparent 1px) center/48px 48px,
+    linear-gradient(#517ae00c 1px,transparent 1px) center/48px 48px,
+    radial-gradient(ellipse at 82% 72%,#6570ff32,transparent 56%),
+    linear-gradient(120deg,#3ed9ec22,transparent 60%),var(--background-muted);
+}
+#workflow .section-intro { padding: 0; text-align: center; margin-bottom: 30px; }
+#workflow .section-intro :is(h2,p) { max-width: none; }
+#workflow .workflow-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 36px; }
+#workflow .wf-stepper-wrap { grid-column: 1/-1; padding: 0; }
+#workflow .wf-stepper { grid-template-columns: repeat(4,1fr); gap: 0; }
+#workflow .wf-step-btn {
+  justify-content: center; background: transparent; border: none; border-radius: 0;
+  box-shadow: inset 0 -3px var(--border-strong); padding: 15px 4px;
+}
+#workflow .wf-step-btn:hover { background: var(--surface-blue); }
+#workflow .wf-step-btn.is-active {
+  background: linear-gradient(transparent,#377cff1f);
+  box-shadow: inset 0 -3px var(--primary-border);
+}
+#workflow .wf-step-num { width: 32px; height: 32px; border-radius: 50%; }
+#workflow .wf-step-timer { height: 3px; }
+.workflow-caption { padding-left: 6%; }
+.workflow-caption .step-art {
+  display: block; position: static; width: min(100%,280px); transform: none; margin: 0 0 16px -5%;
+}
+.workflow-caption h3 { display: flex; align-items: center; gap: 12px; font-size: 1.65rem; color: var(--text-primary); }
+.workflow-caption h3 svg { color: var(--primary); width: 25px; height: 25px; }
+.workflow-caption p { margin-top: 8px; color: var(--text-secondary); min-height: 4.8em; }
+.workflow-caption .demo-playback { padding-left: 0; }
+@media (prefers-reduced-motion:no-preference) {
+  .workflow-caption > div { animation: file-open .34s var(--ease-out) backwards; }
+  #verification .is-active .verify-tab-icon { animation: evidence-pop .35s var(--ease-out); }
+  @keyframes evidence-pop { from { transform: scale(.75); } 65% { transform: scale(1.08); } }
+}
+@media (max-width: 960px) {
+  #workflow .workflow-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .workflow-caption { padding: 0; }
+  .workflow-caption .step-art { float: right; width: 26%; margin: 0 0 0 12px; }
+  .workflow-caption p { min-height: 3.2em; }
+  .evidence-browser { border: none; }
+}
+@media (max-width: 720px) {
+  #workflow .wf-step-copy strong { flex-direction: column; font-size: .8rem; text-align: center; }
+  #workflow .wf-step-btn { height: 100%; padding-inline: 1px; }
+  .workflow-caption h3 { font-size: 1.24rem; }
+  .workflow-caption .step-art { width: 28%; }
+  #verification .verify-tab { gap: 8px; padding: 10px 5px; }
+  #verification .verify-tab-copy strong { font-size: .9rem; }
+  #verification .verify-tab-meta { gap: 2px 6px; }
+  #verification .verify-tab-meta :is(code,em) { font-size: .74rem; }
+  #verification .verify-tab-chev { display: none; }
+}

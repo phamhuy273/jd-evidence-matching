@@ -14,7 +14,9 @@ import java.util.UUID;
 
 @Repository
 public interface JobDescriptionRepository extends JpaRepository<JobDescription, UUID> {
-    List<JobDescription> findAllByOrderByUpdatedAtDesc();
+    List<JobDescription> findByOrganizationIdOrderByUpdatedAtDesc(UUID organizationId);
+
+    Optional<JobDescription> findByIdAndOrganizationId(UUID id, UUID organizationId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select job from JobDescription job where job.id = :id")
@@ -22,7 +24,7 @@ public interface JobDescriptionRepository extends JpaRepository<JobDescription, 
 
     @Query("""
             select count(job) > 0 from JobDescription job
-            where lower(job.title) = lower(:title) and (:id is null or job.id <> :id)
+            where job.organizationId = :organizationId and lower(job.title) = lower(:title) and (:id is null or job.id <> :id)
             """)
-    boolean existsDuplicateTitle(@Param("title") String title, @Param("id") UUID id);
+    boolean existsDuplicateTitle(@Param("title") String title, @Param("id") UUID id, @Param("organizationId") UUID organizationId);
 }

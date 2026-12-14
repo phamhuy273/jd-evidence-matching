@@ -7,6 +7,7 @@ from celery import Celery, states
 from kombu.exceptions import OperationalError
 from redis.exceptions import RedisError
 
+from engine.application.workflows import interview_tasks, runs
 from engine.application.workflows.indexing import index_snapshot
 from engine.application.workflows.recruiting import evaluate
 from engine.config import CELERY_BROKER_URL, CELERY_RESULT_BACKEND
@@ -57,12 +58,30 @@ def publish_task(task, args, task_id=None):
                  soft_time_limit=1740)
 def index_candidate_repo(self, repository_id):
     task_id = self.request.id
+    with postgres.connect() as lock, lock.cursor() as lock_cursor:
+        lock.autocommit = True
+        lock_cursor.execute("SELECT pg_try_advisory_lock(hashtextextended(%s,1))", (repository_id,))
+        if lock_cursor.fetchone()[0]:
+            with runs.heartbeat("""UPDATE candidate_repositories SET heartbeat_at=now()
+                                 WHERE id=%s AND task_id=%s AND status='PROCESSING'""", (repository_id, task_id)):
+                _index_repository(repository_id, task_id)
+
+
+def _index_repository(repository_id, task_id):
     with postgres.connect() as conn, conn.cursor() as cur:
         request = store.start_index(cur, repository_id, task_id)
     if not request:
         return
+    url, ref, resolved_at = request
     try:
-        owner, repo, sha = public_snapshot(*request, strict=True)
+        if resolved_at is None:
+            owner, repo, sha = public_snapshot(url, ref, strict=True)
+        else:
+            owner, repo, sha = public_snapshot(url, ref, strict=True, require_portfolio_history=False)
+        if resolved_at is None:
+            with postgres.connect() as conn, conn.cursor() as cur:
+                cur.execute("""UPDATE candidate_repositories SET requested_ref=%s
+                               WHERE id=%s AND task_id=%s AND status='PROCESSING'""", (sha, repository_id, task_id))
         with postgres.connect() as conn, conn.cursor() as cur:
             repo_id = index_snapshot(cur, owner, repo, sha, f"https://github.com/{owner}/{repo}", enterprise=True)
             store.finish_index(cur, repository_id, task_id, repo_id=repo_id)
@@ -90,6 +109,16 @@ def evaluate_indexed_candidate(self, job_id, revision, candidate_id):
         error = str(exc) if isinstance(exc, ValueError) else PROCESSING_ERROR
         raise MatchingTaskError(error, progress) from exc
     return {"progress_percent": 100}
+
+
+@celery_app.task(name="enterprise.run", ignore_result=True, acks_late=True)
+def run_evaluation(run_id, attempt):
+    runs.execute(run_id, attempt, evaluate)
+
+
+@celery_app.task(name="evi.run_turn", ignore_result=True, acks_late=True, reject_on_worker_lost=True)
+def run_interview_turn(turn_id, attempt):
+    interview_tasks.execute_turn(turn_id, attempt)
 
 
 def matching_task_status(task_id):

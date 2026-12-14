@@ -1,63 +1,140 @@
+/* Evidence Connection Network — Rich Cool-White Architectural Grid, Atmospheric Blue/Cyan Meshes & Canvas Network */
 .signal-backdrop {
-  --signal-grid-opacity: 0.44;
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 89% 12%, rgb(var(--primary-rgb) / 19%), transparent 53%),
-    radial-gradient(ellipse at 93% 48%, rgb(36 167 184 / 12%), transparent 54%),
-    radial-gradient(ellipse at 2% 96%, rgb(236 171 99 / 23%), transparent 49%);
 }
 
 .signal-backdrop--workspace {
-  --signal-grid-opacity: 0.29;
-  background:
-    radial-gradient(ellipse at 91% 2%, rgb(var(--primary-rgb) / 20%), transparent 60%),
-    radial-gradient(ellipse at 101% 51%, rgb(36 167 184 / 10%), transparent 52%),
-    radial-gradient(ellipse at 3% 99%, rgb(236 171 99 / 16%), transparent 46%);
+  position: fixed;
+  background: linear-gradient(180deg, #e3edfc 0%, var(--canvas) 460px);
+}
+html[data-theme="dark"] .signal-backdrop--workspace {
+  background: var(--canvas);
 }
 
-:root[data-theme="dark"] .signal-backdrop {
-  background:
-    radial-gradient(ellipse at 91% 2%, rgb(var(--primary-rgb) / 18%), transparent 57%),
-    radial-gradient(ellipse at 100% 50%, rgb(32 159 174 / 13%), transparent 49%),
-    radial-gradient(ellipse at 3% 99%, rgb(169 100 60 / 20%), transparent 47%);
+.signal-backdrop--hero,
+.signal-backdrop--cta {
+  background: var(--background);
 }
 
-.signal-grid,
-.signal-canvas {
+/* Architectural fine dot + hairline perspective grid */
+.signal-dot-grid {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.signal-grid {
   background-image:
-    radial-gradient(circle, rgb(var(--ambient-rgb) / 28%) 1px, transparent 1.3px),
-    linear-gradient(rgb(var(--ambient-rgb) / 13%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--ambient-rgb) / 13%) 1px, transparent 1px);
-  background-size: 44px 44px;
-  background-position: -1px -1px, 21px 21px, 21px 21px;
-  mask-image: linear-gradient(132deg, transparent 4%, black 28%, black 64%, transparent 88%);
-  opacity: var(--signal-grid-opacity);
+    radial-gradient(circle, rgb(37 99 235 / 22%) 1.05px, transparent 1.3px),
+    linear-gradient(to right, rgb(148 163 184 / 10%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 10%) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+  -webkit-mask-image: radial-gradient(ellipse 96% 88% at 50% 44%, black 24%, transparent 88%);
+  mask-image: radial-gradient(ellipse 96% 88% at 50% 44%, black 24%, transparent 88%);
+  animation: dotGridFade 700ms var(--ease-out) both;
 }
 
-.signal-canvas {
+html[data-theme="dark"] .signal-dot-grid {
+  background-image:
+    radial-gradient(circle, rgb(96 165 250 / 22%) 1.05px, transparent 1.3px),
+    linear-gradient(to right, rgb(96 165 250 / 8%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(96 165 250 / 8%) 1px, transparent 1px);
+}
+
+/* Layered drifting cool blue & cyan washes */
+.signal-mesh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform;
+}
+
+.signal-mesh--left {
+  width: 580px;
+  height: 480px;
+  top: 8%;
+  left: -130px;
+  background: radial-gradient(circle, rgb(37 99 235 / 16%) 0%, rgb(14 165 233 / 10%) 55%, transparent 74%);
+  animation: meshDriftA 20s ease-in-out infinite alternate;
+}
+
+.signal-mesh--right {
+  width: 600px;
+  height: 500px;
+  top: 16%;
+  right: -130px;
+  background: radial-gradient(circle, rgb(14 165 233 / 16%) 0%, rgb(96 165 250 / 10%) 55%, transparent 74%);
+  animation: meshDriftB 24s ease-in-out infinite alternate;
+}
+
+.signal-mesh--center {
+  width: 680px;
+  height: 360px;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgb(37 99 235 / 13%) 0%, rgb(14 165 233 / 8%) 52%, transparent 74%);
+  animation: meshPulse 16s ease-in-out infinite alternate;
+}
+
+.signal-backdrop--cta .signal-mesh { opacity: 0.6; }
+
+html[data-theme="dark"] .signal-mesh--left {
+  background: radial-gradient(circle, rgb(59 130 246 / 22%) 0%, rgb(56 189 248 / 12%) 55%, transparent 74%);
+}
+html[data-theme="dark"] .signal-mesh--right {
+  background: radial-gradient(circle, rgb(56 189 248 / 20%) 0%, rgb(59 130 246 / 12%) 55%, transparent 74%);
+}
+html[data-theme="dark"] .signal-mesh--center {
+  background: radial-gradient(ellipse, rgb(59 130 246 / 16%) 0%, rgb(56 189 248 / 10%) 52%, transparent 74%);
+}
+
+/* Open white calm reading zone right behind Hero Headline */
+.signal-headline-clear {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(740px, 82%);
+  height: 330px;
+  background: radial-gradient(ellipse 68% 60% at 50% 42%, var(--background) 34%, transparent 100%);
+}
+.signal-backdrop--cta .signal-headline-clear {
+  height: 100%;
+  width: min(640px, 80%);
+}
+
+.signal-network-canvas {
+  position: absolute;
+  inset: 0;
   display: block;
-  mask-image: linear-gradient(113deg, rgb(0 0 0 / 38%), rgb(0 0 0 / 63%) 27%, black 64%);
 }
 
-.signal-backdrop--workspace .signal-canvas {
-  opacity: 0.79;
-  mask-image: linear-gradient(112deg, rgb(0 0 0 / 35%), rgb(0 0 0 / 52%) 28%, black 72%);
+@keyframes dotGridFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-@media (max-width: 640px) {
-  .signal-canvas,
-  .signal-backdrop--workspace .signal-canvas {
-    mask-image: linear-gradient(117deg, rgb(0 0 0 / 36%), rgb(0 0 0 / 54%) 52%, black);
+@keyframes meshDriftA {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(52px, 34px, 0); }
+}
+
+@keyframes meshDriftB {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-54px, -28px, 0); }
+}
+
+@keyframes meshPulse {
+  from { opacity: 0.65; transform: translateX(-50%) scale(0.96); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-dot-grid,
+  .signal-mesh--left,
+  .signal-mesh--right,
+  .signal-mesh--center {
+    animation: none;
   }
 }

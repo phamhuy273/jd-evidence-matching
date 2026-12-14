@@ -37,15 +37,22 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(AuthenticatedApiTestSetup.class)
+@org.springframework.security.test.context.support.WithMockUser(roles = "EMPLOYER")
 class JobCatalogIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
     @Autowired JobSkillService skills;
     @Autowired JdbcTemplate database;
     @MockBean AiEngineClient engine;
+    @MockBean com.matching.application.service.RecruitmentIdentity identity;
 
     @BeforeEach
     void configureExtractor() {
+        UUID ownedBy = UUID.fromString("fbf73bb1-8144-429a-87b0-2bc9e0646e10");
+        when(identity.organization()).thenReturn(ownedBy);
+        when(identity.account()).thenReturn(new com.matching.application.service.RecruitmentIdentity.Account(
+                ownedBy, "employer@example.test", "", "EMPLOYER", ownedBy, true));
         when(engine.skillCapabilities()).thenReturn(Mono.just(ApiResponse.success(new SkillCapabilities(List.of("Java"), "policy-v1"))));
     }
 

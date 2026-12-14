@@ -5,13 +5,25 @@ const base = process.env.SMOKE_WEB_URL || "http://localhost:8080";
 const repo = "https://github.com/spring-guides/gs-rest-service";
 const candidate = "Web smoke test " + new Date().toISOString();
 
+let sessionCookie = "";
+let csrfToken = "";
+
 async function request(path, { json, form, method, status = 200 } = {}) {
+  const verb = method || (json || form ? "POST" : "GET");
+  const headers = json ? { "Content-Type": "application/json" } : {};
+  if (!["GET", "HEAD"].includes(verb)) {
+    if (!csrfToken) csrfToken = (await request("/api/v1/auth/csrf")).token;
+    headers["X-CSRF-TOKEN"] = csrfToken;
+  }
+  if (sessionCookie) headers.Cookie = sessionCookie;
   const response = await fetch(new URL(path, base), {
-    method: method || (json || form ? "POST" : "GET"),
-    headers: json ? { "Content-Type": "application/json" } : undefined,
+    method: verb,
+    headers,
     body: form || (json && JSON.stringify(json)),
     signal: AbortSignal.timeout(75_000),
   });
+  const cookie = response.headers.getSetCookie().find((value) => value.startsWith("JSESSIONID="));
+  if (cookie) sessionCookie = cookie.split(";")[0];
   const payload = await response.json();
   assert.equal(response.status, status, path + ": " + JSON.stringify(payload));
   return payload.data ?? payload;
@@ -51,7 +63,7 @@ async function waitForTask(taskId) {
 }
 
 const assets = new Set();
-for (const path of ["/", "/landing.html"]) {
+for (const path of ["/", "/landing.html", "/workspace.html"]) {
   const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(10_000) });
   assert.equal(response.status, 200, path);
   assert.match(response.headers.get("content-type") || "", /text\/html/);
@@ -69,6 +81,11 @@ for (const asset of assets) {
 }
 assert.equal((await request("/actuator/health")).status, "UP");
 console.log("PASS frontend pages, JavaScript assets and backend health");
+
+const auth = { email: process.env.SMOKE_EMPLOYER_EMAIL, password: process.env.SMOKE_EMPLOYER_PASSWORD };
+assert.ok(auth.email && auth.password, "Set SMOKE_EMPLOYER_EMAIL and SMOKE_EMPLOYER_PASSWORD.");
+assert.equal((await request("/api/v1/auth/login", { json: auth })).role, "EMPLOYER");
+csrfToken = "";
 
 const wrongFile = new FormData();
 wrongFile.append("file", new Blob(["test"]), "cv.txt");
@@ -92,8 +109,10 @@ const jdText = (
   "requests, maintain clean API contracts, troubleshoot production issues, document service endpoints, and " +
   "continuously improve reliability across our core backend microservices in an agile engineering team. " +
   "Candidates should enjoy writing clean, verifiable, maintainable backend source code with clear tests " +
-  "and structured error handling for real-world customer workflows every day."
+  "and structured error handling for real-world customer workflows every day. The role also involves " +
+  "investigating support reports, documenting technical decisions, and explaining changes to teammates."
 );
+assert.ok(jdText.trim().split(/\s+/).length >= 100, "Smoke test JD must meet the product's 100-word minimum");
 const created = await request("/api/v1/jobs", {
   json: { title: "Java Backend Smoke " + Date.now(), content: jdText, level: "FRESHER", confirmDuplicate: true },
 });
@@ -113,14 +132,19 @@ const submitted = await request(`/api/v1/enterprise/jobs/${created.id}/candidate
 assert.ok(submitted.id);
 
 const deadline = Date.now() + 180_000;
+let indexed = false;
 while (Date.now() < deadline) {
   const list = await request(`/api/v1/enterprise/jobs/${created.id}/candidates`);
   const found = list.find((c) => c.id === submitted.id);
   const state = found?.repositories?.[0]?.status;
-  if (state === "COMPLETED") break;
+  if (state === "COMPLETED") {
+    indexed = true;
+    break;
+  }
   assert.notEqual(state, "FAILED", found?.repositories?.[0]?.error || "Index failed");
   await delay(1500);
 }
+assert.ok(indexed, "Repository indexing did not finish within 180 seconds");
 
 const task = await request(`/api/v1/enterprise/jobs/${created.id}/candidates/${submitted.id}/evaluate`, {
   json: { revision: approved.revision },
@@ -134,6 +158,8 @@ assert.equal(ranking.length, 1);
 assert.equal(ranking[0].candidate_name, candidate);
 const assessments = ranking[0].skills_assessment;
 assert.equal(assessments.length, approved.skills.length);
+const citations = assessments.flatMap((skill) => skill.evidence);
+assert.ok(citations.length > 0, "The smoke repo must return at least one source citation");
 for (const skill of assessments) {
   for (const hit of skill.evidence) {
     assert.ok(hit.code_snippet && hit.start_line > 0 && hit.end_line >= hit.start_line);
@@ -143,4 +169,4 @@ for (const skill of assessments) {
     assert.equal(link.hash, "#L" + hit.start_line + "-L" + hit.end_line);
   }
 }
-console.log("PASS enterprise smoke evaluation: " + assessments.length + " skills verified");
+console.log("PASS enterprise smoke evaluation: " + assessments.length + " assessed skills, " + citations.length + " cited source spans");

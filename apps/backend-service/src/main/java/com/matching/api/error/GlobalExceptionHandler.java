@@ -66,6 +66,17 @@ public class GlobalExceptionHandler {
                 ));
     }
 
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public ResponseEntity<ApiResponse<Object>> handleStatus(org.springframework.web.server.ResponseStatusException ex) {
+        return ResponseEntity.status(ex.getStatusCode())
+                .body(ApiResponse.error(ex.getStatusCode().value(), "REQUEST_FAILED", ex.getReason()));
+    }
+
+    @ExceptionHandler(org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiResponse<Object>> handleArgumentType() {
+        return handleAppException(new AppException(ErrorCode.INVALID_INPUT_DATA, "Tham số yêu cầu không hợp lệ."));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleGeneralException(Exception ex) {
         log.error("Lỗi không mong muốn trong hệ thống: ", ex);
@@ -74,7 +85,7 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.error(
                         ErrorCode.INTERNAL_AI_ERROR.getCode(),
                         ErrorCode.INTERNAL_AI_ERROR.getStatus(),
-                        "Lỗi máy chủ nội bộ: " + ex.getMessage()
+                        "Có lỗi khi xử lý yêu cầu. Vui lòng thử lại."
                 ));
     }
 }

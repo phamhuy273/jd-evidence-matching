@@ -1,24 +1,27 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-type="software">
 <head>
   <meta charset="utf-8">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tải lên CV PDF hoặc nhập kho GitHub để đối sánh kỹ năng trong JD với bằng chứng mã nguồn thực tế.">
-  <title>Đối sánh JD và GitHub · Code Evidence</title>
+  <meta name="description" content="Kiểm chứng kỹ năng lập trình bằng mã nguồn thật — từ yêu cầu trong JD đến đúng tệp, số dòng và commit GitHub.">
+  <title>Code Evidence · Kiểm chứng kỹ năng bằng mã nguồn thật</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10.5 32 24.5 46' stroke='%2360A5FA' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M24.5 18 10.5 32' stroke='%2393C5FD' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M26.5 20 38 30.5' stroke='%236366F1' stroke-width='3.6' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='18' r='5' fill='%23fff' stroke='%235B9BFF' stroke-width='3'/%3E%3Ccircle cx='38.5' cy='30.8' r='4.6' fill='%237C5CFF'/%3E%3Cpath d='M39.5 18 53.5 32' stroke='%233B82F6' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M39.5 46 26.5 33.5' stroke='%234F46E5' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M53.5 32 39.5 46' stroke='%23A78BFA' stroke-width='7.5' stroke-linecap='round'/%3E%3Ccircle cx='26.2' cy='33.2' r='4.7' fill='%231E40AF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("ce-theme-v5");
+        var saved = localStorage.getItem("ce-theme-v7");
         document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
       } catch (e) {
         document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
-  <script type="module" src="./matching/main.jsx"></script>
+  <script type="module" src="./landing/main.jsx"></script>
 </head>
 <body>
   <div id="root"></div>

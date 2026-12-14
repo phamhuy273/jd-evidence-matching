@@ -19,7 +19,6 @@ apps/
 │       └── configuration/       Spring beans, OpenAPI
 ├── ai-engine/                  FastAPI + Celery, Python 3.11+
 │   ├── main.py                 Khởi tạo FastAPI, đăng ký router & Prometheus /metrics
-│   ├── scripts/                Công cụ truy vết xếp hạng truy xuất (trace_retrieval.py)
 │   └── engine/
 │       ├── api/                 Router JD, CV, trạng thái tác vụ và đối sánh Enterprise
 │       ├── application/
@@ -66,20 +65,6 @@ Spring Boot quản lý JD và kỹ năng qua JPA; FastAPI và Celery quản lý 
 
 ---
 
-## Truy vết xếp hạng một truy vấn cụ thể
-
-Để kiểm tra vì sao một đoạn mã được chọn vào Top-5 trên một repo đã lập chỉ mục (không thay đổi dữ liệu ứng viên):
-
-```powershell
-docker compose exec -T ai-engine python -m scripts.trace_retrieval `
-  --repo https://github.com/spring-guides/gs-rest-service `
-  --sha <COMMIT_SHA> `
-  --skill 'Spring Boot' --category FRAMEWORK --depth 20 `
-  --context 'Xây dựng REST API backend bằng Java và Spring Boot.'
-```
-
----
-
 ## Khởi chạy & Phát triển
 
 ### Chạy toàn bộ stack bằng Docker Compose
@@ -92,8 +77,8 @@ Hoặc chạy kèm giám sát **Prometheus + Grafana + Redis Exporter**:
 docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --build
 ```
 - Dịch vụ `embeddings` (Ollama `bge-m3`) được cấu hình mặc định sử dụng **NVIDIA GPU** và giữ model sẵn trong VRAM (`OLLAMA_KEEP_ALIVE=-1`).
-- React Frontend được build qua Vite và đóng gói vào thư mục `static` của Spring Boot JAR, phục vụ cùng origin tại `/` và `/landing.html` qua cổng `WEB_PORT` (mặc định `8080`).
-- AI Engine mở `/health` và `/docs` trên cổng `8001`; Celery Worker và Redis chạy trong mạng nội bộ của Compose.
+- React Frontend được build qua Vite và đóng gói vào thư mục `static` của Spring Boot JAR, phục vụ cùng origin tại `/` (trang giới thiệu, giữ đường dẫn cũ `/landing.html`) và `/workspace.html` (đăng nhập và làm việc) qua cổng `WEB_PORT` (mặc định `8080`).
+- Spring Boot và React phục vụ giao diện web. FastAPI, Celery và Redis giao tiếp trong mạng nội bộ của Compose.
 
 ### Phát triển Frontend độc lập
 ```bash
@@ -111,4 +96,5 @@ Proxy mặc định chuyển API tới `http://localhost:8080` (có thể đổi
 - **Backend Spring Boot:** `cd apps/backend-service && ./mvnw test` (Windows: `.\mvnw.cmd test`)
 - **AI Engine:** từ thư mục gốc chạy `python -m pytest -v` (hoặc từ `apps/ai-engine` chạy `python -m pytest tests -v`)
 - **Cấu hình Compose:** `docker compose config --quiet`
-- **Smoke test End-to-End** (khi stack đã khởi chạy): `node apps/tests/smoke.mjs` (đặt `SMOKE_WEB_URL` nếu đổi cổng).
+- **Smoke test end-to-end:** Chạy `node apps/tests/smoke.mjs` với `SMOKE_EMPLOYER_EMAIL`, `SMOKE_EMPLOYER_PASSWORD` và `SMOKE_WEB_URL` tương ứng với môi trường kiểm thử.
+- **Kiểm thử đăng tuyển và ứng tuyển:** Xem [hướng dẫn M1–M4](../docs/qa/recruitment/m1-m4.md).

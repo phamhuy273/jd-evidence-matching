@@ -1,0 +1,4998 @@
+{
+ "index_version": "enterprise-ast-bge-m3-v7.3:Ypd-rZApXuniUWRUu9TGf1S0imUhPTdumO4ovUZLdXg",
+ "cutoff": 0.35,
+ "timings": [
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "queries": [
+    "Tham gia phát triển hệ thống backend cho ứng dụng thương mại điện tử sử dụng Java 17 và Spring Boot.",
+    "Tham gia phát triển hệ thống backend cho ứng dụng thương mại điện tử sử dụng Java 17 và Spring Boot.",
+    "Xây dựng các RESTful API phục vụ cho ứng dụng Web và Mobile.",
+    "Quản lý cơ sở dữ liệu quan hệ, tối ưu hóa câu lệnh truy vấn với MySQL và Hibernate/JPA.",
+    "Tích hợp bảo mật hệ thống sử dụng Spring Security và JWT (JSON Web Token).",
+    "Quản lý cơ sở dữ liệu quan hệ, tối ưu hóa câu lệnh truy vấn với MySQL và Hibernate/JPA.",
+    "Tích hợp bảo mật hệ thống sử dụng Spring Security và JWT (JSON Web Token)."
+   ],
+   "evaluate_ms": [
+    622.99,
+    416.93,
+    390.05
+   ]
+  },
+  {
+   "repo": "angel-raa/spring-security-jwt-authentication-and-authorization",
+   "queries": [
+    "Develop backend services with Spring Boot."
+   ],
+   "evaluate_ms": [
+    6441.11,
+    72.03,
+    69.96
+   ]
+  },
+  {
+   "repo": "spring-guides/gs-messaging-redis",
+   "queries": [
+    "Publish messages to Redis from the backend."
+   ],
+   "evaluate_ms": [
+    82.88,
+    59.26,
+    43.55
+   ]
+  },
+  {
+   "repo": "typeorm/typescript-example",
+   "queries": [
+    "Map database entities with TypeORM."
+   ],
+   "evaluate_ms": [
+    85.87,
+    50.18,
+    42.19
+   ]
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "queries": [
+    "Define data models with Prisma."
+   ],
+   "evaluate_ms": [
+    61.37,
+    53.82,
+    44.02
+   ]
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "queries": [
+    "Implement user updates with Prisma."
+   ],
+   "evaluate_ms": [
+    129.0,
+    53.58,
+    55.54
+   ]
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "queries": [
+    "Run the production application with Node.js."
+   ],
+   "evaluate_ms": [
+    50.37,
+    48.01,
+    39.26
+   ]
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "queries": [
+    "Implement an HTTP server in Node.js."
+   ],
+   "evaluate_ms": [
+    43.29,
+    44.8,
+    51.07
+   ]
+  },
+  {
+   "repo": "spring-guides/gs-accessing-data-mysql",
+   "queries": [
+    "Optimize MySQL query performance."
+   ],
+   "evaluate_ms": [
+    7894.24,
+    47.8,
+    41.29
+   ]
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "queries": [
+    "Configure Spring Security access rules with SecurityFilterChain."
+   ],
+   "evaluate_ms": [
+    108.82,
+    74.16,
+    61.84
+   ]
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "queries": [
+    "Write MockMvc tests for HTTP authentication and protected resources."
+   ],
+   "evaluate_ms": [
+    97.3,
+    84.87,
+    68.19
+   ]
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "queries": [
+    "Write JUnit tests that verify authentication."
+   ],
+   "evaluate_ms": [
+    101.79,
+    90.06,
+    72.72
+   ]
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "queries": [
+    "Build a login form using HTML."
+   ],
+   "evaluate_ms": [
+    83.06,
+    89.36,
+    53.61
+   ]
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Build REST endpoints with NestJS."
+   ],
+   "evaluate_ms": [
+    80.77,
+    64.76,
+    53.72
+   ]
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Phát hành token JWT cho người dùng khi đăng nhập."
+   ],
+   "evaluate_ms": [
+    71.24,
+    56.38,
+    53.01
+   ]
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Sign JWTs for integration tests."
+   ],
+   "evaluate_ms": [
+    52.03,
+    52.35,
+    50.73
+   ]
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Xây dựng dịch vụ backend bằng Java."
+   ],
+   "evaluate_ms": [
+    39.51,
+    40.31,
+    35.64
+   ]
+  },
+  {
+   "repo": "phamhuy273/thesishub",
+   "queries": [
+    "Khởi động ứng dụng Spring Boot."
+   ],
+   "evaluate_ms": [
+    54.25,
+    53.61,
+    48.19
+   ]
+  },
+  {
+   "repo": "phamhuy273/traceboard",
+   "queries": [
+    "Xây dựng ứng dụng backend bằng Spring Boot."
+   ],
+   "evaluate_ms": [
+    98.02,
+    88.17,
+    59.15
+   ]
+  },
+  {
+   "repo": "phamhuy273/traceboard",
+   "queries": [
+    "Implement idempotent inserts in PostgreSQL using ON CONFLICT."
+   ],
+   "evaluate_ms": [
+    274.35,
+    155.91,
+    109.2
+   ]
+  },
+  {
+   "repo": "phamhuy273/traceboard",
+   "queries": [
+    "Map PostgreSQL table columns to JSONB."
+   ],
+   "evaluate_ms": [
+    138.86,
+    140.2,
+    131.83
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "sha": "fc9a4f0b770be16e59146491036f89cd089eac7d",
+   "split": "dev",
+   "skill": "Java",
+   "category": "Backend",
+   "query": "Tham gia phát triển hệ thống backend cho ứng dụng thương mại điện tử sử dụng Java 17 và Spring Boot.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/JobService\\.java$",
+     "jobDescriptionRepository\\.save\\(.*aiEngineClient\\.extractSkills\\(.*getRequiredSkills\\(\\)\\.addAll"
+    ],
+    [
+     "/MatchingService\\.java$",
+     "findByRepoUrlAndCommitHash\\(.*aiEngineClient\\.evaluateAsync\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "apps/backend-service/src/main/java/com/matching/service/JobService.java",
+     26,
+     56
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     24,
+     38
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/BackendServiceApplication.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.6273259287309031,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/BackendServiceApplicationTests.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.6155168459335283,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/BackendServiceApplication.java",
+     "first": 9,
+     "last": 11,
+     "cosine": 0.6035789702565882,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/BackendServiceApplicationTests.java",
+     "first": 9,
+     "last": 11,
+     "cosine": 0.5848110290266667,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/config/OpenApiConfig.java",
+     "first": 12,
+     "last": 22,
+     "cosine": 0.5814504471036935,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/MatchingFlowIntegrationTest.java",
+     "first": 137,
+     "last": 173,
+     "cosine": 0.5770364976373283,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/MatchingFlowIntegrationTest.java",
+     "first": 28,
+     "last": 30,
+     "cosine": 0.5760406651230277,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/client/AiEngineClient.java",
+     "first": 22,
+     "last": 25,
+     "cosine": 0.5666992247047242,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 19,
+     "last": 23,
+     "cosine": 0.5621143357345216,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/client/AiEngineClient.java",
+     "first": 27,
+     "last": 27,
+     "cosine": 0.5594036437503392,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     "first": 22,
+     "last": 22,
+     "cosine": 0.5583603630302212,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     "first": 21,
+     "last": 21,
+     "cosine": 0.5532361839533857,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/AppException.java",
+     "first": 7,
+     "last": 7,
+     "cosine": 0.5512477797647689,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 27,
+     "last": 34,
+     "cosine": 0.5488175364463755,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/AppException.java",
+     "first": 9,
+     "last": 12,
+     "cosine": 0.5390049675685628,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/dto/response/ApiResponse.java",
+     "first": 47,
+     "last": 55,
+     "cosine": 0.5377655375037182,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 36,
+     "last": 42,
+     "cosine": 0.5367868687207888,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/client/AiEngineClient.java",
+     "first": 47,
+     "last": 58,
+     "cosine": 0.5357564517228985,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/GlobalExceptionHandler.java",
+     "first": 17,
+     "last": 24,
+     "cosine": 0.5356798640442724,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 44,
+     "last": 50,
+     "cosine": 0.5347467772531002,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/AppException.java",
+     "first": 14,
+     "last": 17,
+     "cosine": 0.5342089885170542,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/dto/response/ApiResponse.java",
+     "first": 37,
+     "last": 45,
+     "cosine": 0.5322104058015809,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/client/AiEngineClient.java",
+     "first": 72,
+     "last": 82,
+     "cosine": 0.5292017320624826,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/dto/response/ApiResponse.java",
+     "first": 27,
+     "last": 35,
+     "cosine": 0.5276797563363513,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     "first": 24,
+     "last": 38,
+     "cosine": 0.5213890465349057,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/MatchingFlowIntegrationTest.java",
+     "first": 41,
+     "last": 71,
+     "cosine": 0.5161951722401095,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/MatchingFlowIntegrationTest.java",
+     "first": 73,
+     "last": 95,
+     "cosine": 0.5084443920983623,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/MatchingFlowIntegrationTest.java",
+     "first": 97,
+     "last": 135,
+     "cosine": 0.5084341421182667,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/MatchingFlowIntegrationTest.java",
+     "first": 175,
+     "last": 189,
+     "cosine": 0.4951708033172313,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/JobService.java",
+     "first": 26,
+     "last": 56,
+     "cosine": 0.4833343108490553,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/JobController.java",
+     "first": 22,
+     "last": 28,
+     "cosine": 0.4506560475809076,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     "first": 24,
+     "last": 38,
+     "role": "implementation",
+     "cosine": 0.5213890465349057,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/service/MatchingService.java#L24-L38"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/JobService.java",
+     "first": 26,
+     "last": 56,
+     "role": "implementation",
+     "cosine": 0.4833343108490553,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/service/JobService.java#L26-L56"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 27,
+     "last": 34,
+     "role": "implementation",
+     "cosine": 0.5488175364463755,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L27-L34"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 36,
+     "last": 42,
+     "role": "implementation",
+     "cosine": 0.5367868687207888,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L36-L42"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 44,
+     "last": 50,
+     "role": "implementation",
+     "cosine": 0.5347467772531002,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L44-L50"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "sha": "fc9a4f0b770be16e59146491036f89cd089eac7d",
+   "split": "dev",
+   "skill": "Spring Boot",
+   "category": "Backend",
+   "query": "Tham gia phát triển hệ thống backend cho ứng dụng thương mại điện tử sử dụng Java 17 và Spring Boot.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/JobService\\.java$",
+     "jobDescriptionRepository\\.save\\(.*aiEngineClient\\.extractSkills\\(.*getRequiredSkills\\(\\)\\.addAll"
+    ],
+    [
+     "/MatchingService\\.java$",
+     "findByRepoUrlAndCommitHash\\(.*aiEngineClient\\.evaluateAsync\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "apps/backend-service/src/main/java/com/matching/service/JobService.java",
+     26,
+     56
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     24,
+     38
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/BackendServiceApplication.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.6226336877287344,
+     "role": "startup",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/BackendServiceApplicationTests.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.608471048888132,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/BackendServiceApplication.java",
+     "first": 9,
+     "last": 11,
+     "cosine": 0.5926121362911161,
+     "role": "startup",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/java/com/matching/MatchingFlowIntegrationTest.java",
+     "first": 28,
+     "last": 30,
+     "cosine": 0.566185083020704,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/resources/application.properties",
+     "first": 22,
+     "last": 22,
+     "cosine": 0.5619992071983662,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/resources/application.properties",
+     "first": 2,
+     "last": 2,
+     "cosine": 0.5453707629884548,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/resources/application.properties",
+     "first": 26,
+     "last": 26,
+     "cosine": 0.5409825717817982,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/resources/application.properties",
+     "first": 2,
+     "last": 2,
+     "cosine": 0.5402175784111637,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 27,
+     "last": 34,
+     "cosine": 0.5273548776795959,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/resources/application.properties",
+     "first": 11,
+     "last": 11,
+     "cosine": 0.5265660913665741,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/resources/application.properties",
+     "first": 8,
+     "last": 8,
+     "cosine": 0.5211919470340826,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/resources/application.properties",
+     "first": 23,
+     "last": 23,
+     "cosine": 0.5192060229796323,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 36,
+     "last": 42,
+     "cosine": 0.5173167915314889,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/test/resources/application.properties",
+     "first": 8,
+     "last": 8,
+     "cosine": 0.5172723819451849,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/GlobalExceptionHandler.java",
+     "first": 17,
+     "last": 24,
+     "cosine": 0.5154719389610292,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     "first": 24,
+     "last": 38,
+     "cosine": 0.5117007979365875,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 44,
+     "last": 50,
+     "cosine": 0.5080366437457434,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/GlobalExceptionHandler.java",
+     "first": 42,
+     "last": 52,
+     "cosine": 0.5015777052389644,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/GlobalExceptionHandler.java",
+     "first": 26,
+     "last": 40,
+     "cosine": 0.4858387989806008,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/JobService.java",
+     "first": 26,
+     "last": 56,
+     "cosine": 0.4748831957439721,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/JobController.java",
+     "first": 22,
+     "last": 28,
+     "cosine": 0.42989829711187977,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/MatchingService.java",
+     "first": 24,
+     "last": 38,
+     "role": "implementation",
+     "cosine": 0.5117007979365875,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/service/MatchingService.java#L24-L38"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/service/JobService.java",
+     "first": 26,
+     "last": 56,
+     "role": "implementation",
+     "cosine": 0.4748831957439721,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/service/JobService.java#L26-L56"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 27,
+     "last": 34,
+     "role": "implementation",
+     "cosine": 0.5273548776795959,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L27-L34"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 36,
+     "last": 42,
+     "role": "implementation",
+     "cosine": 0.5173167915314889,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L36-L42"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/exception/GlobalExceptionHandler.java",
+     "first": 17,
+     "last": 24,
+     "role": "implementation",
+     "cosine": 0.5154719389610292,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/exception/GlobalExceptionHandler.java#L17-L24"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "sha": "fc9a4f0b770be16e59146491036f89cd089eac7d",
+   "split": "dev",
+   "skill": "REST API",
+   "category": "Backend",
+   "query": "Xây dựng các RESTful API phục vụ cho ứng dụng Web và Mobile.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/(?:Matching|Job)Controller\\.java$",
+     "@(?:Get|Post)Mapping\\(.*return ResponseEntity\\."
+    ],
+    [
+     "apps/ai-engine/routers/matching\\.py$",
+     "@router\\.(?:get|post)\\(.*return StandardResponse\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "apps/ai-engine/routers/matching.py",
+     11,
+     47
+    ],
+    [
+     "apps/ai-engine/routers/matching.py",
+     49,
+     72
+    ],
+    [
+     "apps/ai-engine/routers/matching.py",
+     74,
+     89
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/controller/JobController.java",
+     22,
+     28
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     27,
+     34
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     36,
+     42
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     44,
+     50
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "apps/ai-engine/routers/matching.py",
+     "first": 11,
+     "last": 47,
+     "cosine": 0.5420715758715529,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 27,
+     "last": 34,
+     "cosine": 0.5257911368733424,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": true,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 36,
+     "last": 42,
+     "cosine": 0.5145949975863189,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": true,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 19,
+     "last": 23,
+     "cosine": 0.5081166605671406,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": true,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/ai-engine/routers/matching.py",
+     "first": 74,
+     "last": 89,
+     "cosine": 0.5051225417706644,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 44,
+     "last": 50,
+     "cosine": 0.5035565182628863,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": true,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/ai-engine/routers/cv.py",
+     "first": 54,
+     "last": 114,
+     "cosine": 0.5029006304086354,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/ai-engine/routers/matching.py",
+     "first": 49,
+     "last": 72,
+     "cosine": 0.499537408214185,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/ai-engine/routers/cv.py",
+     "first": 24,
+     "last": 51,
+     "cosine": 0.4820394824720158,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/ai-engine/routers/jobs.py",
+     "first": 7,
+     "last": 42,
+     "cosine": 0.4742758396740725,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/JobController.java",
+     "first": 14,
+     "last": 18,
+     "cosine": 0.4719625098683625,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": true,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/ai-engine/main.py",
+     "first": 33,
+     "last": 39,
+     "cosine": 0.45297565775971127,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/JobController.java",
+     "first": 22,
+     "last": 28,
+     "cosine": 0.44155056522816716,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": true,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 27,
+     "last": 34,
+     "role": "implementation",
+     "cosine": 0.5257911368733424,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L27-L34"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 36,
+     "last": 42,
+     "role": "implementation",
+     "cosine": 0.5145949975863189,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L36-L42"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/MatchingController.java",
+     "first": 44,
+     "last": 50,
+     "role": "implementation",
+     "cosine": 0.5035565182628863,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/MatchingController.java#L44-L50"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/controller/JobController.java",
+     "first": 22,
+     "last": 28,
+     "role": "implementation",
+     "cosine": 0.44155056522816716,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/controller/JobController.java#L22-L28"
+    },
+    {
+     "path": "apps/ai-engine/routers/matching.py",
+     "first": 11,
+     "last": 47,
+     "role": "implementation",
+     "cosine": 0.5420715758715529,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/ai-engine/routers/matching.py#L11-L47"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "sha": "fc9a4f0b770be16e59146491036f89cd089eac7d",
+   "split": "dev",
+   "skill": "JPA/Hibernate",
+   "category": "Backend",
+   "query": "Quản lý cơ sở dữ liệu quan hệ, tối ưu hóa câu lệnh truy vấn với MySQL và Hibernate/JPA.",
+   "expected": "technology_only",
+   "actual": "technology_only",
+   "intent": "optimization",
+   "witness_patterns": [
+    [
+     "\\.java$",
+     "extends\\s+JpaRepository|@Entity\\b"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "apps/backend-service/src/main/java/com/matching/entity/CodeChunk.java",
+     10,
+     55
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/entity/EvaluationResult.java",
+     11,
+     53
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/entity/JobDescription.java",
+     13,
+     46
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/entity/RepositoryEntity.java",
+     12,
+     56
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/entity/RequiredSkill.java",
+     11,
+     45
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/repository/CodeChunkRepository.java",
+     10,
+     13
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/repository/EvaluationResultRepository.java",
+     10,
+     13
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/repository/JobDescriptionRepository.java",
+     9,
+     11
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/repository/RepositoryEntityRepository.java",
+     10,
+     13
+    ],
+    [
+     "apps/backend-service/src/main/java/com/matching/repository/RequiredSkillRepository.java",
+     10,
+     13
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/repository/RepositoryEntityRepository.java",
+     "first": 10,
+     "last": 13,
+     "cosine": 0.5290351771550569,
+     "role": "query_definition",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/entity/RepositoryEntity.java",
+     "first": 12,
+     "last": 56,
+     "cosine": 0.4995211957172856,
+     "role": "mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/repository/JobDescriptionRepository.java",
+     "first": 9,
+     "last": 11,
+     "cosine": 0.4954797920870877,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/repository/EvaluationResultRepository.java",
+     "first": 10,
+     "last": 13,
+     "cosine": 0.4912996993093214,
+     "role": "query_definition",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/entity/JobDescription.java",
+     "first": 13,
+     "last": 46,
+     "cosine": 0.47663790433313336,
+     "role": "mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/entity/EvaluationResult.java",
+     "first": 11,
+     "last": 53,
+     "cosine": 0.4717852529775437,
+     "role": "mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/repository/RequiredSkillRepository.java",
+     "first": 10,
+     "last": 13,
+     "cosine": 0.4647438845191475,
+     "role": "query_definition",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/entity/RequiredSkill.java",
+     "first": 11,
+     "last": 45,
+     "cosine": 0.4610119963065529,
+     "role": "mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/repository/CodeChunkRepository.java",
+     "first": 10,
+     "last": 13,
+     "cosine": 0.45243726459882183,
+     "role": "query_definition",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/entity/CodeChunk.java",
+     "first": 10,
+     "last": 55,
+     "cosine": 0.4257566554080402,
+     "role": "mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/repository/RepositoryEntityRepository.java",
+     "first": 10,
+     "last": 13,
+     "role": "query_definition",
+     "cosine": 0.5290351771550569,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/repository/RepositoryEntityRepository.java#L10-L13"
+    },
+    {
+     "path": "apps/backend-service/src/main/java/com/matching/entity/RepositoryEntity.java",
+     "first": 12,
+     "last": 56,
+     "role": "mapping",
+     "cosine": 0.4995211957172856,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/jd-evidence-matching/blob/fc9a4f0b770be16e59146491036f89cd089eac7d/apps/backend-service/src/main/java/com/matching/entity/RepositoryEntity.java#L12-L56"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "sha": "fc9a4f0b770be16e59146491036f89cd089eac7d",
+   "split": "dev",
+   "skill": "JWT",
+   "category": "Backend",
+   "query": "Tích hợp bảo mật hệ thống sử dụng Spring Security và JWT (JSON Web Token).",
+   "expected": "none",
+   "actual": "none",
+   "intent": "implementation",
+   "witness_patterns": [],
+   "indexed_references": [],
+   "shortlist": [],
+   "hits": [],
+   "first_reference_rank": null
+  },
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "sha": "fc9a4f0b770be16e59146491036f89cd089eac7d",
+   "split": "dev",
+   "skill": "MySQL",
+   "category": "Database",
+   "query": "Quản lý cơ sở dữ liệu quan hệ, tối ưu hóa câu lệnh truy vấn với MySQL và Hibernate/JPA.",
+   "expected": "none",
+   "actual": "none",
+   "intent": "optimization",
+   "witness_patterns": [],
+   "indexed_references": [],
+   "shortlist": [],
+   "hits": [],
+   "first_reference_rank": null
+  },
+  {
+   "repo": "phamhuy273/jd-evidence-matching",
+   "sha": "fc9a4f0b770be16e59146491036f89cd089eac7d",
+   "split": "dev",
+   "skill": "Spring Security",
+   "category": "Backend",
+   "query": "Tích hợp bảo mật hệ thống sử dụng Spring Security và JWT (JSON Web Token).",
+   "expected": "none",
+   "actual": "none",
+   "intent": "implementation",
+   "witness_patterns": [],
+   "indexed_references": [],
+   "shortlist": [],
+   "hits": [],
+   "first_reference_rank": null
+  },
+  {
+   "repo": "angel-raa/spring-security-jwt-authentication-and-authorization",
+   "sha": "f6670a91711b6852123fa9b98c6b81a0b3d6b7a7",
+   "split": "dev",
+   "skill": "Spring Boot",
+   "category": "FRAMEWORK",
+   "query": "Develop backend services with Spring Boot.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "/(?:Category|Product)ServiceImplementation\\.java$",
+     "(?:findById\\(.*orElseThrow|findAll\\(.*\\.map\\(|repository\\.save\\()"
+    ],
+    [
+     "/UserServiceImpl\\.java$",
+     "bCryptPasswordEncoder\\.encode\\(.*userRepository\\.save\\("
+    ],
+    [
+     "/AuthenticationServiceImpl\\.java$",
+     "(?:userService\\.\\w+\\(.*generateToken\\(|authenticationManager\\.authenticate\\(|jwtTokenService\\.extract(?:Expiration|JwtFromRequest)\\(.*tokenRepository\\.save\\()"
+    ],
+    [
+     "/(?:Product|Category)Controller\\.java$",
+     "@(?:Get|Put|Post|Patch|Delete)Mapping\\b.*return ResponseEntity\\."
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     31,
+     40
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     41,
+     51
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     52,
+     63
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     64,
+     75
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     76,
+     87
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     34,
+     44
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     45,
+     55
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     56,
+     66
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     68,
+     79
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     81,
+     92
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     93,
+     103
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     104,
+     116
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     117,
+     128
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     38,
+     50
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     52,
+     65
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     67,
+     76
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     78,
+     85
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     116,
+     128
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/CategoryServiceImplementation.java",
+     29,
+     35
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/CategoryServiceImplementation.java",
+     37,
+     42
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/CategoryServiceImplementation.java",
+     53,
+     60
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/CategoryServiceImplementation.java",
+     62,
+     68
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     35,
+     42
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     44,
+     51
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     53,
+     58
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     60,
+     66
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     68,
+     77
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     79,
+     93
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     95,
+     102
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     104,
+     112
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/UserServiceImpl.java",
+     25,
+     35
+    ],
+    [
+     "src/main/java/com/github/angel/raa/modules/service/implementation/UserServiceImpl.java",
+     42,
+     51
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/ApiApplication.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.5172811746597437,
+     "role": "startup",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/test/java/com/github/angel/raa/modules/ApiApplicationTests.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.4956312200397537,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/ApiApplication.java",
+     "first": 9,
+     "last": 11,
+     "cosine": 0.4924308684715538,
+     "role": "startup",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     "first": 79,
+     "last": 93,
+     "cosine": 0.4539575035622744,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 116,
+     "last": 128,
+     "cosine": 0.4505178063799331,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     "first": 68,
+     "last": 77,
+     "cosine": 0.45040093350382726,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 52,
+     "last": 65,
+     "cosine": 0.44368846526404604,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 78,
+     "last": 85,
+     "cosine": 0.43833473692330005,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 67,
+     "last": 76,
+     "cosine": 0.43679924874312925,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/CategoryServiceImplementation.java",
+     "first": 44,
+     "last": 51,
+     "cosine": 0.43640358445413163,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 38,
+     "last": 50,
+     "cosine": 0.4363499115809929,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/exception/GlobalExceptionHandler.java",
+     "first": 30,
+     "last": 35,
+     "cosine": 0.43497061729432396,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 81,
+     "last": 92,
+     "cosine": 0.4317532520441332,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/exception/GlobalExceptionHandler.java",
+     "first": 36,
+     "last": 40,
+     "cosine": 0.4290177053107862,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/CategoryServiceImplementation.java",
+     "first": 53,
+     "last": 60,
+     "cosine": 0.4264640133190123,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 48,
+     "last": 53,
+     "cosine": 0.42542026204480754,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/UserServiceImpl.java",
+     "first": 53,
+     "last": 60,
+     "cosine": 0.42405600261020937,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": true,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AdministratorController.java",
+     "first": 28,
+     "last": 35,
+     "cosine": 0.4230643132569557,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CustomerController.java",
+     "first": 25,
+     "last": 32,
+     "cosine": 0.41922360567202666,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/ProductController.java",
+     "first": 93,
+     "last": 103,
+     "cosine": 0.4171345036350971,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 37,
+     "last": 45,
+     "cosine": 0.41486073555222625,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/CategoryController.java",
+     "first": 52,
+     "last": 63,
+     "cosine": 0.4138008972638858,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/controller/AuthenticationController.java",
+     "first": 30,
+     "last": 36,
+     "cosine": 0.4015901440655698,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     "first": 79,
+     "last": 93,
+     "role": "implementation",
+     "cosine": 0.4539575035622744,
+     "reference": true,
+     "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java#L79-L93"
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 116,
+     "last": 128,
+     "role": "implementation",
+     "cosine": 0.4505178063799331,
+     "reference": true,
+     "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java#L116-L128"
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java",
+     "first": 68,
+     "last": 77,
+     "role": "implementation",
+     "cosine": 0.45040093350382726,
+     "reference": true,
+     "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/service/implementation/ProductServiceImplementation.java#L68-L77"
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 52,
+     "last": 65,
+     "role": "implementation",
+     "cosine": 0.44368846526404604,
+     "reference": true,
+     "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java#L52-L65"
+    },
+    {
+     "path": "src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java",
+     "first": 78,
+     "last": 85,
+     "role": "implementation",
+     "cosine": 0.43833473692330005,
+     "reference": true,
+     "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization/blob/f6670a91711b6852123fa9b98c6b81a0b3d6b7a7/src/main/java/com/github/angel/raa/modules/service/implementation/AuthenticationServiceImpl.java#L78-L85"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "spring-guides/gs-messaging-redis",
+   "sha": "e5cfc4826a339c159213350a35280e344c3419e3",
+   "split": "dev",
+   "skill": "Redis",
+   "category": "DATABASE",
+   "query": "Publish messages to Redis from the backend.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "publish",
+   "witness_patterns": [
+    [
+     "/MessagingRedisApplication\\.java$",
+     "template\\.convertAndSend\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "complete/src/main/java/com/example/messagingredis/MessagingRedisApplication.java",
+     46,
+     61
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "complete/src/main/java/com/example/messagingredis/MessagingRedisApplication.java",
+     "first": 46,
+     "last": 61,
+     "cosine": 0.5778916557528522,
+     "role": "publish",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "initial/compose.yaml",
+     "first": 3,
+     "last": 3,
+     "cosine": 0.4428270923249038,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "complete/src/main/java/com/example/messagingredis/MessagingRedisApplication.java",
+     "first": 46,
+     "last": 61,
+     "role": "publish",
+     "cosine": 0.5778916557528522,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-messaging-redis/blob/e5cfc4826a339c159213350a35280e344c3419e3/complete/src/main/java/com/example/messagingredis/MessagingRedisApplication.java#L46-L61"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "typeorm/typescript-example",
+   "sha": "42dfd057b9b06f510616c65c3050cf561c884523",
+   "split": "dev",
+   "skill": "TypeORM",
+   "category": "FRAMEWORK",
+   "query": "Map database entities with TypeORM.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "mapping",
+   "witness_patterns": [
+    [
+     "^src/entity/(Post|Category)\\.ts$",
+     "@Entity\\(.*@Column\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/entity/Category.ts",
+     3,
+     10
+    ],
+    [
+     "src/entity/Post.ts",
+     10,
+     24
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/data-source.ts",
+     "first": 1,
+     "last": 18,
+     "cosine": 0.5197482311051762,
+     "role": "connection",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/entity/Category.ts",
+     "first": 3,
+     "last": 10,
+     "cosine": 0.4311814704563277,
+     "role": "mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "src/entity/Post.ts",
+     "first": 10,
+     "last": 24,
+     "cosine": 0.4013064035008992,
+     "role": "mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "src/entity/Category.ts",
+     "first": 3,
+     "last": 10,
+     "role": "mapping",
+     "cosine": 0.4311814704563277,
+     "reference": true,
+     "url": "https://github.com/typeorm/typescript-example/blob/42dfd057b9b06f510616c65c3050cf561c884523/src/entity/Category.ts#L3-L10"
+    },
+    {
+     "path": "src/entity/Post.ts",
+     "first": 10,
+     "last": 24,
+     "role": "mapping",
+     "cosine": 0.4013064035008992,
+     "reference": true,
+     "url": "https://github.com/typeorm/typescript-example/blob/42dfd057b9b06f510616c65c3050cf561c884523/src/entity/Post.ts#L10-L24"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "sha": "225e5a906865df237a681c1ad228a3ecf2909326",
+   "split": "holdout",
+   "skill": "Prisma",
+   "category": "FRAMEWORK",
+   "query": "Define data models with Prisma.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "mapping",
+   "witness_patterns": [
+    [
+     "^prisma/schema\\.prisma$",
+     "model (?:User|Post) \\{"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "prisma/schema.prisma",
+     15,
+     16
+    ],
+    [
+     "prisma/schema.prisma",
+     27,
+     28
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "prisma/schema.prisma",
+     "first": 15,
+     "last": 16,
+     "cosine": 0.6353465557364696,
+     "role": "mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 2,
+     "last": 2,
+     "cosine": 0.6187024995572956,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 27,
+     "last": 28,
+     "cosine": 0.6184032171036926,
+     "role": "mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 7,
+     "last": 7,
+     "cosine": 0.5942609854885816,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/seed.ts",
+     "first": 1,
+     "last": 3,
+     "cosine": 0.5723199765586848,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/users/users.service.ts",
+     "first": 14,
+     "last": 21,
+     "cosine": 0.5158091821216907,
+     "role": "update",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/users/users.resolver.ts",
+     "first": 53,
+     "last": 56,
+     "cosine": 0.501044393332777,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 36,
+     "last": 52,
+     "cosine": 0.4996949732670115,
+     "role": "create",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 26,
+     "last": 52,
+     "cosine": 0.49593534871838907,
+     "role": "create",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/seed.ts",
+     "first": 5,
+     "last": 52,
+     "cosine": 0.48476748932247393,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 75,
+     "last": 77,
+     "cosine": 0.4827172673785126,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/users/users.service.ts",
+     "first": 23,
+     "last": 47,
+     "cosine": 0.47547896088772557,
+     "role": "update",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 89,
+     "last": 102,
+     "cosine": 0.4734641218654002,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 109,
+     "last": 112,
+     "cosine": 0.4687491580843117,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 54,
+     "last": 87,
+     "cosine": 0.46332339683699963,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 79,
+     "last": 82,
+     "cosine": 0.4607865553291113,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 104,
+     "last": 107,
+     "cosine": 0.4537935983316097,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 54,
+     "last": 73,
+     "cosine": 0.4527759461758316,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/seed.ts",
+     "first": 54,
+     "last": 58,
+     "cosine": 0.4298828673084565,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "prisma/schema.prisma",
+     "first": 15,
+     "last": 16,
+     "role": "mapping",
+     "cosine": 0.6353465557364696,
+     "reference": true,
+     "url": "https://github.com/notiz-dev/nestjs-prisma-starter/blob/225e5a906865df237a681c1ad228a3ecf2909326/prisma/schema.prisma#L15-L16"
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 27,
+     "last": 28,
+     "role": "mapping",
+     "cosine": 0.6184032171036926,
+     "reference": true,
+     "url": "https://github.com/notiz-dev/nestjs-prisma-starter/blob/225e5a906865df237a681c1ad228a3ecf2909326/prisma/schema.prisma#L27-L28"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "sha": "225e5a906865df237a681c1ad228a3ecf2909326",
+   "split": "holdout",
+   "skill": "Prisma",
+   "category": "FRAMEWORK",
+   "query": "Implement user updates with Prisma.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "update",
+   "witness_patterns": [
+    [
+     "^src/users/users\\.service\\.ts$",
+     "this\\.prisma\\.user\\.update\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/users/users.service.ts",
+     14,
+     21
+    ],
+    [
+     "src/users/users.service.ts",
+     23,
+     47
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/users/users.service.ts",
+     "first": 14,
+     "last": 21,
+     "cosine": 0.7047460011102272,
+     "role": "update",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "src/users/users.service.ts",
+     "first": 23,
+     "last": 47,
+     "cosine": 0.62317934588894,
+     "role": "update",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 15,
+     "last": 16,
+     "cosine": 0.5980680523575593,
+     "role": "mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 7,
+     "last": 7,
+     "cosine": 0.586759906654351,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/seed.ts",
+     "first": 1,
+     "last": 3,
+     "cosine": 0.5851003483236967,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 75,
+     "last": 77,
+     "cosine": 0.5506605238116109,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 27,
+     "last": 28,
+     "cosine": 0.5484903791658756,
+     "role": "mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 26,
+     "last": 52,
+     "cosine": 0.5401684963803597,
+     "role": "create",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/seed.ts",
+     "first": 5,
+     "last": 52,
+     "cosine": 0.5393128120489614,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/schema.prisma",
+     "first": 2,
+     "last": 2,
+     "cosine": 0.5367138618146666,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 36,
+     "last": 52,
+     "cosine": 0.5317904480628899,
+     "role": "create",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/users/users.resolver.ts",
+     "first": 53,
+     "last": 56,
+     "cosine": 0.5285790349778722,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 54,
+     "last": 73,
+     "cosine": 0.5262857550042055,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/auth/auth.service.ts",
+     "first": 79,
+     "last": 82,
+     "cosine": 0.5045678626460738,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 89,
+     "last": 102,
+     "cosine": 0.5030501185029755,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "prisma/seed.ts",
+     "first": 54,
+     "last": 58,
+     "cosine": 0.48105728964975414,
+     "role": "auxiliary",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 109,
+     "last": 112,
+     "cosine": 0.4699027890141001,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 104,
+     "last": 107,
+     "cosine": 0.45459121737841146,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/posts/posts.resolver.ts",
+     "first": 54,
+     "last": 87,
+     "cosine": 0.4529283018665502,
+     "role": "read",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "src/users/users.service.ts",
+     "first": 14,
+     "last": 21,
+     "role": "update",
+     "cosine": 0.7047460011102272,
+     "reference": true,
+     "url": "https://github.com/notiz-dev/nestjs-prisma-starter/blob/225e5a906865df237a681c1ad228a3ecf2909326/src/users/users.service.ts#L14-L21"
+    },
+    {
+     "path": "src/users/users.service.ts",
+     "first": 23,
+     "last": 47,
+     "role": "update",
+     "cosine": 0.62317934588894,
+     "reference": true,
+     "url": "https://github.com/notiz-dev/nestjs-prisma-starter/blob/225e5a906865df237a681c1ad228a3ecf2909326/src/users/users.service.ts#L23-L47"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "sha": "225e5a906865df237a681c1ad228a3ecf2909326",
+   "split": "holdout",
+   "skill": "Node.js",
+   "category": "RUNTIME",
+   "query": "Run the production application with Node.js.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "startup",
+   "witness_patterns": [
+    [
+     "^package\\.json$",
+     "\"start:prod\"\\s*:\\s*\"node dist/main\""
+    ]
+   ],
+   "indexed_references": [
+    [
+     "package.json",
+     28,
+     28
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "package.json",
+     "first": 28,
+     "last": 28,
+     "cosine": 0.5115250376522668,
+     "role": "startup",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "package.json",
+     "first": 28,
+     "last": 28,
+     "role": "startup",
+     "cosine": 0.5115250376522668,
+     "reference": true,
+     "url": "https://github.com/notiz-dev/nestjs-prisma-starter/blob/225e5a906865df237a681c1ad228a3ecf2909326/package.json#L28-L28"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "notiz-dev/nestjs-prisma-starter",
+   "sha": "225e5a906865df237a681c1ad228a3ecf2909326",
+   "split": "holdout",
+   "skill": "Node.js",
+   "category": "RUNTIME",
+   "query": "Implement an HTTP server in Node.js.",
+   "expected": "technology_only",
+   "actual": "technology_only",
+   "intent": "http_server",
+   "witness_patterns": [
+    [
+     "^package\\.json$",
+     "node dist/main"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "package.json",
+     28,
+     28
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "package.json",
+     "first": 28,
+     "last": 28,
+     "cosine": 0.412448202821726,
+     "role": "startup",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "package.json",
+     "first": 28,
+     "last": 28,
+     "role": "startup",
+     "cosine": 0.412448202821726,
+     "reference": true,
+     "url": "https://github.com/notiz-dev/nestjs-prisma-starter/blob/225e5a906865df237a681c1ad228a3ecf2909326/package.json#L28-L28"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "spring-guides/gs-accessing-data-mysql",
+   "sha": "030388341cf1ec0b1b21fde15801f9d26fb27748",
+   "split": "dev",
+   "skill": "MySQL",
+   "category": "DATABASE",
+   "query": "Optimize MySQL query performance.",
+   "expected": "technology_only",
+   "actual": "technology_only",
+   "intent": "optimization",
+   "witness_patterns": [
+    [
+     "application\\.properties$",
+     "jdbc:mysql:"
+    ],
+    [
+     "compose\\.yaml$",
+     "image:.*mysql:"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "complete/compose.yaml",
+     1,
+     10
+    ],
+    [
+     "complete/compose.yaml",
+     3,
+     3
+    ],
+    [
+     "complete/src/main/resources/application.properties",
+     4,
+     4
+    ],
+    [
+     "initial/compose.yaml",
+     1,
+     10
+    ],
+    [
+     "initial/compose.yaml",
+     3,
+     3
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "complete/compose.yaml",
+     "first": 3,
+     "last": 3,
+     "cosine": 0.5399474370260744,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/main/resources/application.properties",
+     "first": 4,
+     "last": 4,
+     "cosine": 0.5136338472366333,
+     "role": "connection",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "complete/compose.yaml",
+     "first": 3,
+     "last": 3,
+     "role": "configuration",
+     "cosine": 0.5399474370260744,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-accessing-data-mysql/blob/030388341cf1ec0b1b21fde15801f9d26fb27748/complete/compose.yaml#L3-L3"
+    },
+    {
+     "path": "complete/src/main/resources/application.properties",
+     "first": 4,
+     "last": 4,
+     "role": "connection",
+     "cosine": 0.5136338472366333,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-accessing-data-mysql/blob/030388341cf1ec0b1b21fde15801f9d26fb27748/complete/src/main/resources/application.properties#L4-L4"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "sha": "0f515e06bb91b33df58be3f2ea739c6d486718cb",
+   "split": "holdout",
+   "skill": "Spring Security",
+   "category": "FRAMEWORK",
+   "query": "Configure Spring Security access rules with SecurityFilterChain.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "configuration",
+   "witness_patterns": [
+    [
+     "/WebSecurityConfig\\.java$",
+     "SecurityFilterChain.*authorizeHttpRequests\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "complete/src/main/java/com/example/securingweb/WebSecurityConfig.java",
+     20,
+     36
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "complete/src/main/java/com/example/securingweb/WebSecurityConfig.java",
+     "first": 20,
+     "last": 36,
+     "cosine": 0.6304849515611152,
+     "role": "auth_configuration",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/main/java/com/example/securingweb/WebSecurityConfig.java",
+     "first": 16,
+     "last": 18,
+     "cosine": 0.5132321119308617,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "complete/src/main/java/com/example/securingweb/WebSecurityConfig.java",
+     "first": 38,
+     "last": 41,
+     "cosine": 0.5130434585654324,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "complete/src/main/java/com/example/securingweb/WebSecurityConfig.java",
+     "first": 43,
+     "last": 48,
+     "cosine": 0.49562990847771005,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "complete/src/main/java/com/example/securingweb/WebSecurityConfig.java",
+     "first": 20,
+     "last": 36,
+     "role": "auth_configuration",
+     "cosine": 0.6304849515611152,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/main/java/com/example/securingweb/WebSecurityConfig.java#L20-L36"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "sha": "0f515e06bb91b33df58be3f2ea739c6d486718cb",
+   "split": "holdout",
+   "skill": "MockMvc",
+   "category": "TESTING",
+   "query": "Write MockMvc tests for HTTP authentication and protected resources.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "security_test",
+   "witness_patterns": [
+    [
+     "/SecuringWebApplicationTests\\.java$",
+     "mockMvc\\.perform\\(.*(?:andExpect\\((?:un)?authenticated\\(|redirectedUrl\\(\"/login\"\\)|contains\\(\"Hello user!\"\\))"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     28,
+     33
+    ],
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     35,
+     40
+    ],
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     47,
+     50
+    ],
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     52,
+     58
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 47,
+     "last": 50,
+     "cosine": 0.7171955602195551,
+     "role": "security_test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 25,
+     "last": 26,
+     "cosine": 0.7099200910283211,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 42,
+     "last": 45,
+     "cosine": 0.704209934661424,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 52,
+     "last": 58,
+     "cosine": 0.6990724917911908,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 28,
+     "last": 33,
+     "cosine": 0.681821736420757,
+     "role": "security_test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 35,
+     "last": 40,
+     "cosine": 0.6628534017308227,
+     "role": "security_test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 21,
+     "last": 23,
+     "cosine": 0.6505414678517136,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 47,
+     "last": 50,
+     "role": "security_test",
+     "cosine": 0.7171955602195551,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java#L47-L50"
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 28,
+     "last": 33,
+     "role": "security_test",
+     "cosine": 0.681821736420757,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java#L28-L33"
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 35,
+     "last": 40,
+     "role": "security_test",
+     "cosine": 0.6628534017308227,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java#L35-L40"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "sha": "0f515e06bb91b33df58be3f2ea739c6d486718cb",
+   "split": "holdout",
+   "skill": "JUnit",
+   "category": "TESTING",
+   "query": "Write JUnit tests that verify authentication.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "security_test",
+   "witness_patterns": [
+    [
+     "/SecuringWebApplicationTests\\.java$",
+     "@Test\\b.*mockMvc\\.perform\\(.*(?:andExpect\\((?:un)?authenticated\\(|redirectedUrl\\(\"/login\"\\)|contains\\(\"Hello user!\"\\))"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     28,
+     33
+    ],
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     35,
+     40
+    ],
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     47,
+     50
+    ],
+    [
+     "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     52,
+     58
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 35,
+     "last": 40,
+     "cosine": 0.5876901081901348,
+     "role": "security_test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 28,
+     "last": 33,
+     "cosine": 0.5859889923380059,
+     "role": "security_test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 47,
+     "last": 50,
+     "cosine": 0.5486180819533711,
+     "role": "security_test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 52,
+     "last": 58,
+     "cosine": 0.5364566895484644,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 42,
+     "last": 45,
+     "cosine": 0.517466690993313,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 35,
+     "last": 40,
+     "role": "security_test",
+     "cosine": 0.5876901081901348,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java#L35-L40"
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 28,
+     "last": 33,
+     "role": "security_test",
+     "cosine": 0.5859889923380059,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java#L28-L33"
+    },
+    {
+     "path": "complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java",
+     "first": 47,
+     "last": 50,
+     "role": "security_test",
+     "cosine": 0.5486180819533711,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/test/java/com/example/securingweb/SecuringWebApplicationTests.java#L47-L50"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "spring-guides/gs-securing-web",
+   "sha": "0f515e06bb91b33df58be3f2ea739c6d486718cb",
+   "split": "holdout",
+   "skill": "HTML",
+   "category": "LANGUAGE",
+   "query": "Build a login form using HTML.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "login_form",
+   "witness_patterns": [
+    [
+     "/resources/templates/login\\.html$",
+     "<form[^>]*method=\"post\".*name=\"username\".*type=\"password\".*type=\"submit\""
+    ]
+   ],
+   "indexed_references": [
+    [
+     "complete-kotlin/src/main/resources/templates/login.html",
+     1,
+     19
+    ],
+    [
+     "complete/src/main/resources/templates/login.html",
+     1,
+     19
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "complete/src/main/resources/templates/login.html",
+     "first": 1,
+     "last": 19,
+     "cosine": 0.6287318910685352,
+     "role": "login_form",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "complete/src/main/resources/templates/hello.html",
+     "first": 1,
+     "last": 13,
+     "cosine": 0.6266677141181112,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "initial/src/main/resources/templates/hello.html",
+     "first": 1,
+     "last": 9,
+     "cosine": 0.5599014402025264,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "initial/src/main/resources/templates/home.html",
+     "first": 1,
+     "last": 11,
+     "cosine": 0.552824817067657,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "complete/src/main/resources/templates/home.html",
+     "first": 1,
+     "last": 11,
+     "cosine": 0.5471756879974685,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "complete/src/main/resources/templates/login.html",
+     "first": 1,
+     "last": 19,
+     "role": "login_form",
+     "cosine": 0.6287318910685352,
+     "reference": true,
+     "url": "https://github.com/spring-guides/gs-securing-web/blob/0f515e06bb91b33df58be3f2ea739c6d486718cb/complete/src/main/resources/templates/login.html#L1-L19"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "dev",
+   "skill": "NestJS",
+   "category": "FRAMEWORK",
+   "query": "Build REST endpoints with NestJS.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "http_server",
+   "witness_patterns": [
+    [
+     "^backend/src/.*\\.controller\\.ts$",
+     "@(?:Get|Post|Patch|Put|Delete)\\(.*\\)\\s*(?::[^{]+)?\\s*\\{.*(?:return |this\\.)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/app.controller.ts",
+     8,
+     11
+    ],
+    [
+     "backend/src/common/upload/upload.controller.ts",
+     27,
+     40
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     40,
+     43
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     45,
+     48
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     50,
+     54
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     56,
+     63
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     65,
+     72
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     74,
+     82
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     84,
+     92
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     94,
+     98
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     100,
+     104
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     106,
+     110
+    ],
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     112,
+     116
+    ],
+    [
+     "backend/src/modules/collab/invites.controller.ts",
+     26,
+     35
+    ],
+    [
+     "backend/src/modules/collab/invites.controller.ts",
+     37,
+     52
+    ],
+    [
+     "backend/src/modules/collab/invites.controller.ts",
+     54,
+     58
+    ],
+    [
+     "backend/src/modules/collab/members.controller.ts",
+     26,
+     30
+    ],
+    [
+     "backend/src/modules/collab/members.controller.ts",
+     32,
+     40
+    ],
+    [
+     "backend/src/modules/collab/members.controller.ts",
+     42,
+     51
+    ],
+    [
+     "backend/src/modules/collab/members.controller.ts",
+     53,
+     61
+    ],
+    [
+     "backend/src/modules/places/places.controller.ts",
+     40,
+     64
+    ],
+    [
+     "backend/src/modules/places/places.controller.ts",
+     70,
+     90
+    ],
+    [
+     "backend/src/modules/places/places.controller.ts",
+     96,
+     113
+    ],
+    [
+     "backend/src/modules/places/places.controller.ts",
+     119,
+     140
+    ],
+    [
+     "backend/src/modules/places/places.controller.ts",
+     146,
+     169
+    ],
+    [
+     "backend/src/modules/places/places.controller.ts",
+     175,
+     193
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     27,
+     30
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     32,
+     38
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     40,
+     43
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     45,
+     48
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     50,
+     56
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     58,
+     64
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     66,
+     73
+    ],
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     75,
+     82
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/common/interceptors/transform.interceptor.ts",
+     "first": 16,
+     "last": 18,
+     "cosine": 0.5713841063516549,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.service.ts",
+     "first": 28,
+     "last": 29,
+     "cosine": 0.5106552002368461,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/main.ts",
+     "first": 8,
+     "last": 65,
+     "cosine": 0.5040222725987713,
+     "role": "startup",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.service.ts",
+     "first": 38,
+     "last": 98,
+     "cosine": 0.5029822288166872,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.module.ts",
+     "first": 8,
+     "last": 14,
+     "cosine": 0.48974230579803346,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 29,
+     "last": 33,
+     "cosine": 0.48863566057265606,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "cosine": 0.4881771303015041,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/app.controller.ts",
+     "first": 4,
+     "last": 5,
+     "cosine": 0.48681248292140644,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/guards/jwt-auth.guard.ts",
+     "first": 4,
+     "last": 5,
+     "cosine": 0.4840919933538559,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/common/filters/http-exception.filter.ts",
+     "first": 12,
+     "last": 13,
+     "cosine": 0.48186831801811125,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 22,
+     "last": 24,
+     "cosine": 0.4805439687423976,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/app.service.ts",
+     "first": 3,
+     "last": 4,
+     "cosine": 0.47930824756627766,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 40,
+     "last": 64,
+     "cosine": 0.47721275279752096,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/trips/trips.service.ts",
+     "first": 232,
+     "last": 266,
+     "cosine": 0.4771192358207663,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/common/interceptors/transform.interceptor.ts",
+     "first": 20,
+     "last": 35,
+     "cosine": 0.47515323165733536,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/common/filters/http-exception.filter.ts",
+     "first": 16,
+     "last": 59,
+     "cosine": 0.47456263889377004,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.47401495993583964,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/places/guards/trip-role.guard.ts",
+     "first": 23,
+     "last": 77,
+     "cosine": 0.4733325541019977,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.service.ts",
+     "first": 30,
+     "last": 31,
+     "cosine": 0.4727530414469475,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/test/trips-visibility.e2e-spec.ts",
+     "first": 20,
+     "last": 76,
+     "cosine": 0.472164228527431,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/strategies/jwt.strategy.ts",
+     "first": 12,
+     "last": 13,
+     "cosine": 0.47108483167326054,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.service.ts",
+     "first": 194,
+     "last": 231,
+     "cosine": 0.46873805298407345,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/app.controller.ts",
+     "first": 8,
+     "last": 11,
+     "cosine": 0.4669901908601046,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/trips/trips.service.ts",
+     "first": 34,
+     "last": 82,
+     "cosine": 0.46602629979111154,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.service.ts",
+     "first": 316,
+     "last": 387,
+     "cosine": 0.46588244017436065,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.module.ts",
+     "first": 6,
+     "last": 12,
+     "cosine": 0.46542203989025055,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/prisma/prisma.service.ts",
+     "first": 4,
+     "last": 7,
+     "cosine": 0.4640270002017022,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.service.ts",
+     "first": 103,
+     "last": 122,
+     "cosine": 0.4614808215476357,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.4596470498197328,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/test/trip-days.e2e-spec.ts",
+     "first": 21,
+     "last": 84,
+     "cosine": 0.458890281717252,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/test/collab-invites.e2e-spec.ts",
+     "first": 22,
+     "last": 68,
+     "cosine": 0.45522609886820065,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.45489685652182366,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/trips/trips.service.ts",
+     "first": 268,
+     "last": 301,
+     "cosine": 0.4540147913199821,
+     "role": "implementation",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 112,
+     "last": 116,
+     "cosine": 0.44916449159306304,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/test/trip-access.e2e-spec.ts",
+     "first": 20,
+     "last": 64,
+     "cosine": 0.44810918788697296,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/collab/invites.controller.ts",
+     "first": 26,
+     "last": 35,
+     "cosine": 0.4471415295764076,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 50,
+     "last": 54,
+     "cosine": 0.4470355682457976,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 74,
+     "last": 82,
+     "cosine": 0.4464715123177082,
+     "role": "http_server",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/auth/auth.module.ts",
+     "first": 11,
+     "last": 29,
+     "cosine": 0.44403463935651977,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/prisma/prisma.module.ts",
+     "first": 4,
+     "last": 9,
+     "cosine": 0.4432521689617114,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/collab/collab.module.ts",
+     "first": 10,
+     "last": 15,
+     "cosine": 0.4398014258391503,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/app.module.ts",
+     "first": 12,
+     "last": 28,
+     "cosine": 0.4384763392153719,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/common/upload/upload.module.ts",
+     "first": 6,
+     "last": 13,
+     "cosine": 0.43030451102756473,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/test/collab-members.e2e-spec.ts",
+     "first": 22,
+     "last": 76,
+     "cosine": 0.41959071076582555,
+     "role": "test",
+     "priority": 0,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "role": "http_server",
+     "cosine": 0.4881771303015041,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L27-L30"
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 40,
+     "last": 64,
+     "role": "http_server",
+     "cosine": 0.47721275279752096,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L40-L64"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "role": "http_server",
+     "cosine": 0.47401495993583964,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L40-L43"
+    },
+    {
+     "path": "backend/src/app.controller.ts",
+     "first": 8,
+     "last": 11,
+     "role": "http_server",
+     "cosine": 0.4669901908601046,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/app.controller.ts#L8-L11"
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 40,
+     "last": 43,
+     "role": "http_server",
+     "cosine": 0.4596470498197328,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L40-L43"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "dev",
+   "skill": "JWT",
+   "category": "SECURITY",
+   "query": "Phát hành token JWT cho người dùng khi đăng nhập.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/auth/auth\\.service\\.ts$",
+     "this\\.jwtService\\.signAsync\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/auth/auth.service.ts",
+     116,
+     160
+    ],
+    [
+     "backend/src/modules/auth/auth.service.ts",
+     194,
+     231
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/auth/auth.service.ts",
+     "first": 194,
+     "last": 231,
+     "cosine": 0.597289823839894,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/auth/auth.service.ts",
+     "first": 116,
+     "last": 160,
+     "cosine": 0.5143450038721671,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/src/modules/auth/auth.service.ts",
+     "first": 194,
+     "last": 231,
+     "role": "implementation",
+     "cosine": 0.597289823839894,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.service.ts#L194-L231"
+    },
+    {
+     "path": "backend/src/modules/auth/auth.service.ts",
+     "first": 116,
+     "last": 160,
+     "role": "implementation",
+     "cosine": 0.5143450038721671,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.service.ts#L116-L160"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "dev",
+   "skill": "JWT",
+   "category": "SECURITY",
+   "query": "Sign JWTs for integration tests.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "testing",
+   "witness_patterns": [
+    [
+     "^backend/test/.*\\.ts$",
+     "\\bjwt\\.sign\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/test/collab-invites.e2e-spec.ts",
+     22,
+     68
+    ],
+    [
+     "backend/test/collab-members.e2e-spec.ts",
+     22,
+     76
+    ],
+    [
+     "backend/test/trip-access.e2e-spec.ts",
+     20,
+     64
+    ],
+    [
+     "backend/test/trip-days.e2e-spec.ts",
+     21,
+     84
+    ],
+    [
+     "backend/test/trips-visibility.e2e-spec.ts",
+     20,
+     76
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/test/collab-invites.e2e-spec.ts",
+     "first": 22,
+     "last": 68,
+     "cosine": 0.4592831900726564,
+     "role": "test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/test/trips-visibility.e2e-spec.ts",
+     "first": 20,
+     "last": 76,
+     "cosine": 0.4578963119736754,
+     "role": "test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/test/trip-days.e2e-spec.ts",
+     "first": 21,
+     "last": 84,
+     "cosine": 0.4410052965873126,
+     "role": "test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/test/trip-access.e2e-spec.ts",
+     "first": 20,
+     "last": 64,
+     "cosine": 0.4259834201316264,
+     "role": "test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/test/collab-members.e2e-spec.ts",
+     "first": 22,
+     "last": 76,
+     "cosine": 0.4072598715227803,
+     "role": "test",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/test/collab-invites.e2e-spec.ts",
+     "first": 22,
+     "last": 68,
+     "role": "test",
+     "cosine": 0.4592831900726564,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/test/collab-invites.e2e-spec.ts#L22-L68"
+    },
+    {
+     "path": "backend/test/trips-visibility.e2e-spec.ts",
+     "first": 20,
+     "last": 76,
+     "role": "test",
+     "cosine": 0.4578963119736754,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/test/trips-visibility.e2e-spec.ts#L20-L76"
+    },
+    {
+     "path": "backend/test/trip-days.e2e-spec.ts",
+     "first": 21,
+     "last": 84,
+     "role": "test",
+     "cosine": 0.4410052965873126,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/test/trip-days.e2e-spec.ts#L21-L84"
+    },
+    {
+     "path": "backend/test/trip-access.e2e-spec.ts",
+     "first": 20,
+     "last": 64,
+     "role": "test",
+     "cosine": 0.4259834201316264,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/test/trip-access.e2e-spec.ts#L20-L64"
+    },
+    {
+     "path": "backend/test/collab-members.e2e-spec.ts",
+     "first": 22,
+     "last": 76,
+     "role": "test",
+     "cosine": 0.4072598715227803,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/test/collab-members.e2e-spec.ts#L22-L76"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "dev",
+   "skill": "Java",
+   "category": "LANGUAGE",
+   "query": "Xây dựng dịch vụ backend bằng Java.",
+   "expected": "none",
+   "actual": "none",
+   "intent": "implementation",
+   "witness_patterns": [],
+   "indexed_references": [],
+   "shortlist": [],
+   "hits": [],
+   "first_reference_rank": null
+  },
+  {
+   "repo": "phamhuy273/thesishub",
+   "sha": "eb146d4f11561d551e0da9fef1a2e77fbe6e9e02",
+   "split": "dev",
+   "skill": "Spring Boot",
+   "category": "FRAMEWORK",
+   "query": "Khởi động ứng dụng Spring Boot.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "startup",
+   "witness_patterns": [
+    [
+     "/ThesishubApplication\\.java$",
+     "SpringApplication\\.run\\(|@SpringBootApplication\\b"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java",
+     6,
+     7
+    ],
+    [
+     "src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java",
+     9,
+     11
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java",
+     "first": 9,
+     "last": 11,
+     "cosine": 0.5063537072575797,
+     "role": "startup",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.49940818541147625,
+     "role": "startup",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "src/backend/src/test/java/vn/edu/uit/se100/thesishub/ThesishubApplicationTests.java",
+     "first": 6,
+     "last": 7,
+     "cosine": 0.48344865145361493,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/config/DataInitializer.java",
+     "first": 13,
+     "last": 14,
+     "cosine": 0.47547479879256027,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "src/backend/src/test/java/vn/edu/uit/se100/thesishub/service/DeTaiServiceTD04Test.java",
+     "first": 29,
+     "last": 32,
+     "cosine": 0.44314882124482735,
+     "role": "declaration",
+     "priority": 1,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java",
+     "first": 9,
+     "last": 11,
+     "role": "startup",
+     "cosine": 0.5063537072575797,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java#L9-L11"
+    },
+    {
+     "path": "src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java",
+     "first": 6,
+     "last": 7,
+     "role": "startup",
+     "cosine": 0.49940818541147625,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/thesishub/blob/eb146d4f11561d551e0da9fef1a2e77fbe6e9e02/src/backend/src/main/java/vn/edu/uit/se100/thesishub/ThesishubApplication.java#L6-L7"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/traceboard",
+   "sha": "018345dd6959f0d3d609b4105f009c06f796b863",
+   "split": "holdout",
+   "skill": "Spring Boot",
+   "category": "FRAMEWORK",
+   "query": "Xây dựng ứng dụng backend bằng Spring Boot.",
+   "expected": "none",
+   "actual": "none",
+   "intent": "implementation",
+   "witness_patterns": [],
+   "indexed_references": [],
+   "shortlist": [],
+   "hits": [],
+   "first_reference_rank": null
+  },
+  {
+   "repo": "phamhuy273/traceboard",
+   "sha": "018345dd6959f0d3d609b4105f009c06f796b863",
+   "split": "holdout",
+   "skill": "PostgreSQL",
+   "category": "DATABASE",
+   "query": "Implement idempotent inserts in PostgreSQL using ON CONFLICT.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "idempotent_insert",
+   "witness_patterns": [
+    [
+     "^backend/app/api/v1/review_history\\.py$",
+     "db\\.scalar\\(insert\\(Turn\\).*\\.on_conflict_do_nothing\\("
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/app/api/v1/review_history.py",
+     42,
+     51
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 21,
+     "last": 72,
+     "cosine": 0.5042934282788223,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 147,
+     "last": 196,
+     "cosine": 0.5033380247166115,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0008_analysis_runs.py",
+     "first": 14,
+     "last": 15,
+     "cosine": 0.4977205240573278,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0003_approved_snapshot.py",
+     "first": 13,
+     "last": 17,
+     "cosine": 0.4933535587842247,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 109,
+     "last": 154,
+     "cosine": 0.47228063646112584,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 188,
+     "last": 250,
+     "cosine": 0.4682046796876609,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 198,
+     "last": 227,
+     "cosine": 0.4653171038177306,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "docker-compose.yml",
+     "first": 1,
+     "last": 90,
+     "cosine": 0.46238849720859465,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 139,
+     "last": 186,
+     "cosine": 0.461998073159797,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 69,
+     "last": 111,
+     "cosine": 0.45965118104988,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/api/v1/review_history.py",
+     "first": 42,
+     "last": 51,
+     "cosine": 0.4479243857793679,
+     "role": "idempotent_insert",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/alembic/versions/0006_verification_history.py",
+     "first": 13,
+     "last": 22,
+     "cosine": 0.4438459903459574,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0004_handover_notes.py",
+     "first": 13,
+     "last": 16,
+     "cosine": 0.44367010367041537,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0005_audit_and_receipt_hash.py",
+     "first": 13,
+     "last": 27,
+     "cosine": 0.44220533906963966,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 53,
+     "last": 90,
+     "cosine": 0.4407434332150233,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 230,
+     "last": 261,
+     "cosine": 0.4404181507614324,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 114,
+     "last": 136,
+     "cosine": 0.43963316775252015,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 37,
+     "last": 50,
+     "cosine": 0.4381595009640634,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0010_agent_review_history.py",
+     "first": 13,
+     "last": 23,
+     "cosine": 0.43732874282225087,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "deploy/compose.aws.yml",
+     "first": 1,
+     "last": 77,
+     "cosine": 0.4235344851736562,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 25,
+     "last": 34,
+     "cosine": 0.3869070785039235,
+     "role": "jsonb_mapping",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/app/api/v1/review_history.py",
+     "first": 42,
+     "last": 51,
+     "role": "idempotent_insert",
+     "cosine": 0.4479243857793679,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/traceboard/blob/018345dd6959f0d3d609b4105f009c06f796b863/backend/app/api/v1/review_history.py#L42-L51"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/traceboard",
+   "sha": "018345dd6959f0d3d609b4105f009c06f796b863",
+   "split": "holdout",
+   "skill": "PostgreSQL",
+   "category": "DATABASE",
+   "query": "Map PostgreSQL table columns to JSONB.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "jsonb_mapping",
+   "witness_patterns": [
+    [
+     "^backend/app/db/models\\.py$",
+     "mapped_column\\(\\s*(?:postgresql\\.)?JSONB\\b"
+    ],
+    [
+     "^backend/alembic/versions/.+\\.py$",
+     "sa\\.Column\\(\\s*['\\\"][\\w]+['\\\"]\\s*,\\s*(?:postgresql\\.)?JSONB\\b"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/alembic/versions/0001_initial_schema.py",
+     188,
+     250
+    ],
+    [
+     "backend/alembic/versions/0003_approved_snapshot.py",
+     13,
+     17
+    ],
+    [
+     "backend/alembic/versions/0004_handover_notes.py",
+     13,
+     16
+    ],
+    [
+     "backend/alembic/versions/0005_audit_and_receipt_hash.py",
+     13,
+     27
+    ],
+    [
+     "backend/alembic/versions/0006_verification_history.py",
+     13,
+     22
+    ],
+    [
+     "backend/alembic/versions/0008_analysis_runs.py",
+     14,
+     15
+    ],
+    [
+     "backend/alembic/versions/0010_agent_review_history.py",
+     13,
+     23
+    ],
+    [
+     "backend/app/db/models.py",
+     25,
+     34
+    ],
+    [
+     "backend/app/db/models.py",
+     53,
+     90
+    ],
+    [
+     "backend/app/db/models.py",
+     230,
+     261
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/alembic/versions/0003_approved_snapshot.py",
+     "first": 13,
+     "last": 17,
+     "cosine": 0.5433862857087154,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/alembic/versions/0004_handover_notes.py",
+     "first": 13,
+     "last": 16,
+     "cosine": 0.5418828068131164,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/alembic/versions/0008_analysis_runs.py",
+     "first": 14,
+     "last": 15,
+     "cosine": 0.5317734517781232,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 37,
+     "last": 50,
+     "cosine": 0.5076728426587716,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0006_verification_history.py",
+     "first": 13,
+     "last": 22,
+     "cosine": 0.49161745333051665,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 114,
+     "last": 136,
+     "cosine": 0.47655158116893204,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 139,
+     "last": 186,
+     "cosine": 0.47611587527867494,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0005_audit_and_receipt_hash.py",
+     "first": 13,
+     "last": 27,
+     "cosine": 0.47573011824252975,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 25,
+     "last": 34,
+     "cosine": 0.47363903647167893,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 230,
+     "last": 261,
+     "cosine": 0.4728827596730416,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 21,
+     "last": 72,
+     "cosine": 0.4716146835591899,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 188,
+     "last": 250,
+     "cosine": 0.47083699007916546,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 109,
+     "last": 154,
+     "cosine": 0.46701276514428725,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 147,
+     "last": 196,
+     "cosine": 0.4523442359176024,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 53,
+     "last": 90,
+     "cosine": 0.4464289939829168,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "docker-compose.yml",
+     "first": 1,
+     "last": 90,
+     "cosine": 0.44458520742746843,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0010_agent_review_history.py",
+     "first": 13,
+     "last": 23,
+     "cosine": 0.44307003443187276,
+     "role": "jsonb_mapping",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "deploy/compose.aws.yml",
+     "first": 1,
+     "last": 77,
+     "cosine": 0.4337528060755076,
+     "role": "configuration",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/db/models.py",
+     "first": 198,
+     "last": 227,
+     "cosine": 0.43097152071682676,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/app/api/v1/review_history.py",
+     "first": 42,
+     "last": 51,
+     "cosine": 0.4032393453574922,
+     "role": "idempotent_insert",
+     "priority": 3,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/alembic/versions/0001_initial_schema.py",
+     "first": 69,
+     "last": 111,
+     "cosine": 0.3975145220756785,
+     "role": "usage",
+     "priority": 2,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/alembic/versions/0003_approved_snapshot.py",
+     "first": 13,
+     "last": 17,
+     "role": "jsonb_mapping",
+     "cosine": 0.5433862857087154,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/traceboard/blob/018345dd6959f0d3d609b4105f009c06f796b863/backend/alembic/versions/0003_approved_snapshot.py#L13-L17"
+    },
+    {
+     "path": "backend/alembic/versions/0004_handover_notes.py",
+     "first": 13,
+     "last": 16,
+     "role": "jsonb_mapping",
+     "cosine": 0.5418828068131164,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/traceboard/blob/018345dd6959f0d3d609b4105f009c06f796b863/backend/alembic/versions/0004_handover_notes.py#L13-L16"
+    },
+    {
+     "path": "backend/alembic/versions/0008_analysis_runs.py",
+     "first": 14,
+     "last": 15,
+     "role": "jsonb_mapping",
+     "cosine": 0.5317734517781232,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/traceboard/blob/018345dd6959f0d3d609b4105f009c06f796b863/backend/alembic/versions/0008_analysis_runs.py#L14-L15"
+    },
+    {
+     "path": "backend/alembic/versions/0006_verification_history.py",
+     "first": 13,
+     "last": 22,
+     "role": "jsonb_mapping",
+     "cosine": 0.49161745333051665,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/traceboard/blob/018345dd6959f0d3d609b4105f009c06f796b863/backend/alembic/versions/0006_verification_history.py#L13-L22"
+    },
+    {
+     "path": "backend/alembic/versions/0005_audit_and_receipt_hash.py",
+     "first": 13,
+     "last": 27,
+     "role": "jsonb_mapping",
+     "cosine": 0.47573011824252975,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/traceboard/blob/018345dd6959f0d3d609b4105f009c06f796b863/backend/alembic/versions/0005_audit_and_receipt_hash.py#L13-L27"
+    }
+   ],
+   "first_reference_rank": 1
+  }
+ ]
+}

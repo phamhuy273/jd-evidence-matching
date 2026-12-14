@@ -1,0 +1,788 @@
+{
+ "index_version": "enterprise-ast-bge-m3-v7.3:Ypd-rZApXuniUWRUu9TGf1S0imUhPTdumO4ovUZLdXg",
+ "cutoff": 0.35,
+ "timings": [
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Triển khai REST API để xóa chuyến đi."
+   ],
+   "evaluate_ms": [
+    72.62,
+    65.19,
+    50.57
+   ]
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Implement a REST API endpoint for trip statistics."
+   ],
+   "evaluate_ms": [
+    74.3,
+    65.53,
+    69.13
+   ]
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Triển khai REST API để thêm ngày vào chuyến đi."
+   ],
+   "evaluate_ms": [
+    49.87,
+    61.23,
+    60.62
+   ]
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "queries": [
+    "Implement a REST API endpoint that refreshes authentication tokens."
+   ],
+   "evaluate_ms": [
+    90.57,
+    70.52,
+    62.18
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "focused",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API để xóa chuyến đi.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/trips/trips\\.controller\\.ts$",
+     "@Delete\\(':id'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     75,
+     82
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 75,
+     "last": 82,
+     "cosine": 0.620234805948701,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 175,
+     "last": 193,
+     "cosine": 0.6052333187054175,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "cosine": 0.5657409260947566,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "cosine": 0.5534294832268605,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "cosine": 0.5508975361632044,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.5504677312119614,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 32,
+     "last": 38,
+     "cosine": 0.5439062489988338,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.5424902156702714,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 50,
+     "last": 56,
+     "cosine": 0.540872860629007,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 84,
+     "last": 92,
+     "cosine": 0.5406820758433285,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 75,
+     "last": 82,
+     "role": "implementation",
+     "cosine": 0.620234805948701,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L75-L82"
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 175,
+     "last": 193,
+     "role": "implementation",
+     "cosine": 0.6052333187054175,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L175-L193"
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "role": "implementation",
+     "cosine": 0.5657409260947566,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L70-L90"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "role": "implementation",
+     "cosine": 0.5534294832268605,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L27-L30"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "role": "implementation",
+     "cosine": 0.5508975361632044,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L66-L73"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "focused",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Implement a REST API endpoint for trip statistics.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/trips/trips\\.controller\\.ts$",
+     "@Get\\('statistics'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     45,
+     48
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.6589972972869873,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "cosine": 0.5971554170291506,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.588772093580491,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 50,
+     "last": 56,
+     "cosine": 0.588347890770955,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "cosine": 0.5814261457319094,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 32,
+     "last": 38,
+     "cosine": 0.5811797823631467,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 58,
+     "last": 64,
+     "cosine": 0.5804831135560948,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "cosine": 0.5803216118291529,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 96,
+     "last": 113,
+     "cosine": 0.5722423368078243,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 40,
+     "last": 64,
+     "cosine": 0.5705015915333286,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "role": "implementation",
+     "cosine": 0.6589972972869873,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L45-L48"
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "role": "implementation",
+     "cosine": 0.5971554170291506,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L70-L90"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "role": "implementation",
+     "cosine": 0.588772093580491,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L40-L43"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 50,
+     "last": 56,
+     "role": "implementation",
+     "cosine": 0.588347890770955,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L50-L56"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "role": "implementation",
+     "cosine": 0.5814261457319094,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L66-L73"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "focused",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Triển khai REST API để thêm ngày vào chuyến đi.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/trips/trips\\.controller\\.ts$",
+     "@Post\\(':id/days'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/trips/trips.controller.ts",
+     58,
+     64
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 58,
+     "last": 64,
+     "cosine": 0.6667568683463271,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "cosine": 0.5635048964590491,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "cosine": 0.5563945604445727,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 40,
+     "last": 64,
+     "cosine": 0.5552455320222669,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "cosine": 0.5495263174317934,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.5483725878526357,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 146,
+     "last": 169,
+     "cosine": 0.5452510119819054,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.5417043467273039,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 50,
+     "last": 56,
+     "cosine": 0.5244029643998316,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 32,
+     "last": 38,
+     "cosine": 0.5228223489033231,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 58,
+     "last": 64,
+     "role": "implementation",
+     "cosine": 0.6667568683463271,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L58-L64"
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 70,
+     "last": 90,
+     "role": "implementation",
+     "cosine": 0.5635048964590491,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L70-L90"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 66,
+     "last": 73,
+     "role": "implementation",
+     "cosine": 0.5563945604445727,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L66-L73"
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 40,
+     "last": 64,
+     "role": "implementation",
+     "cosine": 0.5552455320222669,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/places/places.controller.ts#L40-L64"
+    },
+    {
+     "path": "backend/src/modules/trips/trips.controller.ts",
+     "first": 27,
+     "last": 30,
+     "role": "implementation",
+     "cosine": 0.5495263174317934,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/trips/trips.controller.ts#L27-L30"
+    }
+   ],
+   "first_reference_rank": 1
+  },
+  {
+   "repo": "phamhuy273/se347-smart-travel-planner",
+   "sha": "4687be2911928ba7ac144b19081dc5839701b760",
+   "split": "focused",
+   "skill": "REST API",
+   "category": "API",
+   "query": "Implement a REST API endpoint that refreshes authentication tokens.",
+   "expected": "intent_match",
+   "actual": "intent_match",
+   "intent": "implementation",
+   "witness_patterns": [
+    [
+     "^backend/src/modules/auth/auth\\.controller\\.ts$",
+     "@Post\\('refresh-token'\\)"
+    ]
+   ],
+   "indexed_references": [
+    [
+     "backend/src/modules/auth/auth.controller.ts",
+     74,
+     82
+    ]
+   ],
+   "shortlist": [
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 74,
+     "last": 82,
+     "cosine": 0.7117516994477128,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": true
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 106,
+     "last": 110,
+     "cosine": 0.6068893202411706,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 84,
+     "last": 92,
+     "cosine": 0.60382911058168,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 50,
+     "last": 54,
+     "cosine": 0.5950842130385122,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 56,
+     "last": 63,
+     "cosine": 0.5552400749065157,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 100,
+     "last": 104,
+     "cosine": 0.5520975117916054,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 45,
+     "last": 48,
+     "cosine": 0.5494270979675523,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/places/places.controller.ts",
+     "first": 119,
+     "last": 140,
+     "cosine": 0.5475295299362172,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 40,
+     "last": 43,
+     "cosine": 0.5453531850226522,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 94,
+     "last": 98,
+     "cosine": 0.5432155985925228,
+     "role": "implementation",
+     "priority": 5,
+     "preferred_stack": false,
+     "preferred_signal": false,
+     "reference": false
+    }
+   ],
+   "hits": [
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 74,
+     "last": 82,
+     "role": "implementation",
+     "cosine": 0.7117516994477128,
+     "reference": true,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L74-L82"
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 106,
+     "last": 110,
+     "role": "implementation",
+     "cosine": 0.6068893202411706,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L106-L110"
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 84,
+     "last": 92,
+     "role": "implementation",
+     "cosine": 0.60382911058168,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L84-L92"
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 50,
+     "last": 54,
+     "role": "implementation",
+     "cosine": 0.5950842130385122,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L50-L54"
+    },
+    {
+     "path": "backend/src/modules/auth/auth.controller.ts",
+     "first": 56,
+     "last": 63,
+     "role": "implementation",
+     "cosine": 0.5552400749065157,
+     "reference": false,
+     "url": "https://github.com/phamhuy273/se347-smart-travel-planner/blob/4687be2911928ba7ac144b19081dc5839701b760/backend/src/modules/auth/auth.controller.ts#L56-L63"
+    }
+   ],
+   "first_reference_rank": 1
+  }
+ ]
+}

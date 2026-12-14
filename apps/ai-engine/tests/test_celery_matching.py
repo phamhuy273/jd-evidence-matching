@@ -56,18 +56,22 @@ def test_celery_worker_publishes_progress_and_terminal_status(monkeypatch):
         app.close()
 
 
-def test_unavailable_broker_returns_503():
-    from fastapi.testclient import TestClient
-    from engine.api import enterprise
-    from main import app
-
+def test_broker_failure_keeps_durable_run(monkeypatch):
+    from engine.application.workflows import runs
     db = MagicMock()
-    with patch.object(enterprise, "postgres", db), \
-            patch.object(enterprise.store, "job_skills", return_value=[("Java", "LANGUAGE", "MANDATORY", "Java", None)]), \
-            patch.object(enterprise.store, "ready_repositories", return_value=[("repo", "url", "a" * 40, "Cand")]), \
-            patch.object(enterprise, "publish_task", side_effect=OperationalError("Redis unavailable")):
-        response = TestClient(app).post(
-            f"/api/v1/enterprise/jobs/{uuid4()}/candidates/{uuid4()}/evaluate",
-            json={"revision": 1},
-        )
-    assert response.status_code == 503
+    cur = db.connect.return_value.__enter__.return_value.cursor.return_value.__enter__.return_value
+    cur.fetchone.return_value = (uuid4(), 0)
+    monkeypatch.setattr(runs, "postgres", db)
+    worker = MagicMock()
+    worker.apply_async.side_effect = OperationalError("offline")
+    assert runs.dispatch_one(worker, (OperationalError,))
+    assert "BROKER_UNAVAILABLE" in cur.execute.call_args.args[0]
+
+
+def test_reuse_live_and_completed_runs():
+    from engine.application.workflows import runs
+    cur = MagicMock()
+    for state in ("RUNNING", "QUEUED", "SUCCEEDED"):
+        cur.fetchone.side_effect = [("SUBMITTED",), ("previous", state, True)]
+        cur.fetchall.return_value = [("COMPLETED", uuid4())]
+        assert runs.request_run(cur, "job", 1, "candidate", "v1")["task_id"] == "previous"

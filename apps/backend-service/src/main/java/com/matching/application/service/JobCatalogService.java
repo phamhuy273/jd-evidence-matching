@@ -24,12 +24,14 @@ public class JobCatalogService {
     private static final int MAX_BYTES = 5 * 1024 * 1024;
     private static final Pattern ALTERNATIVE = Pattern.compile("\\b(?:hoặc|or|either)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private final JobDescriptionRepository jobs;
+    private final RecruitmentIdentity identity;
 
     @Transactional(readOnly = true)
     public List<JobDetails> list() {
-        return jobs.findAllByOrderByUpdatedAtDesc().stream()
+        return jobs.findByOrganizationIdOrderByUpdatedAtDesc(identity.organization()).stream()
                 .map(job -> new JobDetails(job.getId(), job.getTitle(), null, job.getLevel(),
-                        job.getDeadline(), job.getStatus(), job.getRevision(), List.of(), List.of(), List.of()))
+                        job.getDeadline(), job.getStatus(), job.getRevision(), List.of(), List.of(), List.of(),
+                        job.getPublicationStatus(), job.getVersion(), job.getLocation(), job.getWorkMode()))
                 .toList();
     }
 
@@ -40,7 +42,8 @@ public class JobCatalogService {
 
     @Transactional
     public JobDetails save(UUID id, SaveJobRequest request) {
-        JobDescription job = id == null ? JobDescription.builder().domain("GENERAL").build() : requireJobForUpdate(id);
+        JobDescription job = id == null ? JobDescription.builder().domain("GENERAL").organizationId(identity.organization())
+                .createdBy(identity.account().id()).build() : requireJobForUpdate(id);
         String title = Normalizer.normalize(request.title(), Normalizer.Form.NFC).strip();
         String content = Normalizer.normalize(request.content(), Normalizer.Form.NFC)
                 .replace("\r\n", "\n").replace('\r', '\n')
@@ -48,7 +51,7 @@ public class JobCatalogService {
         if (content.isBlank() || content.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) {
             throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Nội dung JD phải có văn bản và không vượt quá 5 MB.");
         }
-        if (!request.confirmDuplicate() && jobs.existsDuplicateTitle(title, id)) {
+        if (!request.confirmDuplicate() && jobs.existsDuplicateTitle(title, id, identity.organization())) {
             throw new AppException(ErrorCode.DUPLICATE_JOB_TITLE, "Tiêu đề đã tồn tại. Xác nhận để lưu.");
         }
         if (!content.equals(job.getRawContent()) || !title.equals(job.getTitle())) {
@@ -63,15 +66,26 @@ public class JobCatalogService {
         job.setRawContent(content);
         job.setLevel(request.level());
         job.setDeadline(request.deadline());
-        return details(jobs.save(job));
+        job.setLocation(request.location());
+        job.setWorkMode(request.workMode());
+        return details(jobs.saveAndFlush(job));
     }
 
     JobDescription requireJob(UUID id) {
-        return jobs.findById(id).orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy JD."));
+        return jobs.findByIdAndOrganizationId(id, identity.organization()).orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy JD."));
     }
 
     JobDescription requireJobForUpdate(UUID id) {
-        return jobs.findForUpdate(id).orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy JD."));
+        identity.requireJob(id);
+        JobDescription job = jobs.findForUpdate(id).orElseThrow(() -> new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy JD."));
+        ensureDraft(job.getPublicationStatus());
+        return job;
+    }
+
+    static void ensureDraft(String publicationStatus) {
+        if (!"DRAFT".equals(publicationStatus)) {
+            throw new AppException(ErrorCode.CONFLICT, "Tin đã khóa nội dung. Hãy tạo tin mới nếu cần đổi yêu cầu.");
+        }
     }
 
     JobDetails details(JobDescription job) {
@@ -84,6 +98,7 @@ public class JobCatalogService {
                     "JD đã duyệt theo quy tắc cũ và có cụm lựa chọn. Kiểm tra các kỹ năng rồi xác nhận lại để cập nhật độ phủ.")) : List.of();
         }
         return new JobDetails(job.getId(), job.getTitle(), job.getRawContent(), job.getLevel(), job.getDeadline(),
-                job.getStatus(), job.getRevision(), skills, job.getExcludedSkills() == null ? List.of() : job.getExcludedSkills(), warnings);
+                job.getStatus(), job.getRevision(), skills, job.getExcludedSkills() == null ? List.of() : job.getExcludedSkills(), warnings,
+                job.getPublicationStatus(), job.getVersion(), job.getLocation(), job.getWorkMode());
     }
 }

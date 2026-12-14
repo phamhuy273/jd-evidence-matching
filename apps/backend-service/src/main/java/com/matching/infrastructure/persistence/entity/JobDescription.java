@@ -55,6 +55,16 @@ public class JobDescription {
 
     private LocalDate deadline;
 
+    private UUID organizationId;
+    private UUID createdBy;
+
+    @Builder.Default
+    private String publicationStatus = "DRAFT";
+
+    private OffsetDateTime publishedAt;
+    private String location;
+    private String workMode;
+
     @Builder.Default
     @Column(length = 32)
     private String status = "DRAFT";

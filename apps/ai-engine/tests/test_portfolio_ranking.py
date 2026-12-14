@@ -53,6 +53,7 @@ def test_results_route_keeps_ties_and_null_ranks(monkeypatch):
     ordered = rank_portfolios([candidate("An", group), candidate("Bo", group),
                                candidate("Chi", group, completed=1, total=2)])
     monkeypatch.setattr(enterprise.postgres, "connect", MagicMock())
+    monkeypatch.setattr(enterprise, "current_version", lambda: "test")
     monkeypatch.setattr(enterprise.store, "rankings", lambda *args: (ordered, 1))
     monkeypatch.setattr(enterprise.store, "stored_reviews", lambda *args: {})
     data = enterprise.results(uuid4()).data

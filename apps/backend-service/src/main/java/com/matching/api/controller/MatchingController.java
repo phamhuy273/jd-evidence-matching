@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import com.matching.contract.response.ApiResponse;
 import com.matching.contract.response.TaskStatusResponse;
 import com.matching.application.service.MatchingService;
+import com.matching.application.service.RecruitmentIdentity;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/matching")
@@ -16,12 +18,14 @@ import com.matching.application.service.MatchingService;
 public class MatchingController {
 
     private final MatchingService matchingService;
+    private final RecruitmentIdentity identity;
 
     @GetMapping("/tasks/{task_id}/status")
     @Operation(summary = "Kiểm tra tiến trình tác vụ ngầm")
     public ResponseEntity<ApiResponse<TaskStatusResponse>> getTaskStatus(
-            @PathVariable("task_id") String taskId) {
-        ApiResponse<TaskStatusResponse> response = matchingService.getTaskStatus(taskId);
+            @PathVariable("task_id") UUID taskId) {
+        identity.requireTask(taskId);
+        ApiResponse<TaskStatusResponse> response = matchingService.getTaskStatus(taskId.toString());
         return ResponseEntity.ok(response);
     }
 }

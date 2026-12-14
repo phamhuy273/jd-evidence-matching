@@ -32,7 +32,7 @@ def extract_document(file: UploadFile):
 @router.post("/extract-skills", response_model=StandardResponse[ExtractSkillsData])
 def extract_skills(request: ExtractSkillsRequest):
     """
-    DOC-03 Section 4.2:
+    
     Tiếp nhận văn bản JD, gọi Gemini
     để bóc tách danh sách kỹ năng kỹ thuật, phân loại và phân bổ trọng số.
     """
