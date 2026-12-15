@@ -73,13 +73,13 @@ WITH anchors AS MATERIALIZED (
     FROM distinct_hits
 )
 SELECT repo_id,file_path,start_line,end_line,chunk_type,chunk_content,similarity,evidence_tags,anchor,preferred
-FROM shortlist WHERE position<=10 ORDER BY similarity DESC,repo_id,file_path,start_line,end_line,id
+FROM shortlist WHERE position<=%(per_profile)s ORDER BY similarity DESC,repo_id,file_path,start_line,end_line,id
 """
 
 
-def ranked_source_candidates(cur, repo_ids, vector, *, skill, intent, tags, extensions, preferred=()):
+def ranked_source_candidates(cur, repo_ids, vector, *, skill, intent, tags, extensions, preferred=(), per_profile=10):
     fallback = ["%.java", "%.kt", "%.groovy", "%.scala", "%.py"] if JWT_APPLICATION_TAGS.intersection(tags or ()) else []
-    cur.execute(_QUERY, dict(repos=repo_ids, vector=json.dumps(vector), tags=list(tags or ()),
+    cur.execute(_QUERY, dict(per_profile=per_profile, repos=repo_ids, vector=json.dumps(vector), tags=list(tags or ()),
                              specific=list(purpose_tags(skill, intent)), prefix=f"purpose:{skill}:",
                              boot=skill == "Spring Boot" and intent == "implementation",
                              workflow_skill=skill in ("Java", "Spring Boot") and intent == "implementation",

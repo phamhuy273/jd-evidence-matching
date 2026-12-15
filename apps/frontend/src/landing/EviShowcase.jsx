@@ -43,7 +43,7 @@ const ROLE_CARDS = {
     label: "Cho Sinh viên / Ứng viên",
     title: "Luyện phỏng vấn kỹ thuật định tính trên mã của chính mình",
     points: [
-      "Chọn chế độ Có hướng dẫn (gợi ý + nhận xét ngay từng lượt) hoặc Thi thử (ẩn nhận xét tới tổng kết cuối).",
+      "Phỏng vấn thử bằng giọng nói hoặc nhập chữ trên chính dự án của bạn. Evi nhận xét khi buổi phỏng vấn kết thúc.",
       "Nhận xét định tính 4 mức rõ ràng theo từng ý kiến thức — không chấm điểm số, phần trăm hay xếp loại.",
       "Lịch sử luyện tập cô lập hoàn toàn, không ghi vào hồ sơ tuyển dụng và tự hết hạn sau 24 giờ.",
     ],

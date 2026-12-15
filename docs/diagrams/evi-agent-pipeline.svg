@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="978" role="img" aria-labelledby="title desc" viewBox="0 0 1440 978">
+  <defs>
+    <pattern id="pink-hachure" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <rect width="10" height="10" fill="#fff0f0"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#ffc9c9" stroke-width="3.2"/>
+    </pattern>
+    <pattern id="pink-strong-hachure" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <rect width="9" height="9" fill="#ffe3e3"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#ffa8a8" stroke-width="2.6"/>
+    </pattern>
+    <pattern id="blue-hachure" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <rect width="9" height="9" fill="#b8e1ff"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#8cc8ff" stroke-width="2.6"/>
+    </pattern>
+
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10.5 6 L 1.5 10" fill="none" stroke="#212529" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 10.5 6 L 1.5 10" fill="none" stroke="#495057" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    </defs>
+<title id="title">Evi · Interview agent pipeline</title>
+<desc id="desc">Recruiter and student sessions are bound to a JD revision and repository snapshots. A worker requests evidence, calls tools and verifies citations before saving a turn. The optional student voice path uses Gemini Live and reviews the transcript at session end.</desc>
+<rect width="1440" height="978" fill="white"/>
+<rect x="19" y="18" width="1402" height="942" rx="21" fill="white" stroke="#495057" stroke-width="1.85"/>
+<text id="t0" x="48" y="65" text-anchor="start" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="30" font-weight="700" fill="#c92a2a">Evi   /   Interview agent pipeline</text>
+<text id="t1" x="1390" y="61" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#526073">Code Evidence   •   React + Three.js   /   Spring Boot   /   Python</text>
+<path d="M48 84 L1392 84" fill="none" stroke="#d0d7de" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"/>
+<ellipse cx="72" cy="119" rx="10" ry="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="55" y="131" width="34" height="21" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<ellipse cx="72" cy="198" rx="10" ry="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="55" y="210" width="34" height="21" rx="10" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text id="t2" x="103" y="129" text-anchor="start" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="18" font-weight="700" fill="#212529">Recruiter</text>
+<text id="t3" x="103" y="148" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#526073">Evaluation</text>
+<path d="M206 130 L225 130 L225 169" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"/>
+<text id="t4" x="103" y="208" text-anchor="start" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="18" font-weight="700" fill="#212529">Student</text>
+<text id="t5" x="103" y="227" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#526073">Application</text>
+<path d="M206 209 L225 209 L225 169" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"/>
+<path d="M225 169 L255 169" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<ellipse cx="366" cy="169" rx="106.5" ry="55.5" fill="url(#pink-strong-hachure)" stroke="#212529" stroke-width="1.85"/>
+<text id="t6" x="366" y="159" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Spring Boot</text>
+<text id="t7" x="366" y="183" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1971c2">Session &amp; access</text>
+<path d="M475 169 L550 169" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t8" x="511" y="150" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="16" font-weight="400" fill="#495057">pin</text>
+<rect x="555" y="119" width="229" height="103" rx="18" fill="url(#pink-hachure)" stroke="#212529" stroke-width="1.85"/>
+<ellipse cx="669.5" cy="122" rx="114.5" ry="16.5" fill="#ffd8d8" stroke="#212529" stroke-width="1.85"/>
+<text id="t9" x="670" y="169" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="20" font-weight="700" fill="#212529">PostgreSQL</text>
+<text id="t10" x="670" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#495057">JD revision + repo SHA</text>
+<text id="t11" x="670" y="209" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="500" fill="#495057">Skills + turn request</text>
+<path d="M785 169 L876 169" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t12" x="830" y="149" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="16" font-weight="400" fill="#495057">outbox</text>
+<rect x="881" y="124" width="210" height="90" rx="15" fill="url(#pink-hachure)" stroke="#ed9498" stroke-width="1.85"/>
+<text id="t13" x="986" y="166" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#c92a2a">index-dispatcher</text>
+<text id="t14" x="986" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1971c2">Redis   /   interviews</text>
+<path d="M1092 169 L1150 169" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<rect x="1155" y="124" width="230" height="90" rx="15" fill="url(#pink-hachure)" stroke="#ed9498" stroke-width="1.85"/>
+<text id="t15" x="1270" y="166" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#c92a2a">interview-worker</text>
+<text id="t16" x="1270" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1971c2">Celery   /   verify scope</text>
+<rect x="44" y="286" width="1352" height="351" rx="20" fill="url(#pink-hachure)" stroke="#ed9498" stroke-width="1.85"/>
+<path d="M1270 215 L1270 258 L192 258 L192 354" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t17" x="410" y="330" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="24" font-weight="700" fill="#c92a2a">Agentic loop   /   One bounded turn</text>
+<text id="t18" x="1365" y="327" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#495057">Limits per turn   •   time, tokens, model calls and tool calls</text>
+<rect x="71" y="360" width="242" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t19" x="192" y="400.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Read evidence</text>
+<text id="t20" x="192" y="426.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">Skill + verified sources</text>
+<rect x="425" y="360" width="240" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t21" x="545" y="400.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Gemini decision</text>
+<text id="t22" x="545" y="426.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">Call a tool or finish</text>
+<rect x="806" y="360" width="252" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t23" x="932" y="400.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Validate &amp; ground</text>
+<text id="t24" x="932" y="426.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">Source keys + evidence level</text>
+<rect x="1140" y="360" width="229" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t25" x="1254.5" y="400.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Save turn</text>
+<text id="t26" x="1254.5" y="426.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">Cards + sources + events</text>
+<path d="M314 403 L420 403" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t27" x="367" y="390" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="16" font-weight="400" fill="#495057">context</text>
+<path d="M666 403 L801 403" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t28" x="733.5" y="390" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="16" font-weight="400" fill="#495057">finish</text>
+<path d="M1059 403 L1135 403" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t29" x="1097" y="390" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="16" font-weight="400" fill="#495057">write</text>
+<rect x="73" y="508" width="623" height="103" rx="15" fill="#ffffff" stroke="#495057" stroke-width="1.85"/>
+<text id="t30" x="385" y="541" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="19" font-weight="700" fill="#1971c2">Read-only tools   /   Pinned snapshots</text>
+<text id="t31" x="223" y="570" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="17" font-weight="700" fill="#212529">read_evidence</text>
+<text id="t32" x="526" y="570" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="17" font-weight="700" fill="#212529">find_symbol</text>
+<text id="t33" x="223" y="596" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="17" font-weight="700" fill="#212529">search_code</text>
+<text id="t34" x="526" y="596" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="17" font-weight="700" fill="#212529">read_context</text>
+<path d="M601 448 L601 503" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<path d="M183 507 L183 477 L476 477 L476 451" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t35" x="315" y="471" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="16" font-weight="400" fill="#495057">observations</text>
+<text id="t36" x="614" y="483" text-anchor="start" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="15" font-weight="400" fill="#212529">tool call</text>
+<path d="M933 448 L933 503" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<rect x="795" y="508" width="275" height="103" rx="15" fill="white" stroke="#343a40" stroke-width="1.85"/>
+<text id="t37" x="932.5" y="556.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#c92a2a">Insufficient evidence</text>
+<text id="t38" x="932.5" y="582.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1971c2">Limit claim or use fallback</text>
+<path d="M1071 560 L1254 560 L1254 452" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t39" x="1163" y="548" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="16" font-weight="400" fill="#495057">safe result</text>
+<path d="M1369 403 L1381 403 L1381 659 L368 659 L368 681" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<path d="M1057 659 L1057 681" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<rect x="45" y="686" width="646" height="89" rx="15" fill="url(#pink-hachure)" stroke="#ed9498" stroke-width="1.85"/>
+<text id="t40" x="368" y="727.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#c92a2a">Recruiter   /   Interview guide</text>
+<text id="t41" x="368" y="753.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1971c2">Pinned questions   •   Private notes   •   Presenter view</text>
+<rect x="722" y="686" width="673" height="89" rx="15" fill="url(#pink-hachure)" stroke="#ed9498" stroke-width="1.85"/>
+<text id="t42" x="1058.5" y="727.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#c92a2a">Student   /   Mock interview</text>
+<text id="t43" x="1058.5" y="753.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1971c2">Answer   •   Follow-up   •   Review with citations   •   Retry</text>
+<rect x="45" y="801" width="1350" height="134" rx="17" fill="white" stroke="#495057" stroke-width="1.85"/>
+<text id="t44" x="67" y="839" text-anchor="start" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="20" font-weight="700" fill="#c92a2a">Optional live audio</text>
+<text id="t45" x="67" y="867" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1971c2">Student only</text>
+<text id="t46" x="67" y="894" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#526073">Microphone consent</text>
+<rect x="303" y="824" width="211" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t47" x="408.5" y="864.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Evi 3D</text>
+<text id="t48" x="408.5" y="890.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">Session ticket</text>
+<rect x="584" y="824" width="210" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t49" x="689" y="864.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">evi-live</text>
+<text id="t50" x="689" y="890.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">WebSocket   /live</text>
+<rect x="863" y="824" width="214" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t51" x="970" y="864.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Gemini Live</text>
+<text id="t52" x="970" y="890.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">Audio + scoped tools</text>
+<rect x="1156" y="824" width="213" height="87" rx="15" fill="url(#blue-hachure)" stroke="#343a40" stroke-width="1.85"/>
+<text id="t53" x="1262.5" y="864.5" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="21" font-weight="700" fill="#212529">Native review</text>
+<text id="t54" x="1262.5" y="890.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#173d5f">FINISH   /   Celery</text>
+<path d="M515 858 L580 858" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<path d="M580 880 L515 880" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<path d="M795 858 L859 858" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<path d="M859 880 L795 880" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<path d="M1078 867 L1151 867" fill="none" stroke="#212529" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)"/>
+<text id="t55" x="1115" y="853" text-anchor="middle" font-family="Kalam, Segoe Print, Comic Sans MS, cursive" font-size="15" font-weight="400" fill="#495057">end</text>
+<path d="M1260 823 L1260 780" fill="none" stroke="#495057" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" marker-end="url(#arrow)" stroke-dasharray="6 6"/>
+</svg>

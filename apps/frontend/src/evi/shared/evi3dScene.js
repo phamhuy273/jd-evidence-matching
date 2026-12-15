@@ -171,7 +171,7 @@ export async function mountEvi3D(container, initialOpts = {}) {
       mascot.dispose();
       scene.add(glbRoot);
       sourceKind = "glb";
-      initialOpts.onReady?.(sourceKind);
+
     } catch {
       // Continue with the built-in owl.
     } finally {
@@ -179,7 +179,13 @@ export async function mountEvi3D(container, initialOpts = {}) {
     }
   });
 
-  initialOpts.onReady?.(sourceKind);
+  let displayed = null;
+  function lost(event) {
+    event.preventDefault();
+    displayed = null;
+    initialOpts.onFallback?.();
+  }
+  renderer.domElement.addEventListener("webglcontextlost", lost);
 
   let pointerX = 0;
   let pointerY = 0;
@@ -344,7 +350,12 @@ export async function mountEvi3D(container, initialOpts = {}) {
       mascot.checkGroup.position.y = 0.32 + Math.sin(tElapsed * 3.2) * 0.032;
     }
 
+    if (renderer.getContext().isContextLost()) return;
     renderer.render(scene, camera);
+    if (displayed !== sourceKind) {
+      displayed = sourceKind;
+      initialOpts.onReady?.(sourceKind);
+    }
   }
 
   rafId = requestAnimationFrame(frame);
@@ -371,6 +382,7 @@ export async function mountEvi3D(container, initialOpts = {}) {
     },
     dispose() {
       disposed = true;
+      renderer.domElement.removeEventListener("webglcontextlost", lost);
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onGlobalPointerMove);
       renderer.domElement.removeEventListener("pointerdown", onCanvasPointerDown);

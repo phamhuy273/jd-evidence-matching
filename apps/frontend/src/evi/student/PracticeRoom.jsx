@@ -20,7 +20,6 @@ import { useLiveTranscription } from "../shared/useLiveTranscription.js";
 import { useVoiceTurn } from "../shared/useVoiceTurn.js";
 import { QuestionHost, PracticeAnswer } from "./PracticeAnswer.jsx";
 import { PracticeSummary } from "./PracticeSummary.jsx";
-import { ConceptReview } from "./ConceptReview.jsx";
 import { NativeInterview } from "./NativeInterview.jsx";
 import { MockInterview } from "./MockInterview.jsx";
 
@@ -48,12 +47,6 @@ function formatCountdown(remainingSec) {
   const m = String(Math.floor(abs / 60)).padStart(2, "0");
   const s = String(abs % 60).padStart(2, "0");
   return remainingSec < 0 ? `Quá giờ +${m}:${s}` : `Còn ${m}:${s}`;
-}
-
-function asList(value) {
-  if (Array.isArray(value)) return value.filter(Boolean);
-  if (typeof value === "string" && value.trim()) return [value.trim()];
-  return [];
 }
 
 export function PracticeRoom({
@@ -96,7 +89,7 @@ export function PracticeRoom({
     (cards.length ? cards[cards.length - 1] : null);
   const skills = Array.isArray(session?.skills) ? session.skills : [];
   const isFinished = ["COMPLETED", "CANCELLED", "STALE", "EXPIRED"].includes(session?.status);
-  const isGuided = session?.practiceMode !== "MOCK";
+  const archived = session?.practiceMode === "GUIDED";
 
   useEffect(() => {
     if (initialCapabilities) return;
@@ -126,7 +119,7 @@ export function PracticeRoom({
   });
   const [liveMode, setLiveMode] = useState(false);
   const [manual, setManual] = useState(false);
-  const interview = !isGuided && !manual && !isFinished && caps.voiceEnabled &&
+  const interview = !archived && !manual && !isFinished && caps.voiceEnabled &&
     caps.realtimeEnabled && caps.liveTranscribeEnabled && activeCard?.id &&
     ["READY", "ACTIVE", "PARTIAL"].includes(session?.status);
   const liveEnabled = Boolean(caps.liveTranscribeEnabled && caps.voiceEnabled && (liveMode || interview));
@@ -147,29 +140,43 @@ export function PracticeRoom({
   }, [activeCard?.id]);
 
   useEffect(() => {
-    if (!session?.activeTurn && session?.latestHint?.card_id === activeCard?.id && actionMessage === "Đang xin gợi ý từ mã nguồn…") {
-      setActionMessage("");
-    }
-  }, [session?.activeTurn, session?.latestHint, activeCard?.id, actionMessage]);
-
-  useEffect(() => {
     if (!selectedSkillKey && skills.length > 0) {
       setSelectedSkillKey(skills[0].skillKey);
     }
   }, [skills, selectedSkillKey]);
 
+  const clockKey = session?.sessionId ? "evi:started:" + session.sessionId : null;
+  const [clockStart, setClockStart] = useState(null);
   useEffect(() => {
-    if (!session?.createdAt || !session?.durationMinutes || isFinished) return;
+    if (!clockKey) return;
+    try {
+      if (isFinished) sessionStorage.removeItem(clockKey);
+      const saved = Number(sessionStorage.getItem(clockKey));
+      if (saved > 0 && saved <= Date.now()) setClockStart({ key: clockKey, ms: saved });
+    } catch { /* Storage is optional in private browsing. */ }
+  }, [clockKey, isFinished]);
+
+  const startClock = useCallback((elapsedMs) => {
+    if (!clockKey || isFinished) return;
+    const now = Date.now();
+    const ms = Number.isFinite(elapsedMs) ? now - Math.max(0, elapsedMs) : now;
+    setNowMs(now);
+    setClockStart(prev => prev?.key === clockKey && prev.ms <= ms ? prev : { key: clockKey, ms });
+  }, [clockKey, isFinished]);
+
+  const startedMs = clockStart?.key === clockKey ? clockStart.ms : null;
+  useEffect(() => {
+    if (!startedMs || isFinished) return;
+    try { sessionStorage.setItem(clockKey, String(startedMs)); } catch { /* In-memory clock still works. */ }
+    setNowMs(Date.now());
     const id = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [session?.createdAt, session?.durationMinutes, isFinished]);
+  }, [clockKey, startedMs, isFinished]);
 
-  const createdMs = session?.createdAt ? Date.parse(session.createdAt) : NaN;
   const totalSec = (session?.durationMinutes || 10) * 60;
-  const remainingSec = Number.isFinite(createdMs)
-    ? Math.floor((createdMs + totalSec * 1000 - nowMs) / 1000)
-    : totalSec;
-  const isOvertime = Number.isFinite(createdMs) && remainingSec < 0 && !isFinished;
+  const elapsedSec = startedMs ? Math.max(0, Math.floor((nowMs - startedMs) / 1000)) : 0;
+  const remainingSec = totalSec - elapsedSec;
+  const isOvertime = remainingSec < 0 && !isFinished;
 
   const recording = ["REQUESTING_MIC", "LISTENING", "TRANSCRIBING"].includes(voice.voiceState);
   const runAction = useCallback(async (action, extraBody = {}, okMessage = "") => {
@@ -194,6 +201,7 @@ export function PracticeRoom({
         idemKey
       );
       draftKeyRef.current = "";
+      if (action === "ANSWER" || action === "SKIP") startClock();
       if (action === "ANSWER") setAnswerDraft("");
       if (okMessage) setActionMessage(okMessage);
       await reload();
@@ -205,7 +213,7 @@ export function PracticeRoom({
       submitting.current = false;
       setActionBusy(false);
     }
-  }, [session, sessionBusy, actionBusy, activeCard?.id, reload, setError, voice.stopSpeaking]);
+  }, [session, sessionBusy, actionBusy, activeCard?.id, reload, setError, voice.stopSpeaking, startClock]);
 
   const handleAutoSubmitVoice = useCallback(
     (text) => runAction("ANSWER", { answer: text, inputMode: "VOICE" }, "Đã gửi câu trả lời bằng giọng nói cho Evi."),
@@ -270,15 +278,10 @@ export function PracticeRoom({
     }
   }
 
-  const hintMatchesActive =
-    session?.latestHint?.hint_text &&
-    (!session?.latestHint?.card_id || session.latestHint.card_id === activeCard?.id);
-
   const combinedSourceKeys = Array.from(
     new Set([
       ...(extraSourceKey ? [extraSourceKey] : []),
       ...(activeCard?.sourceKeys || []),
-      ...(hintMatchesActive && Array.isArray(session?.latestHint?.source_keys) ? session.latestHint.source_keys : []),
     ])
   );
 
@@ -291,21 +294,16 @@ export function PracticeRoom({
   }
 
   const badge = levelBadges[activeCard?.evidenceLevel] || levelBadges.none;
-  const clearPoints = asList(session?.latestFeedback?.clear_points);
-  const codeVerified = asList(session?.latestFeedback?.code_verified);
-  const gaps = asList(session?.latestFeedback?.gaps);
-  const tip = session?.latestFeedback?.practice_tip;
-
   if (interview && caps.nativeUrl) return (
     <NativeInterview key={session.sessionId} session={session} card={activeCard}
       url={caps.nativeUrl} voice={turnVoice} busy={sessionBusy || actionBusy}
-      clock={formatCountdown(remainingSec)} offline={offline} error={error}
+      onStart={startClock} clock={formatCountdown(remainingSec)} offline={offline} error={error}
       onFinish={handleFinish} onManual={() => setManual(true)} />
   );
   if (interview) return (
     <MockInterview key={session.sessionId} session={session} card={activeCard}
       voice={voice} live={live} busy={sessionBusy || actionBusy}
-      clock={formatCountdown(remainingSec)} overtime={isOvertime} offline={offline} error={error}
+      onStart={startClock} clock={formatCountdown(remainingSec)} overtime={isOvertime} offline={offline} error={error}
       onAnswer={handleAutoSubmitVoice} onFinish={handleFinish}
       onManual={() => setManual(true)} />
   );
@@ -326,7 +324,7 @@ export function PracticeRoom({
             {sessionStatusText[session?.status] || session?.status}
           </span>
           <span className="evi-time-pill">
-            {isGuided ? "Có hướng dẫn" : "Thi thử"}
+            {archived ? "Phiên cũ" : "Phỏng vấn thử"}
           </span>
           {!isFinished && (
             <span className={"evi-timer-pill" + (isOvertime ? " is-overtime" : "")}>
@@ -336,7 +334,7 @@ export function PracticeRoom({
         </div>
 
         <div className="evi-topbar-actions">
-          {manual && !isGuided && !isFinished && !recording && !answerDraft && !voice.draftTranscript &&
+          {manual && !archived && !isFinished && !recording && !answerDraft && !voice.draftTranscript &&
             <button className="btn-ghost" type="button" disabled={actionBusy || sessionBusy}
               onClick={() => {
                 handsFree.setEnabled(false);
@@ -445,31 +443,10 @@ export function PracticeRoom({
                 </div>
               )}
 
-              {hintMatchesActive && (
-                <div className="evi-hint-box" role="region" aria-label="Gợi ý từ mã nguồn">
-                  <strong>Gợi ý từ Evi:</strong>
-                  <p>{session.latestHint.hint_text}</p>
-                  {Array.isArray(session.latestHint.source_keys) && session.latestHint.source_keys.length > 0 && (
-                    <div className="evi-tool-sources">
-                      {session.latestHint.source_keys.map((sk) => (
-                        <button
-                          key={sk}
-                          type="button"
-                          className="evi-source-chip"
-                          onClick={() => {
-                            setExtraSourceKey(sk);
-                            setMobilePane("source");
-                          }}
-                        >
-                          {sk}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
+              {archived && !isFinished && (
+                <p className="evi-privacy-note">Phiên cũ đã ngừng nhận câu trả lời. Bạn có thể hoàn tất để xem tổng kết hoặc quay lại để bắt đầu buổi mới.</p>
               )}
-
-              {!isFinished && (
+              {!archived && !isFinished && (
                 <>
                 <PracticeAnswer card={activeCard} caps={caps} voice={voice} handsFree={handsFree}
                     live={live} liveEnabled={liveEnabled} setLiveMode={setLiveMode}
@@ -499,22 +476,12 @@ export function PracticeRoom({
                         className="btn-next"
                         disabled={sessionBusy || actionBusy || !answerDraft.trim()}
                       >
-                        {sessionBusy ? "Evi đang đánh giá…" : "Gửi câu trả lời →"}
+                        {sessionBusy ? "Evi đang xử lý…" : "Gửi câu trả lời →"}
                       </button>
                     </div>
                   </form>
                 </PracticeAnswer>
                 <div className="practice-tools">
-                    {isGuided && (
-                      <button
-                        type="button"
-                        className="btn-ghost btn-xs"
-                        disabled={recording || sessionBusy || actionBusy}
-                        onClick={() => runAction("HINT", {}, "Đang xin gợi ý từ mã nguồn…")}
-                      >
-                        Xin gợi ý
-                      </button>
-                    )}
                     <button
                       type="button"
                       className="btn-ghost btn-xs"
@@ -559,98 +526,9 @@ export function PracticeRoom({
 
 
 
-          {isGuided && (session?.latestReview || session?.latestFeedback) ? (
-            <details className="panel evi-feedback-card evi-review-disclosure" open>
-              <summary className="evi-review-summary">
-                <strong>Nhận xét câu vừa trả lời</strong>
-                {session.latestReview?.answered_skill_name || session.latestFeedback?.answered_skill_name ? (
-                  <span className="evi-muted">
-                    {" "}
-                    · {session.latestReview?.answered_skill_name || session.latestFeedback?.answered_skill_name}
-                  </span>
-                ) : null}
-              </summary>
-              {session.latestReview?.reviewStatus === "UNAVAILABLE" ||
-              session.latestFeedback?.status === "UNAVAILABLE" ? (
-                <div className="evi-alert evi-alert--warn" role="status">
-                  {(session.latestReview?.answered_question || session.latestFeedback?.answered_question) && (
-                    <p className="evi-card-purpose">
-                      {session.latestReview?.answered_question || session.latestFeedback?.answered_question}
-                    </p>
-                  )}
-                  <strong>Chưa nhận xét được lượt này</strong>
-                  <p>
-                    {session.latestReview?.message ||
-                      session.latestFeedback?.practice_tip ||
-                      "Hệ thống tạm gián đoạn khi tạo nhận xét. Bạn có thể thử lại hoặc tiếp tục câu tiếp theo."}
-                  </p>
-                </div>
-              ) : Array.isArray(session.latestReview?.concepts) && session.latestReview.concepts.length > 0 ? (
-                <div className="evi-concept-list">
-                  {session.latestReview.concepts.map((concept) => (
-                    <ConceptReview
-                      key={concept.conceptId}
-                      concept={{
-                        ...concept,
-                        question: session.latestReview.answered_question,
-                      }}
-                      onSelectSource={(sk) => {
-                        setExtraSourceKey(sk);
-                        setMobilePane("source");
-                      }}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <>
-                  {session.latestFeedback?.answered_question && (
-                    <p className="evi-card-purpose">{session.latestFeedback.answered_question}</p>
-                  )}
-                  <div className="evi-feedback-cols">
-                    {clearPoints.length > 0 && (
-                      <div>
-                        <strong>Đã giải thích rõ:</strong>
-                        <ul>{clearPoints.map((pt, i) => <li key={i}>{pt}</li>)}</ul>
-                      </div>
-                    )}
-                    {codeVerified.length > 0 && (
-                      <div>
-                        <strong>Mã nguồn xác nhận:</strong>
-                        <ul>{codeVerified.map((pt, i) => <li key={i}>{pt}</li>)}</ul>
-                      </div>
-                    )}
-                    {(gaps.length > 0 || tip) && (
-                      <div>
-                        <strong>Gợi ý bổ sung:</strong>
-                        {gaps.length > 0 && <ul>{gaps.map((pt, i) => <li key={i}>{pt}</li>)}</ul>}
-                        {tip && <p>{tip}</p>}
-                      </div>
-                    )}
-                  </div>
-                  {Array.isArray(session.latestFeedback?.source_keys) &&
-                    session.latestFeedback.source_keys.length > 0 && (
-                      <div className="evi-tool-sources">
-                        {session.latestFeedback.source_keys.map((sk) => (
-                          <button
-                            key={sk}
-                            type="button"
-                            className="evi-source-chip"
-                            onClick={() => {
-                              setExtraSourceKey(sk);
-                              setMobilePane("source");
-                            }}
-                          >
-                            {sk}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                </>
-              )}
-            </details>
-          ) : !isGuided && !isFinished ? (
+          {!archived && !isFinished ? (
             <p className="evi-privacy-note">
-              Chế độ <strong>Thi thử</strong>: Nhận xét từng lượt được ẩn trong lúc trả lời và sẽ tổng hợp đầy đủ khi bạn kết thúc buổi luyện tập.
+              Evi sẽ nhận xét khi bạn <strong>kết thúc buổi phỏng vấn</strong>.
             </p>
           ) : null}
         </div>

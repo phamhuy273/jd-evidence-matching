@@ -22,7 +22,42 @@ export function audioRoom({ url, session, card, event, fail }) {
   }
   const rms = a => Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length);
 
+  let localReply, localTimeout, finishAfterSpeech;
+  function stopLocal() {
+    if (!localReply) return;
+    localReply=null;
+    clearTimeout(localTimeout);
+    window.speechSynthesis.cancel();
+  }
+  function speakCheckedCaption(msg) {
+    const synth=window.speechSynthesis;
+    if(!msg.text || !synth || !window.SpeechSynthesisUtterance || synth.speaking || synth.pending) return false;
+    const lang=msg.lang?.startsWith("en")?"en":"vi";
+    const voice=synth.getVoices().find(v=>v.localService && v.lang.toLowerCase().split("-")[0]===lang);
+    if(!voice) return false;
+    const utterance=new SpeechSynthesisUtterance(msg.text);
+    utterance.voice=voice;
+    utterance.lang=voice.lang;
+    localReply=utterance;
+    const done=()=>{
+      if(localReply!==utterance) return;
+      localReply=null;
+      clearTimeout(localTimeout);
+      if (finishAfterSpeech) {
+        const finish=finishAfterSpeech;
+        finishAfterSpeech=undefined;
+        finish();
+      } else if(!stopped && !finishing) event({type:"listening"});
+    };
+    utterance.onend=done;
+    utterance.onerror=()=>{done();if(!stopped) event(msg);};
+    localTimeout=setTimeout(()=>{done();synth.cancel();},12000);
+    event({type:"speaking"});
+    try { synth.speak(utterance); return true; }
+    catch { done(); return false; }
+  }
   function clear() {
+    stopLocal();
     for (const src of playing) { src.onended=null; src.stop(); src.disconnect(); }
     playing.clear();
     next=0;
@@ -104,7 +139,7 @@ export function audioRoom({ url, session, card, event, fail }) {
     speechEnd();
   }
   function capture(buffer) {
-    if (!ready || stopped || finishing || muted || socket.readyState!==1) return;
+    if (!ready || stopped || finishing || muted || localReply || socket.readyState!==1) return;
     if (push ? !held : waitForReply) return;
     if (socket.bufferedAmount>64000) return abort("Mạng chậm. Hãy kết nối lại.");
     const level=rms(new Int16Array(buffer))/32768;
@@ -146,6 +181,11 @@ export function audioRoom({ url, session, card, event, fail }) {
           clearTimeout(timer);
           timer=setTimeout(()=>abort("Hết thời gian kết nối lại Evi."),30000);
         }
+        if(msg.type==="captionOnly") {
+          resetTurnTimers(); talking=false; gate.reset();
+          if(speakCheckedCaption(msg)) return;
+          event({type:"listening"});
+        }
         if(msg.type==="speechStart") return speechStart();
         if(msg.type==="speechEnd") return speechEnd();
         if(msg.type==="tool" && !replyTimer) msg.background=true;
@@ -154,7 +194,9 @@ export function audioRoom({ url, session, card, event, fail }) {
         if(msg.type==="finished") {
           resetTurnTimers();
           finishing=true; release(); clearTimeout(finishTimer);
-          finishTimer=setTimeout(()=>{close();event(msg);},Math.max(0,(next-ctx.currentTime)*1000+80));
+          const finish=()=>{if(!stopped){close();event(msg);}};
+          if (localReply) finishAfterSpeech=finish;
+          else finishTimer=setTimeout(finish,Math.max(0,(next-ctx.currentTime)*1000+80));
           return;
         }
         event(msg);
@@ -173,6 +215,7 @@ export function audioRoom({ url, session, card, event, fail }) {
     push(value){ pauseAudio(); push=value; held=false; waitForReply=false; },
     hold(value){
       if (!push || value===held || !ready || finishing || muted) return;
+      if(value) stopLocal();
       held=value;
       if(!value) pauseAudio();
     },

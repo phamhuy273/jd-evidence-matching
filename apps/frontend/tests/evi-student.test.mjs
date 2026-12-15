@@ -24,7 +24,7 @@ after(async () => {
   await server?.close();
 });
 
-test("E5-U1: PracticeSetup renders GUIDED/MOCK modes and requires confirmation on partial repos", () => {
+test("E5-U1: PracticeSetup renders only mock interviews and requires confirmation on partial repos", () => {
   const html = renderToStaticMarkup(
     createElement(PracticeSetup, {
       application: {
@@ -41,19 +41,19 @@ test("E5-U1: PracticeSetup renders GUIDED/MOCK modes and requires confirmation o
     })
   );
 
-  assert.match(html, /Có hướng dẫn/);
-  assert.match(html, /Thi thử/);
+  assert.doesNotMatch(html, /Có hướng dẫn/);
+  assert.match(html, /Phỏng vấn thử/);
   assert.match(html, /Kho sẵn sàng:.*1\/2/);
   assert.match(html, /Tôi xác nhận bắt đầu luyện tập/);
   assert.match(html, /disabled=""/);
 });
 
-test("E5-U2: PracticeRoom shows one active question, GUIDED 3-part feedback, hides MOCK feedback, and never leaks HR fields", () => {
+test("E5-U2: PracticeRoom shows one active question, hides all intermediate feedback, and never leaks HR fields", () => {
   const baseSession = {
     sessionId: "sv-sess-1",
     applicationId: "app-1",
     status: "ACTIVE",
-    practiceMode: "GUIDED",
+    practiceMode: "MOCK",
     durationMinutes: 10,
     language: "vi",
     version: 2,
@@ -104,9 +104,9 @@ test("E5-U2: PracticeRoom shows one active question, GUIDED 3-part feedback, hid
 
   assert.match(guidedHtml, /ACTIVE_QUESTION_ONLY_THIS_ONE/);
   assert.doesNotMatch(guidedHtml, /OLD_CARD_SHOULD_NOT_RENDER/);
-  assert.match(guidedHtml, /Đã giải thích rõ/);
-  assert.match(guidedHtml, /Mã nguồn xác nhận/);
-  assert.match(guidedHtml, /Gợi ý bổ sung/);
+  assert.doesNotMatch(guidedHtml, /Đã giải thích rõ/);
+  assert.doesNotMatch(guidedHtml, /Mã nguồn xác nhận/);
+  assert.doesNotMatch(guidedHtml, /Gợi ý bổ sung/);
   assert.doesNotMatch(guidedHtml, /LEAK_HR_NOTE/);
   assert.doesNotMatch(guidedHtml, /LEAK_LISTEN/);
   assert.doesNotMatch(guidedHtml, /LEAK_FOLLOWUP/);
@@ -123,7 +123,7 @@ test("E5-U2: PracticeRoom shows one active question, GUIDED 3-part feedback, hid
   );
 
   assert.doesNotMatch(mockHtml, /Đã giải thích rõ/);
-  assert.match(mockHtml, /Chế độ.*Thi thử/);
+  assert.match(mockHtml, /kết thúc buổi phỏng vấn/);
 });
 
 test("E5-U3: PracticeSummary renders headline, skill items, and restart/delete controls", () => {
@@ -166,7 +166,7 @@ test("E5-U4: Student practice modules contain zero /enterprise/ endpoints or emp
   }
 });
 
-test("E83-U1 & E84-U1: PracticeRoom renders server activeCardId, scoped hints, answered label, and unavailable feedback", () => {
+test("E83-U1 & E84-U1: PracticeRoom renders server activeCardId, without stale hints or feedback", () => {
   const html = renderToStaticMarkup(
     createElement(PracticeRoom, {
       applicationId: "app-1",
@@ -174,7 +174,7 @@ test("E83-U1 & E84-U1: PracticeRoom renders server activeCardId, scoped hints, a
         sessionId: "sv-e83",
         applicationId: "app-1",
         status: "ACTIVE",
-        practiceMode: "GUIDED",
+        practiceMode: "MOCK",
         durationMinutes: 10,
         language: "vi",
         version: 4,
@@ -205,9 +205,9 @@ test("E83-U1 & E84-U1: PracticeRoom renders server activeCardId, scoped hints, a
   assert.match(html, /Q2_SERVER_ACTIVE/);
   assert.doesNotMatch(html, /Q3_FUTURE_UNANSWERED/);
   assert.doesNotMatch(html, /STALE_HINT_FROM_CARD_1/);
-  assert.match(html, /Nhận xét câu vừa trả lời/);
-  assert.match(html, /Q1_DONE/);
-  assert.match(html, /Chưa nhận xét được lượt này/);
+  assert.doesNotMatch(html, /Nhận xét câu vừa trả lời/);
+  assert.doesNotMatch(html, /Q1_DONE/);
+  assert.doesNotMatch(html, /Chưa nhận xét được lượt này/);
 });
 
 test("E86-U1: PracticeSetup explains qualitative concept review without numeric scores and supports skill retry", () => {
@@ -225,7 +225,7 @@ test("E86-U1: PracticeSetup explains qualitative concept review without numeric 
   assert.match(html, /Ý nghĩa defaultValue/);
 });
 
-test("E86-U2 & E86-U3: PracticeRoom renders ConceptReview in GUIDED, hides hint in MOCK, and PracticeSummary groups concepts", () => {
+test("E86-U2 & E86-U3: PracticeRoom archives GUIDED rooms, hides hint in MOCK, and PracticeSummary groups concepts", () => {
   const guidedRoom = renderToStaticMarkup(
     createElement(PracticeRoom, {
       applicationId: "app-1",
@@ -268,11 +268,12 @@ test("E86-U2 & E86-U3: PracticeRoom renders ConceptReview in GUIDED, hides hint 
       onDeleted: () => {},
     })
   );
-  assert.match(guidedRoom, /Nhận xét câu vừa trả lời/);
-  assert.match(guidedRoom, /Ý nghĩa defaultValue/);
-  assert.match(guidedRoom, /Cần hiểu thêm/);
-  assert.match(guidedRoom, /Đoán đúng World/);
-  assert.match(guidedRoom, /Xin gợi ý/);
+  assert.doesNotMatch(guidedRoom, /Nhận xét câu vừa trả lời/);
+  assert.doesNotMatch(guidedRoom, /Ý nghĩa defaultValue/);
+  assert.doesNotMatch(guidedRoom, /Cần hiểu thêm/);
+  assert.doesNotMatch(guidedRoom, /Đoán đúng World/);
+  assert.doesNotMatch(guidedRoom, /Xin gợi ý|Gửi câu trả lời/);
+  assert.match(guidedRoom, /Phiên cũ đã ngừng/);
 
   const mockRoom = renderToStaticMarkup(
     createElement(PracticeRoom, {
@@ -337,7 +338,7 @@ test("E86-U2 & E86-U3: PracticeRoom renders ConceptReview in GUIDED, hides hint 
 
 test("Practice answers share one question and speaker across text and voice tabs", () => {
   const initialSession = {
-    sessionId: "voice-tabs", status: "ACTIVE", practiceMode: "GUIDED",
+    sessionId: "voice-tabs", status: "ACTIVE", practiceMode: "MOCK",
     cards: [{ id: "q1", question: "Câu duy nhất?", skillName: "Java", minutes: 3 }],
   };
   function render(voiceEnabled) {

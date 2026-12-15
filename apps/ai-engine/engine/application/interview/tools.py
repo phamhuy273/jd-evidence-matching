@@ -1,5 +1,6 @@
 """Read-only Evi source inspection tools pinned to verified session repository SHAs."""
 
+from functools import partial
 import json
 import time
 from typing import Any
@@ -11,7 +12,7 @@ from engine.application.evidence.evidence_scope import (
     required_tags,
     retrievable_skill_name,
 )
-from engine.application.evidence.evidence_selection import preferred_stack
+from engine.application.evidence.evidence_selection import preferred_stack, select_evidence
 from engine.application.evidence.scoring import ApprovedSkill, scorable_skills
 from engine.application.interview.contracts import SessionScope, ToolResult, VerifiedSource
 from engine.application.interview.grounding import (
@@ -27,6 +28,7 @@ from engine.application.interview.grounding import (
     is_valid_symbol_name,
     sanitize_snippet,
 )
+from .practice_pool import practice_pool
 from engine.infrastructure import interview_store, postgres
 from engine.infrastructure.ollama import embed
 
@@ -190,7 +192,11 @@ def read_evidence(
                 skill_entry.get("alternativeGroup"),
             )
         vector = (embed_fn or embed)([skill_query(target_skill.name, target_skill.category, target_skill.context)])[0]
-        detail = retrieve_skill_evidence(cur, target_skill, all_skills, scope.snapshot_repos, vector)
+        detail = retrieve_skill_evidence(
+            cur, target_skill, all_skills, scope.snapshot_repos, vector,
+            ranked_candidates_fn=partial(postgres.ranked_source_candidates, per_profile=20),
+            select_evidence_fn=partial(select_evidence, direct_limit=20),
+        )
         raw_hits = list(detail.get("evidence") or [])
         evidence_level = detail.get("evidence_level") or "none"
     else:
@@ -201,6 +207,8 @@ def read_evidence(
             elapsed_ms=_elapsed_ms(started),
         )
 
+    if scope.mode == "STUDENT" and evidence_indices is None and evidence_level == "intent_match":
+        raw_hits = practice_pool(cur, scope, raw_name, raw_hits)
     if evidence_indices is not None:
         filtered_hits = []
         seen_idx: set[int] = set()

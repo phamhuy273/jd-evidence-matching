@@ -33,6 +33,12 @@ export function Evi3DStage({
           ...latest.current,
           signal: abort.signal,
           modelUrl,
+          onFallback: () => {
+            if (active) {
+              setRenderMode("fallback");
+              setSourceKind("webp");
+            }
+          },
           onReady: (src) => {
             if (!active) return;
             setSourceKind(src || "procedural");

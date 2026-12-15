@@ -18,7 +18,7 @@ const phases = {
 };
 
 export function MockInterview({ session, card, voice, live, busy, offline, error,
-  clock, overtime, onAnswer, onFinish, onManual }) {
+  clock, overtime, onStart, onAnswer, onFinish, onManual }) {
   const [phase, setPhase] = useState("consent");
   const [accepted, setAccepted] = useState(false);
   const [started, setStarted] = useState(false);
@@ -62,6 +62,7 @@ export function MockInterview({ session, card, voice, live, busy, offline, error
     const ok = voice.micConsented || await voice.grantConsent();
     if (id !== generation.current) return;
     if (!ok) { setPhase("consent"); return; }
+    onStart();
     setStarted(true);
     const local = window.speechSynthesis?.getVoices().find(v => v.localService && /^vi(-|$)/i.test(v.lang));
     if (local && session.status === "READY") {
@@ -205,11 +206,11 @@ export function MockInterview({ session, card, voice, live, busy, offline, error
             {voice.voiceState === "LISTENING" && <button className="primary" onClick={live.finish}>Nói xong</button>}
             <button onClick={() => pause()}>{phase === "review" && draft ? "Dừng để sửa" : "Tạm dừng"}</button>
           </>}
-          {!!card.sourceKeys?.length && <button aria-expanded={source} onClick={() => setSource(!source)}>{source ? "Ẩn mã nguồn" : "Mã nguồn"}</button>}
+          <button type="button" aria-expanded={source} onClick={() => setSource(!source)}>{source ? "Ẩn mã nguồn" : "Mã nguồn"}</button>
         </div>
       </>}
       {(issue || voice.voiceError || error) && <p role="alert">{issue || voice.voiceError || error}</p>}
-      {source && <EvidenceViewer sessionId={session.sessionId} sourceKeys={card.sourceKeys} fetchSource={getStudentSource}/>}
+      {source && <EvidenceViewer sessionId={session.sessionId} sourceKeys={Array.from(new Set([...(card.sourceKeys || []), ...(session?.cards || []).flatMap(c => c?.sourceKeys || [])].filter(Boolean)))} preferredSourceKey={card.sourceKeys?.[0] || null} fetchSource={getStudentSource} emptyText="Phiên này chưa có đoạn mã nguồn nào được lập chỉ mục để hiển thị."/>}
     </main>
     <footer>
       {voice.micConsented && <button onClick={() => { pause(); setStarted(false); setAccepted(false); voice.revokeConsent(); setPhase("consent"); }}>Thu hồi quyền micro</button>}

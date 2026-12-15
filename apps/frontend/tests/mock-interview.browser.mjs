@@ -30,12 +30,24 @@ try {
       wav.writeUInt16LE(16,34); wav.write("data",36); wav.writeUInt32LE(8000,40);
       return route.fulfill({body:wav,contentType:"audio/wav"});
     }
+    if (url.includes("/sources/")) {
+      const key = decodeURIComponent(url.split("/sources/").pop());
+      data = {
+        sourceKey: key,
+        filePath: key === "src-3" ? "src/AiEngineClient.java" : "src/EnterpriseController.java",
+        lineStart: 10,
+        lineEnd: 16,
+        origin: "INITIAL_HIT",
+        commitSha: "abcdef1234567890",
+        snippet: key === "src-3" ? "public Mono<JsonNode> enterpriseRequest() { return null; }" : "public JsonNode evaluate() { return null; }",
+      };
+    }
     if (url.endsWith("/turns")) {
       answers.push(route.request().postDataJSON());
       pending = true;
     }
     if (url.includes("/practice-sessions/s?")) {
-      data = {sessionId:"s",status:"ACTIVE",practiceMode:"MOCK",version:n,
+      data = {sessionId:"s",durationMinutes:15,createdAt:new Date(Date.now()-90000).toISOString(),status:"ACTIVE",practiceMode:"MOCK",version:n,
         activeTurn:pending ? {status:"RUNNING"} : null,
         cards:[{id:"q"+n,question:"Câu hỏi "+n,skillName:"Java"}]};
       if (pending) { pending=false; n++; }
@@ -56,7 +68,7 @@ try {
   await page.routeWebSocket("**/live",ws=>ws.onMessage(m=>{
     if(typeof m==="string") events.push(m);
     if(m==="auto:ticket"){
-      ws.send(JSON.stringify({type:"ready",value:"warm"}));
+      ws.send(JSON.stringify({type:"ready",value:"warm",refs:[],allRefs:["src-1","src-3"]}));
       ws.send(JSON.stringify({type:"caption",role:"evi",text:"Chào bạn"}));
       ws.send(Buffer.alloc(96000));
     }
@@ -67,7 +79,10 @@ try {
         ws.send(JSON.stringify({type:"interrupt"}));
         ws.send(JSON.stringify({type:"caption",role:"student",text:"Java Spring"}));
       }
-      if(!noisy && frames===75) ws.send(JSON.stringify({type:"speechEnd"}));
+      if(!noisy && frames===75) {
+        ws.send(JSON.stringify({type:"speechEnd"}));
+        ws.send(JSON.stringify({type:"phase",value:"deep",refs:["src-3"]}));
+      }
     }
     if(m==="finish") ws.send(JSON.stringify({type:"finished"}));
   }));
@@ -98,9 +113,17 @@ try {
   assert.ok(await start.isDisabled());
   assert.equal(await page.evaluate(()=>streams.length),0);
   await page.getByRole("checkbox").first().check();
+  const timer=page.locator(".mock-room time");
+  await page.waitForTimeout(1250);
+  assert.equal(await timer.textContent(),"Còn 15:00");
   await start.click();
+  await page.getByText(/^Còn 14:5\d$/).waitFor();
   if(native){
     await page.getByText("Java Spring").waitFor();
+    const codeBtn = page.getByRole("button",{name:"Mã nguồn",exact:true});
+    assert.ok(await codeBtn.isEnabled(), "Mã nguồn button must stay enabled in warm phase");
+    await codeBtn.click();
+    await page.locator(".ev-toolbar-file", { hasText: "EnterpriseController.java" }).waitFor();
     if(noisy){
       await page.getByText(/Đã gửi câu trả lời sau 60/).waitFor();
       await page.getByText(/Evi phản hồi chậm/).waitFor();
@@ -108,6 +131,7 @@ try {
       assert.deepEqual(events,["auto:ticket","pauseAudio"]);
     } else {
       await page.getByText("Evi đang suy nghĩ…").waitFor();
+      await page.locator(".ev-toolbar-file", { hasText: "AiEngineClient.java" }).waitFor();
       assert.deepEqual(events,["auto:ticket"]);
       assert.ok(frames>=75);
     }

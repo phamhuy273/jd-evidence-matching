@@ -8,6 +8,9 @@ CREATE TABLE IF NOT EXISTS evi_dialogue (
   role text NOT NULL CHECK(role IN ('student','evi','tool','interrupt')),
   body text NOT NULL, created_at timestamptz DEFAULT now()
 );
+ALTER TABLE interview_sessions ADD COLUMN IF NOT EXISTS native_started_at timestamptz;
+ALTER TABLE interview_cards ADD COLUMN IF NOT EXISTS practice_keys text[] NOT NULL DEFAULT '{}';
+ALTER TABLE evi_dialogue ADD COLUMN IF NOT EXISTS turn_meta jsonb;
 CREATE INDEX IF NOT EXISTS evi_dialogue_session ON evi_dialogue(session_id,id);
 CREATE TABLE IF NOT EXISTS interview_memory (
   session_id uuid REFERENCES interview_sessions ON DELETE CASCADE,

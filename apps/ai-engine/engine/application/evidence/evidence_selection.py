@@ -32,7 +32,7 @@ def _source_link(url, sha, path, start, end):
                 source_url=f"{url}/blob/{sha}/{quote(path)}#L{start}-L{end}")
 
 
-def select_evidence(name, intent, candidates, sources, min_similarity, *, context=""):
+def select_evidence(name, intent, candidates, sources, min_similarity, *, context="", direct_limit=5):
     strong = [row for row in candidates if row.similarity >= min_similarity]
     ranked = []
     for row in strong or candidates:
@@ -79,7 +79,7 @@ def select_evidence(name, intent, candidates, sources, min_similarity, *, contex
         hits.append(hit)
         roles.add(role)
         seen.add(row.code)
-        if not strong or len(hits) >= (5 if direct_action else 2):
+        if not strong or len(hits) >= (direct_limit if direct_action else 2):
             break
     level = "intent_match" if direct_action else "technology_only" if hits else "none"
     return hits, level

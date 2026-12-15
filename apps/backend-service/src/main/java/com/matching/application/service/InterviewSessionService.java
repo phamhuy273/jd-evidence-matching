@@ -61,10 +61,9 @@ public class InterviewSessionService {
     private static final String EXPECTED_ASSESSMENT_VERSION = "enterprise-evidence-v10.3";
     private static final Set<Integer> ALLOWED_DURATIONS = Set.of(5, 10, 15);
     private static final Set<String> ALLOWED_LANGUAGES = Set.of("vi", "en");
-    private static final Set<String> ALLOWED_PRACTICE_MODES = Set.of("GUIDED", "MOCK");
     private static final Set<String> ALLOWED_CONSENT_SCOPES = Set.of("MIC_TRANSCRIPTION", "TTS_PLAYBACK", "NOTE_STORAGE");
     private static final Set<String> EMPLOYER_TURN_ACTIONS = Set.of("FOLLOW_UP", "SKIP", "SWITCH_SKILL", "CLARIFY");
-    private static final Set<String> STUDENT_TURN_ACTIONS = Set.of("ANSWER", "HINT", "SKIP", "SWITCH_SKILL", "CLARIFY");
+    private static final Set<String> STUDENT_TURN_ACTIONS = Set.of("ANSWER", "SKIP", "SWITCH_SKILL", "CLARIFY");
     private static final Set<String> INTERACTIVE_STATUSES = Set.of("READY", "ACTIVE", "PARTIAL");
 
     private final InterviewAccessService access;
@@ -362,10 +361,10 @@ public class InterviewSessionService {
         }
         String action = req.action().strip().toUpperCase();
         if (!STUDENT_TURN_ACTIONS.contains(action)) {
-            throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Hành động sinh viên chỉ hỗ trợ ANSWER, HINT, SKIP, SWITCH_SKILL hoặc CLARIFY.");
+            throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Hành động sinh viên chỉ hỗ trợ ANSWER, SKIP, SWITCH_SKILL hoặc CLARIFY.");
         }
-        if ("MOCK".equalsIgnoreCase(header.practiceMode()) && "HINT".equals(action)) {
-            throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Chế độ thi thử không hỗ trợ gợi ý.");
+        if (!"MOCK".equals(header.practiceMode())) {
+            throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Phiên cũ đã ngừng nhận câu trả lời. Hãy tạo buổi phỏng vấn thử mới.");
         }
         String inputMode = normalizeInputMode(req.inputMode());
         String answer = req.answer() == null ? "" : req.answer().strip();
@@ -1051,11 +1050,10 @@ public class InterviewSessionService {
     }
 
     private static String normalizePracticeMode(String value) {
-        String mode = (value == null || value.isBlank()) ? "GUIDED" : value.strip().toUpperCase();
-        if (!ALLOWED_PRACTICE_MODES.contains(mode)) {
-            throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Chế độ luyện tập chỉ nhận GUIDED hoặc MOCK.");
+        if (value != null && !value.isBlank() && !"MOCK".equalsIgnoreCase(value.strip())) {
+            throw new AppException(ErrorCode.INVALID_INPUT_DATA, "Chỉ hỗ trợ phỏng vấn thử và nhận xét cuối buổi. Hãy tải lại trang.");
         }
-        return mode;
+        return "MOCK";
     }
 
     private List<String> decodeStringList(String rawJson) {

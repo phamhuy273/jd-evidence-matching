@@ -58,6 +58,11 @@
   background: radial-gradient(circle at 50% 35%, rgb(56 189 248 / 18%), var(--surface-blue) 70%);
 }
 
+.evi-avatar-frame > .evi-3d-wrap {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .evi-3d-wrap {
   display: grid;
   justify-items: center;

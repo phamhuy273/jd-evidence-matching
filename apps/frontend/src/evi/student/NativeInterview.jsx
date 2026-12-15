@@ -17,12 +17,35 @@ const icons={
   pause:"M6 5h4v14H6z M14 5h4v14h-4z",
   end:"M3 16h18 M4 16v-4c0-6 16-6 16 0v4 M9 16v-4h6v4"
 };
+function joinCaption(existing, chunk) {
+  if (!existing) return chunk || "";
+  if (!chunk) return existing;
+  const prev = existing[existing.length - 1];
+  const nxt = chunk[0];
+  if (/\s/.test(prev) || /\s/.test(nxt)) return existing + chunk;
+  const needSpace =
+    (/[?!,;…]/.test(prev) && !/[.,?!:;…)\]'\"”’]/.test(nxt)) ||
+    (prev === "." && /^\p{Lu}/u.test(nxt)) ||
+    (prev === ":" && /^\p{L}/u.test(nxt)) ||
+    (/[)\]"”’]/.test(prev) && /^[\p{L}\p{N}(]/u.test(nxt));
+  return needSpace ? `${existing} ${chunk}` : existing + chunk;
+}
+
+function collectSessionRefs(session, card) {
+  const ordered = [
+    ...(card?.sourceKeys || []),
+    ...(card?.practiceKeys || []),
+    ...(session?.cards || []).flatMap(c => [...(c?.sourceKeys || []), ...(c?.practiceKeys || [])]),
+  ];
+  return Array.from(new Set(ordered.filter(Boolean)));
+}
+
 function VoiceIcon({name}){
   return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]}/></svg>;
 }
 
-export function NativeInterview({url,session,card,voice,busy,offline,clock,error,onFinish,onManual}){
+export function NativeInterview({url,session,card,voice,busy,offline,clock,error,onStart,onFinish,onManual}){
   const room=useRef(null);
   const epoch=useRef(0);
   const latest=useRef(onFinish);
@@ -36,8 +59,13 @@ export function NativeInterview({url,session,card,voice,busy,offline,clock,error
   const [muted,setMuted]=useState(false);
   const [problem,setProblem]=useState("");
   const [notice,setNotice]=useState("");
-  const [refs,setRefs]=useState(card.sourceKeys||[]);
+  const [activeRefs,setActiveRefs]=useState(()=>Array.from(new Set((card?.sourceKeys||[]).filter(Boolean))));
+  const [allRefs,setAllRefs]=useState(()=>collectSessionRefs(session,card));
   const [source,setSource]=useState(false);
+  useEffect(()=>{
+    const next=collectSessionRefs(session,card);
+    if(next.length) setAllRefs(prev=>Array.from(new Set([...prev,...next])));
+  },[session,card]);
   const [ready,setReady]=useState(false);
   const stopped=["idle","paused"].includes(state);
   const locked=busy || offline || state==="ending";
@@ -75,15 +103,40 @@ export function NativeInterview({url,session,card,voice,busy,offline,clock,error
         event:msg=>{
           if(id!==epoch.current) return;
           switch(msg.type){
-            case "ready":setReady(true);setPhase(msg.value);setState("listening");break;
-            case "phase":setPhase(msg.value);break;
+            case "ready":
+              onStart(msg.elapsedMs);
+              setReady(true);
+              setPhase(msg.value);
+              if(msg.allRefs?.length) setAllRefs(prev=>Array.from(new Set([...msg.allRefs,...prev])));
+              if(msg.refs?.length){
+                setActiveRefs(msg.refs);
+                setAllRefs(prev=>Array.from(new Set([...msg.refs,...prev])));
+              }
+              setState("listening");
+              break;
+            case "phase":
+              setPhase(msg.value);
+              if(msg.refs?.length){
+                setActiveRefs(msg.refs);
+                setAllRefs(prev=>Array.from(new Set([...msg.refs,...prev])));
+              }
+              break;
             case "level":setLevel(msg.value);break;
             case "caption":setLines(prev=>{
               const last=prev.at(-1);
-              return last?.role===msg.role ? [...prev.slice(0,-1),{...last,text:last.text+msg.text}]
-                : [...prev.slice(-1),msg];
+              return last?.role===msg.role && !last.done
+                ? [...prev.slice(0,-1),{...last,text:joinCaption(last.text,msg.text)}]
+                : [...prev.slice(-1),{role:msg.role,text:msg.text,done:false}];
             });break;
-            case "tool":if(msg.refs.length) setRefs(msg.refs); if(!msg.background) setState("researching");break;
+            case "turn":setLines(prev=>prev.length?prev.map((l,i)=>i===prev.length-1?{...l,done:true}:l):prev);break;
+            case "tool":
+              if(msg.refs?.length){
+                setActiveRefs(msg.refs);
+                setAllRefs(prev=>Array.from(new Set([...msg.refs,...prev])));
+              }
+              if(!msg.background) setState("researching");
+              break;
+            case "captionOnly":setNotice("Lượt này Evi hiển thị bằng chữ. Bạn có thể trả lời bằng giọng nói.");break;
             case "speechLimit":
 
               setNotice("Đã gửi câu trả lời sau 60 giây. Đang chờ Evi phản hồi.");
@@ -105,6 +158,8 @@ export function NativeInterview({url,session,card,voice,busy,offline,clock,error
     } catch(e){stop();setProblem(e.message);}
   }
   const ending=state==="ending";
+  const viewerKeys=Array.from(new Set([...activeRefs,...allRefs].filter(Boolean)));
+  const focusRef=activeRefs[0]||viewerKeys[0]||null;
   const micLabel=push?"Giữ để nói":muted?"Bật micro":"Tắt micro";
   const holdEvents=push?{
     onPointerDown:e=>{e.currentTarget.setPointerCapture(e.pointerId);room.current?.hold(true);},
@@ -130,7 +185,7 @@ export function NativeInterview({url,session,card,voice,busy,offline,clock,error
           <i key={i} style={{height:4+(muted?0:level)*(36-Math.abs(i-9)*3)*(i%2 ? .65 : 1)}}/>)}</div>
         <div className="native-lines">{lines.map((l,i)=><p className="mock-transcript" key={i}><strong>{l.role==="student"?"Bạn":"Evi"} · </strong>{l.text}</p>)}</div>
         <div className="native-dock" role="group" aria-label="Điều khiển phỏng vấn">
-          <button disabled={!refs.length} aria-expanded={source} onClick={()=>setSource(!source)}>
+          <button type="button" aria-expanded={source} onClick={()=>setSource(!source)}>
             <VoiceIcon name="code"/>{source?"Ẩn mã":"Mã nguồn"}
           </button>
           <button className="native-mic" disabled={!ready||locked} data-muted={muted}
@@ -146,7 +201,7 @@ export function NativeInterview({url,session,card,voice,busy,offline,clock,error
         </div>
         {notice && <p role="status">{notice}</p>}
       </>}
-      {!ending && source && <EvidenceViewer sessionId={session.sessionId} sourceKeys={refs} fetchSource={getStudentSource}/>}
+      {!ending && source && <EvidenceViewer sessionId={session.sessionId} sourceKeys={viewerKeys} preferredSourceKey={focusRef} fetchSource={getStudentSource} emptyText="Phiên này chưa có đoạn mã nguồn nào được lập chỉ mục để hiển thị."/>}
       {(problem||error||voice.voiceError||offline) && <p role="alert">{offline?"Mất kết nối mạng":problem||error||voice.voiceError}</p>}
     </main>
     {!ending && <footer>

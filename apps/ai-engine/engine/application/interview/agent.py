@@ -264,9 +264,9 @@ def _build_prompt(
         "Định dạng trường JSON HR: điền listening_points (2-3 ý cần nghe ngắn) và follow_up_hint (hướng hỏi tiếp)."
         if scope.mode == "EMPLOYER"
         else (
-            "Định dạng trường JSON SV: KHÔNG trả listening_points hay follow_up_hint. "
+            "Ưu tiên giúp sinh viên giải thích luồng, tự kiểm tra kiến thức và luyện xử lý tình huống trên mã đã chọn. Định dạng trường JSON SV: KHÔNG trả listening_points hay follow_up_hint. "
             + ("Khi kind=ANSWER, trả thêm object feedback gồm clear_points, code_verified, gaps, practice_tip, source_keys (tách phần nói rõ khỏi phần code xác nhận). "
-               if scope.practice_mode == "GUIDED" else "Đang ở chế độ MOCK: chỉ đưa câu tiếp theo, đánh giá nội bộ qua concept_observations (KHÔNG gửi feedback). ")
+               if scope.practice_mode == "GUIDED" else "Đang ở chế độ MOCK: khi bỏ qua, chuyển chủ đề ngay. Khi lệch câu hỏi hoặc mâu thuẫn với đoạn mã, hỏi làm rõ trung lập tối đa một lần. Không giảng đáp án. Chỉ đưa câu tiếp theo, đánh giá nội bộ qua concept_observations (KHÔNG gửi feedback). ")
             + "Khi kind=HINT, trả object hint gồm hint_text và source_keys (không lộ nguyên đáp án)."
             + assess_note
         )
@@ -735,6 +735,9 @@ def run_turn(
     if scope.mode == "STUDENT" and getattr(scope, "practice_mode", "GUIDED") == "MOCK" and kind == "HINT":
         raise ValueError("Chế độ thi thử không hỗ trợ gợi ý.")
     selected = list(scope.selected_skill_keys) or [s["skillKey"] for s in scope.skills_snapshot]
+    if scope.mode == "STUDENT" and kind == "PREPARE" and len(selected)>1:
+        from .practice_pool import review_order
+        selected = review_order(cur, scope, selected)
     sources_map = _load_session_sources_map(cur, scope.session_id)
     existing_cards = _load_session_cards_summary(cur, scope.session_id)
     target_card_id = payload.get("cardId") or getattr(scope, "active_card_id", None)
@@ -926,6 +929,10 @@ def run_turn(
             question_fallback_used = True
             grounded_cards.extend(_fallback_cards(scope, missing, skill_evidence, sources_map, kind))
 
+    if scope.mode == "STUDENT" and scope.practice_mode == "MOCK" and kind in ("PREPARE", "SWITCH_SKILL"):
+        from .practice_quality import prepare_cards
+        prepare_cards(grounded_cards, skill_evidence, sources_map, scope.language == "en")
+
     review_obj = None
     followup = None
     # Legacy cards have no sealed rubric. Keep their original textual feedback
@@ -968,8 +975,8 @@ def run_turn(
             INSERT INTO interview_cards
                 (session_id, turn_id, skill_key, skill_name, question, purpose,
                  evidence_level, source_keys, limitations, minutes, display_order,
-                 parent_card_id, origin_turn_kind)
-            VALUES (%s::uuid, %s::uuid, %s, %s, %s, %s, %s, %s::text[], %s, %s, %s, %s::uuid, %s)
+                 parent_card_id, origin_turn_kind, practice_keys)
+            VALUES (%s::uuid, %s::uuid, %s, %s, %s, %s, %s, %s::text[], %s, %s, %s, %s::uuid, %s, %s::text[])
             RETURNING id
             """,
             (
@@ -986,6 +993,7 @@ def run_turn(
                 next_order + idx,
                 parent_card_id,
                 "CLARIFY" if followup and "followup" in followup else kind,
+                card.get("practice_keys", []),
             ),
         )
         cid = str(cur.fetchone()[0])

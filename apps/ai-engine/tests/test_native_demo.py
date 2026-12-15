@@ -107,7 +107,7 @@ class DemoTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(room.turns,1)
 
     def test_grounded_path(self):
-        from engine.application.interview.native import coaching, select_anchors
+        from engine.application.interview.native import coaching, instruction, join_transcript, select_anchors
         sources={k:dict(file=k+".java",line=1,sha="a",code=code) for k,code in [
             ("Boot","@SpringBootApplication"),("Orders","@GetMapping\nreturn orders;"),
             ("Catalog","return a < b;\n"*50)]}
@@ -120,19 +120,105 @@ class DemoTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("&lt;",code)
         self.assertLessEqual(len(code.splitlines()),25)
         self.assertTrue(code.startswith("<source_code>"))
+        # Req 1: After readiness confirmation -> 1-2 project warm-up questions before deep
         h=[("student","Tôi sẵn sàng.")]
-        self.assertIn("Orders.java",coaching("warm",h+[("evi","Giải thích hàm này"),("student","Ừm")]*3,skills))
-        self.assertEqual(coaching("gap",h+[("phase","gap"),("evi","Redis?"),("student","Không")],skills),"wrap")
-        self.assertIn("Catalog.java",coaching("warm",h,skills))
+        warm1=coaching("warm",h,skills)
+        self.assertTrue(warm1.startswith("warm "))
+        self.assertIn("bài toán",warm1)
+        # Brief answer -> max 1 clarifying warm-up follow-up
+        h_brief=h+[("evi","Dự án giải quyết bài toán gì?"),("student","Em làm hệ thống bán hàng bằng Java.")]
+        warm2=coaching("warm",h_brief,skills)
+        self.assertTrue(warm2.startswith("warm "))
+        self.assertIn("làm rõ",warm2)
+        # Second warm-up answer -> transitions straight to deep (max 2 warm-up Qs)
+        h_deep=h_brief+[("evi","Bạn trực tiếp phụ trách luồng nào?"),("student","Em làm phần tạo đơn hàng và tồn kho.")]
+        deep_cue=coaching("deep",h_deep,skills)
+        self.assertIn("Catalog.java",deep_cue)
+        self.assertIn("biến cục bộ",deep_cue)
+        # Detailed answer on warm-up 1 (>=14 words) -> straight to deep in 1 warm-up question
+        h_det=h+[("evi","Dự án giải quyết bài toán gì?"),
+                 ("student","Dự án giải quyết bài toán đặt lịch khám bệnh trực tuyến và em phụ trách toàn bộ phần backend quản lý lịch hẹn và xác thực người dùng.")]
+        self.assertIn("Catalog.java",coaching("deep",h_det,skills))
+        # Req 2: instruction emphasizes flow/design and forbids local var trivia
+        sys_prompt=instruction({"position":"BE","skills":skills},[],"vi")
+        self.assertIn("Controller/Service/Repository",sys_prompt)
+        self.assertIn("tên biến cục bộ",sys_prompt)
+        # Deep progression & skip into gap
+        self.assertIn("Orders.java",coaching("deep",h_det+[("evi","Giải thích hàm này"),("student","Ừm")]*3,skills))
+        self.assertTrue(coaching("gap",h_det+[("phase","gap"),("evi","Redis?"),("student","Không")],skills).startswith("wrap"))
         for cmd in ["Bỏ qua","Không","Không biết.","Tại sao?","Tiếp tục đi","Chuyển phần khác"]:
-            self.assertIn("Orders.java",coaching("warm",h+[("student",cmd)],skills))
-        h += [("evi","Bạn xử lý thế nào?"),("student","Đây là câu trả lời")] * 3
-        self.assertIn("Orders.java",coaching("deep",h,skills))
-        h.append(("student","Bỏ qua"))
-        self.assertTrue(coaching("deep",h,skills).startswith("gap Redis"))
-        self.assertEqual(coaching("gap",h+[("student","Không biết")],skills),"wrap")
+            self.assertIn("Orders.java",coaching("deep",h_det+[("student",cmd)],skills))
+        h_after_java=h_det + [("evi","Bạn xử lý thế nào?"),("student","Đây là câu trả lời")] * 3
+        self.assertIn("Orders.java",coaching("deep",h_after_java,skills))
+        # Req 4: Skipping all deep skills goes to gap before wrap (even if turn count reached wrap, unless time_expired)
+        h_skip_all=h_after_java+[("student","Không biết")]
+        self.assertTrue(coaching("deep",h_skip_all,skills).startswith("gap Redis"))
+        self.assertTrue(coaching("wrap",h_skip_all,skills,time_expired=False).startswith("gap Redis"))
+        self.assertTrue(coaching("wrap",h_skip_all,skills,time_expired=True).startswith("wrap"))
+        self.assertTrue(coaching("gap",h_skip_all+[("student","Không biết")],skills).startswith("wrap"))
+        # Req 4 fallback when all JD skills are already in deep: still asks 1 gap open-design question before wrap
+        only_deep_skills=[skills[0]]
+        h_only_deep=h_det+[("student","Không biết")]
+        self.assertTrue(coaching("deep",h_only_deep,only_deep_skills).startswith("gap Java"))
+        self.assertTrue(coaching("gap",h_only_deep+[("student","Không biết")],only_deep_skills).startswith("wrap"))
+        # Req 3: caption joining avoids glued words while preserving filenames/decimals
+        self.assertEqual(join_transcript("Bạn xử lý như thế nào?","Trong phần tiếp theo"),
+                         "Bạn xử lý như thế nào? Trong phần tiếp theo")
+        self.assertEqual(join_transcript("Cảm ơn câu trả lời của bạn.","Buổi phỏng vấn kết thúc."),
+                         "Cảm ơn câu trả lời của bạn. Buổi phỏng vấn kết thúc.")
+        self.assertEqual(join_transcript("AuthController.","java"),"AuthController.java")
+        self.assertEqual(join_transcript("Em dùng ","JWT"),"Em dùng JWT")
         self.assertFalse(Room.valid_answer("ừm ừm ừm ừm"))
         self.assertFalse(Room.valid_answer("bỏ qua phần khác đi"))
+
+    async def test_single_cue_per_turn_and_glued_caption_fix(self):
+        client, ws = AsyncMock(), AsyncMock()
+        room = Room(client, MagicMock(), ("s",))
+        room.automatic = True
+        room.limit = 600
+        room.info={"skills":[
+            {"name":"Java","evidence":"intent_match","refs":["s"],"anchors":{"s":{"file":"A.java"}}},
+            {"name":"Redis","evidence":"none","refs":[]},
+        ]}
+        # Pre-seed history right at the final gap question
+        room.history=[
+            ("student","Tôi sẵn sàng."),
+            ("phase","gap"),
+            ("evi","Thiết kế cache Redis thế nào?"),
+        ]
+        ws.recv.side_effect=[json.dumps(msg) for msg in [
+            {"voiceActivity":{"type":"ACTIVITY_START"}},
+            {"serverContent":{"inputTranscription":{"text":"Em chưa làm phần này, không biết ạ."}}},
+            {"voiceActivity":{"type":"ACTIVITY_END"}},
+            {"toolCall":{"functionCalls":[{"id":"c1","name":"get_interview_phase","args":{}}]}},
+            {"toolCall":{"functionCalls":[{"id":"c2","name":"get_interview_phase","args":{}}]}},
+            {"serverContent":{"outputTranscription":{"text":"Cảm ơn câu trả lời của bạn."}}},
+            {"serverContent":{"outputTranscription":{"text":"Buổi phỏng vấn kết thúc."},"turnComplete":True}},
+        ]]
+        await room.receive(ws)
+        tool_resps=[json.loads(c.args[0])["toolResponse"]["functionResponses"][0]["response"]["instruction"]
+                    for c in ws.send.await_args_list]
+        self.assertTrue(tool_resps[0].startswith("wrap"))
+        self.assertIn("Giữ nguyên",tool_resps[1])
+        captions=[c.args[0]["text"] for c in client.send_json.await_args_list
+                  if c.args[0]["type"]=="caption" and c.args[0]["role"]=="evi"]
+        self.assertEqual("".join(captions),"Cảm ơn câu trả lời của bạn. Buổi phỏng vấn kết thúc.")
+
+    async def test_manual_end_sends_single_turn_trigger(self):
+        client, ws = AsyncMock(), AsyncMock()
+        room = Room(client, MagicMock(), ("s",))
+        room.limit = 600
+        room.info={"skills":[{"name":"Java","evidence":"intent_match","refs":["s"],"anchors":{"s":{"file":"A.java"}}}]}
+        room.buffers["student"] = "Tôi sẵn sàng"
+        room.talking = True
+        client.receive.side_effect=[{"type":"websocket.receive","text":"end"},
+                                    {"type":"websocket.receive","text":"finish"}]
+        await room.accept_audio(ws)
+        payloads=[json.loads(c.args[0]) for c in ws.send.await_args_list]
+        self.assertEqual(len(payloads),2)
+        self.assertIn("clientContent",payloads[0])
+        self.assertFalse(payloads[0]["clientContent"]["turnComplete"])
+        self.assertIn("activityEnd",payloads[1]["realtimeInput"])
 
     async def test_empty_manual_end(self):
         client,ws=AsyncMock(),AsyncMock()

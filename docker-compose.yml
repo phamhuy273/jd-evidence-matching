@@ -113,6 +113,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-password_db_secret}@postgres-vector:5432/${POSTGRES_DB:-jd_matching_db}
       EVI_LIVE_API_KEY: ${EVI_LIVE_API_KEY:-}
+      GEMINI_API_KEY: ${EVI_LIVE_API_KEY:-}
       EVI_LIVE_ORIGINS: ${EVI_LIVE_ORIGINS:-http://localhost:8084,http://127.0.0.1:8084}
     ports: ["127.0.0.1:8012:8012"]
     depends_on:

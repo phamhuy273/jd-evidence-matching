@@ -26,7 +26,6 @@ export function PracticeSetup({
   const completedRepos = repos.filter((r) => r.status === "COMPLETED").length;
   const partialRepo = repos.length > 0 && completedRepos < repos.length;
 
-  const [practiceMode, setPracticeMode] = useState("GUIDED");
   const [durationMinutes, setDurationMinutes] = useState(10);
   const [language, setLanguage] = useState("vi");
   const [allowPartial, setAllowPartial] = useState(false);
@@ -60,7 +59,7 @@ export function PracticeSetup({
       const created = await createStudentPracticeSession(application.applicationId, {
         durationMinutes,
         language,
-        practiceMode,
+        practiceMode: "MOCK",
         skillKeys: focusSkillKey ? [focusSkillKey] : undefined,
         allowPartial: partialRepo ? allowPartial : false,
       });
@@ -86,7 +85,7 @@ export function PracticeSetup({
       <div className="evi-setup-grid">
         <form className="panel evi-setup-card" onSubmit={handleStart}>
           <header className="evi-setup-head">
-            <h2 id="evi-sv-setup-title">Luyện phỏng vấn với Evi</h2>
+            <h2 id="evi-sv-setup-title">Phỏng vấn thử với Evi</h2>
             <p className="evi-setup-sub">
               Vị trí: <strong>{application?.title || "Đơn ứng tuyển"}</strong>
               {application?.company ? ` · ${application.company}` : ""} · Kho sẵn sàng: <strong>{completedRepos}/{repos.length}</strong>
@@ -109,29 +108,10 @@ export function PracticeSetup({
             </div>
           )}
 
-          <div className="evi-field-group">
-            <span className="evi-field-label">Chế độ luyện tập</span>
-            <div className="evi-pill-group" role="radiogroup" aria-label="Chế độ luyện phỏng vấn">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={practiceMode === "GUIDED"}
-                className={"evi-choice-pill" + (practiceMode === "GUIDED" ? " is-active" : "")}
-                onClick={() => setPracticeMode("GUIDED")}
-              >
-                Có hướng dẫn (phản hồi từng lượt)
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={practiceMode === "MOCK"}
-                className={"evi-choice-pill" + (practiceMode === "MOCK" ? " is-active" : "")}
-                onClick={() => setPracticeMode("MOCK")}
-              >
-                Thi thử (tổng kết cuối buổi)
-              </button>
-            </div>
-          </div>
+          <p className="evi-setup-sub">
+            Trả lời bằng giọng nói hoặc nhập chữ. Evi sẽ hỏi dựa trên dự án của bạn và
+            chỉ đưa ra <strong>nhận xét cuối buổi</strong>.
+          </p>
 
           <div className="evi-options-row">
             <div className="evi-field-group">
@@ -172,7 +152,9 @@ export function PracticeSetup({
           </div>
 
           <div className="evi-privacy-note">
-            <strong>Cách Evi nhận xét &amp; quyền riêng tư:</strong> Evi nhận xét từng ý kiến thức bạn đã trao đổi (<em>Đã hiểu</em>, <em>Cần hiểu thêm</em>, <em>Đang hiểu sai</em>, <em>Chưa đủ dữ liệu</em>) — <strong>không chấm điểm số, phần trăm hay xếp loại</strong>. Chế độ <em>Có hướng dẫn</em> hiện nhận xét và gợi ý sau mỗi lượt; <em>Thi thử</em> ẩn nhận xét và tắt gợi ý cho tới tổng kết cuối buổi. Bạn có thể chọn nhập chữ hoặc giọng nói; phiên mặc định tự hết hạn sau 24 giờ và nhà tuyển dụng không xem được lịch sử luyện tập.
+            <strong>Bản tổng kết riêng tư.</strong> Evi chỉ ra những gì bạn đã hiểu và phần cần ôn thêm,
+            không chấm điểm số, phần trăm hay xếp loại. Phiên mặc định hết hạn sau 24 giờ.
+            Nhà tuyển dụng không xem được lịch sử luyện tập của bạn.
           </div>
 
           {focusSkillKey && (
@@ -192,7 +174,7 @@ export function PracticeSetup({
 
           <div className="evi-setup-actions">
             <button type="submit" className="btn-next" disabled={!canStart}>
-              {busy ? "Đang tạo phòng luyện…" : "Bắt đầu luyện phỏng vấn →"}
+              {busy ? "Đang tạo phòng luyện…" : "Bắt đầu phỏng vấn →"}
             </button>
           </div>
         </form>

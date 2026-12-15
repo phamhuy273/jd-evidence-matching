@@ -10,8 +10,10 @@ import psycopg
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from websockets.exceptions import ConnectionClosed
 
+from engine.application.interview.response_guard import safe_reply, fallback, binding, grounded, clarification_topic, name_method
+from engine.application.interview import live_checks
 from engine.config import DATABASE_URL
-from engine.application.interview.native import verify, context, instruction, tool, phase, coaching, TOOLS, counts_as_answer, skip_request, ready_answer, normalized
+from engine.application.interview.native import verify, context, instruction, tool, phase, coaching, deep_skills, TOOLS, counts_as_answer, skip_request, ready_answer, normalized, join_transcript
 from engine.infrastructure.live_transcribe import connect, ENDPOINT, send_audio
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -29,38 +31,88 @@ class Room:
         self.automatic = False
         self.bytes = 0
         self.calls = 0
+        self.sources = {}
         self.buffers = {"student":"","evi":""}
+        self._turn_cue = None
+        self._turn_cue_sent = False
+        self._wrap_dispatched = False
+        self._reply_meta = self.last_question = None
+        self.last_text = ""
+        self.last_audio = None
+        self.reply_started = None
+        self.label = None
+        self._checked_input = None
+        self._held_audio = bytearray()
+        self._held_text = ""
+        self._guard_cue = None
+        self._suppress_reply = False
+
+    def _session_refs(self):
+        ordered = []
+        for skill in deep_skills((self.info or {}).get("skills", [])):
+            for key in (skill.get("anchors") or {}):
+                if key in self.sources and key not in ordered:
+                    ordered.append(key)
+        for key in self.sources:
+            if key not in ordered:
+                ordered.append(key)
+        return ordered
 
     def prepare(self):
         with self.db.cursor() as cur:
             scope = verify(cur,self.grant)
             self.info,self.sources = context(cur,scope)
             self.limit = min(900,scope.duration_minutes*60)
-            cur.execute("SELECT extract(epoch FROM now()-min(created_at)) FROM evi_dialogue WHERE session_id=%s",(self.sid,))
-            self.start -= max(0,float(cur.fetchone()[0] or 0))
+            cur.execute("""SELECT extract(epoch FROM now()-coalesce(native_started_at,
+                        (SELECT min(created_at) FROM evi_dialogue WHERE session_id=s.id)))
+                        FROM interview_sessions s WHERE id=%s""",(self.sid,))
+            self.start = time.monotonic() - max(0,float(cur.fetchone()[0] or 0))
             self.language = scope.language
-            cur.execute("""SELECT role,body,extract(epoch FROM created_at-min(created_at) OVER ())
+            cur.execute("""SELECT role,body,extract(epoch FROM created_at-min(created_at) OVER ()),turn_meta
                             FROM evi_dialogue WHERE session_id=%s ORDER BY id""",(self.sid,))
             self.history.clear()
             history=[]
-            for role,body,elapsed in cur.fetchall():
+            for role,body,elapsed,*extra in cur.fetchall():
                 history.append((role,body))
+                self._reply_meta = extra[0] if extra else None
                 self.remember(role,body,float(elapsed))
+                if role in ("student","interrupt"):
+                    self.last_question = None
+            self._reply_meta = None
             self.turns=sum(role=="student" and self.valid_answer(body) for role,body in self.history)
             self.prompt=instruction(self.info,history[-10:],self.language)
+
+    def start_clock(self):
+        # Only charge time after microphone consent and successful Live setup.
+        row = self.db.execute("""UPDATE interview_sessions s SET native_started_at=coalesce(
+                native_started_at,(SELECT min(created_at) FROM evi_dialogue WHERE session_id=s.id),now())
+                WHERE id=%s AND deleted_at IS NULL AND status IN ('READY','ACTIVE','PARTIAL')
+                RETURNING extract(epoch FROM now()-native_started_at)""",(self.sid,)).fetchone()
+        if not row:
+            raise PermissionError()
+        elapsed = max(0,float(row[0]))
+        self.start = time.monotonic()-elapsed
+        return int(elapsed*1000)
 
     def check(self):
         with self.db.cursor() as cur:
             verify(cur,self.grant)
 
     def save(self,role,text):
-        self.db.execute("""INSERT INTO evi_dialogue(session_id,role,body)
-            SELECT id,%s,%s FROM interview_sessions WHERE id=%s AND deleted_at IS NULL
-            AND status IN ('READY','ACTIVE','PARTIAL')""",(role,text[:8000],self.sid))
+        meta = self._reply_meta if role=="evi" else None
+        if role=="student" and self.last_question:
+            meta = dict(question_id=self.last_question["question_id"],semantic=self.label)
+        self.db.execute("""INSERT INTO evi_dialogue(session_id,role,body,turn_meta)
+            SELECT id,%s,%s,%s::jsonb FROM interview_sessions WHERE id=%s AND deleted_at IS NULL
+            AND status IN ('READY','ACTIVE','PARTIAL')""",(role,text[:8000],json.dumps(meta) if meta else None,self.sid))
 
     def remember(self,role,body,elapsed):
         if role=="evi":
-            stage=phase(elapsed,self.limit,0)
+            self.last_question = self._reply_meta
+            self.last_text = body
+            for key in (self._reply_meta or {}).get("source_keys",[]):
+                self.history.append(("source",key))
+            stage=(self._reply_meta or {}).get("phase") or phase(elapsed,self.limit,0)
             if stage in ("deep","gap"):
                 self.history.append(("phase",stage))
         if role in ("student","evi"):
@@ -73,6 +125,11 @@ class Room:
             self.remember(role,body,time.monotonic()-self.start)
             if role=="student" and self.valid_answer(body): self.turns+=1
             await asyncio.to_thread(self.save,role,body)
+            if role=="evi":
+                self._reply_meta = None
+            elif role=="student":
+                self.last_question = None
+                self.label = None
 
     @staticmethod
     def valid_answer(body):
@@ -83,13 +140,130 @@ class Room:
 
     def control(self):
         pending=self.buffers["student"].strip()
+        elapsed=time.monotonic()-self.start
         turns=self.turns+int(self.valid_answer(pending))
-        stage=phase(time.monotonic()-self.start,self.limit,turns)
+        stage=phase(elapsed,self.limit,turns)
+        time_expired=(elapsed/self.limit)>=.93 if self.limit else False
         history=self.history+[("student",pending)] if pending else self.history
-        return coaching(stage,history,self.info["skills"])
+        cue = coaching(stage,history,self.info["skills"],time_expired=time_expired,
+                       allow_probe=not (self.last_question or {}).get("clarification"))
+        if skip_request(pending):
+            cue += (" Sinh viên đã bỏ qua. Chỉ chào kết thúc." if cue.startswith("wrap") else
+                    " Sinh viên đã bỏ qua. Nói duy nhất câu hỏi mới, không lời dẫn, không nhắc đáp án cũ.")
+        return cue
 
-    async def update_phase(self):
-        cue=self.control()
+    def guard_output(self):
+        if not self._guard_cue:
+            self._guard_cue = self._turn_cue or self.control()
+        return True
+
+    async def check_answer(self, cue):
+        meta = self.last_question
+        answer = self.buffers["student"].strip()
+        if (meta and meta["clarification"] and "hỏi lại trung lập" in cue
+                and cue.startswith(f'deep {meta["skill"]} ·')):
+            cue = (cue.split(" ·")[0] + " · kiểm thử một ca biên mới, không hỏi lại, dựa trên "
+                   + cue.split(" dựa trên ",1)[1])
+        if not (meta and meta["phase"] == "deep" and self.valid_answer(answer)
+                and getattr(self,"language",None) and os.getenv("GEMINI_API_KEY")):
+            return cue
+        if self._checked_input != answer:
+            self._checked_input = answer
+            source = next((self.sources[k]["code"] for k in meta["source_keys"] if k in self.sources), "")
+            try:
+                self.label = await asyncio.wait_for(asyncio.to_thread(
+                    live_checks.classify,self.last_text,answer,meta["skill"],source),3.5)
+            except Exception as exc:
+                log.warning("Semantic check unavailable: %s",type(exc).__name__)
+                self.label = "UNCERTAIN"
+        if (self.label in ("OFF_TOPIC","CONTRADICTION") and not meta["clarification"]
+                and cue.startswith(f'deep {meta["skill"]} ·') and "hỏi lại trung lập" not in cue):
+            # A clarification belongs to the previous question, never the next snippet.
+            for key in meta["source_keys"]:
+                if key in self.sources:
+                    name = self.sources[key]["file"].split("/")[-1]
+                    return (cue.split(" ·")[0] + " · hỏi lại trung lập đúng trọng tâm câu trước, "
+                            f"không tiết lộ đáp án, dựa trên {key} ({name}).")
+        return cue
+
+    def _discard_reply(self):
+        self._checked_input = None
+        self._held_audio.clear()
+        self._held_text = ""
+        self._guard_cue = None
+        self._suppress_reply = False
+
+    async def _release_reply(self):
+        if self._suppress_reply and not normalized(self.buffers["student"]):
+            self._discard_reply()
+            return
+        if not self._guard_cue:
+            return
+        cue = self._turn_cue or self.control()
+        if not self._turn_cue_sent:
+            cue = await self.check_answer(cue)
+        meta = binding(cue,self.info["skills"])
+        self._wrap_dispatched = meta["phase"] == "wrap"
+        english = getattr(self,"language","vi").startswith("en")
+        text = self._held_text.strip()
+        prior_evi = [body for role, body in self.history if role == "evi"]
+        prior_norm = {normalized(body) for body in prior_evi if body}
+        repeated = (not meta["clarification"]) and (text == self.last_text or normalized(text) in prior_norm)
+        approved = (safe_reply(text,cue) and len(self._held_audio) <= 960000
+                    and (not self.sources or grounded(text,meta,self.sources))
+                    and not repeated)
+        audio = bytes(self._held_audio) if approved else None
+        replay = False
+        if not approved:
+            src = self.sources.get(meta["source_keys"][0]) if meta["phase"] == "deep" and meta["source_keys"] else None
+            text = fallback(cue,english,src=src,used_questions=prior_evi)
+            if meta["clarification"] and self.last_text and not clarification_topic(cue):
+                text = self.last_text
+                audio = self.last_audio
+                replay = bool(audio)
+            elif meta["phase"] == "deep" and src:
+                text = name_method(text,src,english=english)
+        replacement_kind = "tts"
+        budget = 7.5
+        if self.reply_started:
+            budget = min(budget, 16 - (time.monotonic()-self.reply_started))
+        if not audio and budget > 1 and getattr(self,"language",None) and os.getenv("GEMINI_API_KEY"):
+            try:
+                audio,replacement_kind = await asyncio.wait_for(live_checks.replacement(text,self.language),budget)
+            except Exception as exc:
+                log.warning("Voice fallback unavailable: %s",type(exc).__name__)
+        playback = "browser"
+        if audio:
+            playback = "replay" if replay else "live" if approved and self._held_audio else replacement_kind
+        self.last_audio = audio
+        self._reply_meta = dict(meta,question_id=str(uuid.uuid4()), playback=playback)
+        self.buffers["evi"] = text
+        await self.client.send_json({"type":"phase","value":meta["phase"],"refs":meta["source_keys"]})
+        await self.client.send_json({"type":"caption","role":"evi","text":text})
+        if audio:
+            await self.client.send_bytes(audio)
+        else:
+            await self.client.send_json({"type":"captionOnly","text":text,
+                                         "lang":getattr(self,"language","vi"),"closing":self._wrap_dispatched})
+        self._discard_reply()
+
+    def _reset_turn_cue(self):
+        self._discard_reply()
+        self._turn_cue=None
+        self._turn_cue_sent=False
+        self.reply_started=None
+        self._wrap_dispatched=False
+
+    async def update_phase(self, *, latch=False, dispatch=False):
+        if latch and self._turn_cue is not None:
+            if dispatch and self._turn_cue.split(" ")[0]=="wrap":
+                self._wrap_dispatched=True
+            return self._turn_cue
+        cue=await self.check_answer(self.control()) if latch else self.control()
+        if latch:
+            self._turn_cue=cue
+            if dispatch and cue.split(" ")[0]=="wrap":
+                self._wrap_dispatched=True
         await self.client.send_json({"type":"phase","value":cue.split(" ")[0]})
         return cue
 
@@ -116,13 +290,16 @@ class Room:
             if cmd=="start" and not self.talking:
                 await self.flush("student")
                 await self.flush("evi")
+                self._reset_turn_cue()
                 self.talking=True
                 await ws.send(json.dumps({"realtimeInput":{"activityStart":{}}}))
             elif cmd=="end" and self.talking:
                 self.talking=False
                 if normalized(self.buffers["student"]):
-                    cue=await self.update_phase()
-                    await ws.send(json.dumps({"realtimeInput":{"text":"[Điều phối pha "+cue+"]"}}))
+                    cue=await self.update_phase(latch=True,dispatch=True)
+                    self._turn_cue_sent=True
+                    await ws.send(json.dumps({"clientContent":{"turns":[{"role":"user","parts":[
+                        {"text":"[Điều phối pha "+cue+"]"}]}],"turnComplete":False}}))
                 await ws.send(json.dumps({"realtimeInput":{"activityEnd":{}}}))
             elif data and (self.automatic or self.talking) and len(data)<=3200 and len(data)%2==0:
                 self.bytes+=len(data)
@@ -141,21 +318,36 @@ class Room:
                 activity=event.get("voiceActivity",{}).get("type")
                 if activity=="ACTIVITY_START" and not self.talking:
                     self.talking=True
+                    self._reset_turn_cue()
                     await self.client.send_json({"type":"speechStart"})
                     await self.flush("student")
                     await self.flush("evi")
                 elif activity=="ACTIVITY_END" and self.talking:
                     self.talking=False
+                    self.reply_started=time.monotonic()
                     await self.client.send_json({"type":"speechEnd"})
                     if normalized(self.buffers["student"]):
-                        await self.update_phase()
+                        await self.update_phase(latch=True)
             for call in event.get("toolCall",{}).get("functionCalls",[]):
                 self.calls+=1
                 if self.calls>50: raise ValueError()
                 started=time.monotonic()
+                cue=""
                 if self.automatic and call["name"]=="get_interview_phase":
-                    cue=await self.update_phase() if normalized(self.buffers["student"]) else "Chờ sinh viên nói, không đặt câu hỏi."
-                    result={"instruction":cue}
+                    if self._turn_cue_sent and self._turn_cue is not None:
+                        cue=self._turn_cue
+                        reminder=("Giữ nguyên lời chào kết thúc ngắn gọn, không hỏi thêm."
+                                  if self._wrap_dispatched else
+                                  "Giữ nguyên mục tiêu lượt này, chỉ nói tiếp đúng 1 câu hỏi rồi dừng chờ sinh viên, không chuyển pha hay kết thúc trong cùng lượt.")
+                        result={"instruction":reminder}
+                    elif normalized(self.buffers["student"]) or self._turn_cue is not None:
+                        cue=await self.update_phase(latch=True,dispatch=True)
+                        self._turn_cue_sent=True
+                        result={"instruction":cue}
+                    else:
+                        if self.last_question is not None or any(r == "evi" for r, _ in self.history):
+                            self._suppress_reply = True
+                        result={"instruction":"Chờ sinh viên nói, không đặt câu hỏi."}
                 else:
                     result=tool(call["name"],call.get("args") or {},self.info,self.sources)
                 refs=[k for k in self.sources if k in result or k in result.get("hits",{})
@@ -168,25 +360,43 @@ class Room:
             c=event.get("serverContent",{})
             if self.automatic and self.talking and (c.get("modelTurn") or c.get("outputTranscription")) and not c.get("interrupted"):
                 self.talking=False
+                self.reply_started=time.monotonic()
                 await self.client.send_json({"type":"speechEnd"})
             if c.get("interrupted"):
                 await self.client.send_json({"type":"interrupt"})
                 await self.flush("evi")
+                self._reset_turn_cue()
+                self.last_question = None
                 await asyncio.to_thread(self.save,"interrupt","barge-in")
             for role,field in (("student","inputTranscription"),("evi","outputTranscription")):
                 text=c.get(field,{}).get("text")
                 if text:
-                    self.buffers[role]=(self.buffers[role]+text)[:8000]
-                    await self.client.send_json({"type":"caption","role":role,"text":text})
+                    if role=="student" and not self._turn_cue_sent:
+                        self._turn_cue=None
+                    if role=="evi" and self.guard_output():
+                        self._held_text = join_transcript(self._held_text,text)[:8000]
+                        continue
+                    prev=self.buffers[role]
+                    merged=join_transcript(prev,text)[:8000]
+                    delta=merged[len(prev):] if merged.startswith(prev) else text
+                    self.buffers[role]=merged
+                    if delta:
+                        await self.client.send_json({"type":"caption","role":role,"text":delta})
             for part in c.get("modelTurn",{}).get("parts",[]):
                 audio=part.get("inlineData",{})
                 if audio.get("mimeType","").startswith("audio/pcm") and not self.talking:
-                    await self.client.send_bytes(base64.b64decode(audio["data"]))
+                    pcm = base64.b64decode(audio["data"])
+                    self.guard_output()
+                    if len(self._held_audio) <= 960000:
+                        self._held_audio.extend(pcm)
             if c.get("turnComplete") and not self.talking and not c.get("interrupted"):
+                await self._release_reply()
                 await self.flush("student")
                 await self.flush("evi")
+                should_exit=self._wrap_dispatched or (time.monotonic()-self.start>=self.limit)
+                self._reset_turn_cue()
                 await self.client.send_json({"type":"turn"})
-                if self.stage()=="wrap" and not c.get("interrupted"): return
+                if should_exit and not c.get("interrupted"): return
 
     async def guard(self):
         while True:
@@ -209,13 +419,14 @@ class Room:
                 name="get_interview_phase",behavior="BLOCKING",
                 description="Get the server's current interview phase and next question objective."))
             setup["systemInstruction"]["parts"].append({"text":
-                "Lời chào đầu tiên không gọi tool. Sau mỗi câu sinh viên nói, kể cả xác nhận hoặc bỏ qua, bắt buộc gọi get_interview_phase trước khi nói. "
-                "Dùng pha và mục tiêu từ công cụ này, không đọc tên pha hay tên công cụ."})
+                "Lời chào đầu tiên không gọi tool. Sau mỗi lượt sinh viên nói xong, chỉ gọi get_interview_phase ĐÚNG MỘT lần trước khi trả lời và chỉ phát đúng 1 câu hỏi theo chỉ dẫn đó. "
+                "Nếu chỉ dẫn là wrap, chỉ chào kết thúc ngắn gọn và dừng, không nói chuyển phần rồi kết thúc. Không đọc tên pha hay tên công cụ."})
         for attempt in range(3):
             if attempt:
                 if not self.handle: raise RuntimeError()
                 setup["sessionResumption"]={"handle":self.handle}
                 self.talking=False
+                self._reset_turn_cue()
                 await self.client.send_json({"type":"reconnect"})
             try:
                 async with connect(ENDPOINT,additional_headers={"x-goog-api-key":os.environ["EVI_LIVE_API_KEY"]},
@@ -223,10 +434,14 @@ class Room:
                     await ws.send(json.dumps({"setup":setup}))
                     if "setupComplete" not in json.loads(await asyncio.wait_for(ws.recv(),15)): raise RuntimeError()
                     await asyncio.to_thread(self.check)
-                    await self.client.send_json({"type":"ready","value":self.stage()})
+                    elapsed_ms = await asyncio.to_thread(self.start_clock)
+                    await self.client.send_json({"type":"ready","value":self.stage(),"elapsedMs":elapsed_ms,"refs":list((self.last_question or {}).get("source_keys") or []),"allRefs":self._session_refs()})
                     if not attempt:
+                        initial_cue=self.control()
+                        if initial_cue.split(" ")[0]=="wrap":
+                            self._wrap_dispatched=True
                         await ws.send(json.dumps({"clientContent":{"turns":[{"role":"user","parts":[
-                            {"text":"Bắt đầu phỏng vấn. Pha "+self.control()}]}],"turnComplete":True}}))
+                            {"text":"Bắt đầu phỏng vấn. Pha "+initial_cue}]}],"turnComplete":True}}))
                     tasks=[asyncio.create_task(fn) for fn in (self.accept_audio(ws),self.receive(ws),self.guard())]
                     try:
                         done,_=await asyncio.wait(tasks,return_when=asyncio.FIRST_COMPLETED)
