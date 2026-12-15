@@ -118,7 +118,7 @@ class InterviewVoiceServiceTest {
         SessionHeader header = new SessionHeader(
                 sid, "STUDENT", UUID.randomUUID(), null,
                 UUID.randomUUID(), UUID.randomUUID(), null, 2L,
-                10, "vi", "GUIDED", false, "ACTIVE", 3L, activeCardId,
+                10, "vi", "MOCK", false, "ACTIVE", 3L, activeCardId,
                 OffsetDateTime.now().plusHours(2), OffsetDateTime.now(), "SV", "Java Backend", "Acme",
                 2L, "PUBLISHED"
         );

@@ -105,3 +105,12 @@ jobs:
           context: ./apps/ai-engine
           push: false
           tags: jd-matching-ai:ci-check
+
+  publish:
+    name: CD
+    needs: [backend-test, ai-engine-test, docker-build-check]
+    if: github.event_name == 'push' && success()
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/cd.yml

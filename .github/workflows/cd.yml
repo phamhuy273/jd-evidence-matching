@@ -1,8 +1,7 @@
 name: CD Pipeline
 
 on:
-  push:
-    branches: [ main, master ]
+  workflow_call:
 
 # Cho phép ghi vào GitHub Packages (GHCR)
 permissions:
