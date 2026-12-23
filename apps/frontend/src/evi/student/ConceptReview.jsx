@@ -25,7 +25,7 @@ export function ConceptReview({ concept, showJourney = false, onSelectSource }) 
         </span>
       </div>
 
-      {showJourney && concept.journey && (
+      {showJourney && concept.journey?.includes("→") && (
         <p className="evi-concept-journey">
           <strong>Diễn biến:</strong> {concept.journey}
         </p>
@@ -44,6 +44,11 @@ export function ConceptReview({ concept, showJourney = false, onSelectSource }) 
       {!concept.contradiction && concept.possibleContradiction && (
         <p className="evi-concept-contradiction">
           <strong>Có thể chưa đúng, nên xem lại:</strong> {concept.possibleContradiction}
+        </p>
+      )}
+      {concept.earlierContradiction && (
+        <p className="evi-concept-contradiction">
+          <strong>Ở câu trước bạn nói chưa đúng:</strong> {concept.earlierContradiction}
         </p>
       )}
       {concept.missingPart && (

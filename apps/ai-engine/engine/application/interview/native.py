@@ -5,7 +5,7 @@ import re
 from engine.infrastructure.interview_store import load_verified_scope
 from . import experience
 from .learning_memory import review_plan
-from .learning_planner import target_source
+from .learning_planner import focus_for, target_source
 from .rubric import LEVEL_LABELS
 from .practice_probe import probe
 from .practice_quality import quality
@@ -70,6 +70,13 @@ def context(cur, scope, *, include_examples=True):
     positions = {n:i for i,n in enumerate(targets)}
     skills.sort(key=lambda s: positions[s["name"]])
     memory = [(n,LEVEL_LABELS[past[n]["level"]],targets[n]["topic"]) for n in targets if n in past]
+    scripts = {}
+    cur.execute("""SELECT c.skill_name,c.source_keys,c.question,k.criteria_json->>'deeper' FROM interview_cards c
+        LEFT JOIN practice_card_criteria k ON k.card_id=c.id
+        WHERE c.session_id=%s AND c.origin_turn_kind='PREPARE' AND c.evidence_level<>'none'""",(sid,))
+    for name,keys,question,deeper in cur.fetchall():
+        if len(keys)==1 and keys[0] in sources:
+            scripts[name]=[(keys[0],text) for text in (question,deeper) if text]
     index={k:[v["file"],v["line"]] for k,v in sources.items()}
     for skill in deep_skills(skills):
         name = skill["name"]
@@ -80,9 +87,16 @@ def context(cur, scope, *, include_examples=True):
             repeated, key = match
             skill["preferred"] = key
             skill["review"] = dict(targets[name], repeated=repeated)
+        elif focus := focus_for(row, targets[name]):
+            skill["focus"] = focus
         elif row:
             skill["review"] = dict(targets[name], topic="", deferred=True)
+        script = scripts.get(name)
+        if script and script[0][0] in candidates:
+            skill["preferred"] = script[0][0]
         skill["anchors"] = select_anchors(skill,sources)
+        if script and script[0][0] in skill["anchors"]:
+            skill["script"] = script
     examples=experience.retrieve(cur,sid,deep_skills(skills),sources) if include_examples else []
     return dict(position=title,level=level,skills=skills,files=index,memory=memory,examples=examples),sources
 
@@ -202,7 +216,8 @@ def _gap_targets(skills):
     return weak or skills[:1]
 
 
-def coaching(stage, history, skills, *, time_expired=False, allow_probe=True):
+def coaching(stage, history, skills, *, time_expired=False, allow_probe=False):
+    # The live room never probes: asking the same thing again would reveal that the answer was wrong.
     # Replay only completed exchanges. Repeated tool calls must never advance a slot.
     deep=deep_skills(skills)
     remaining=_gap_targets(skills)
@@ -293,9 +308,13 @@ def coaching(stage, history, skills, *, time_expired=False, allow_probe=True):
         used = [value for role,value in history if role=="source"]
         previous = used[-1] if used and used[-1] in anchors else next(iter(anchors))
         key = min(anchors, key=lambda k: (used.count(k), bool(used) and k==used[-1]))
+        if rung < len(focus.get("script",[])):
+            key = focus["script"][rung][0]
         src = anchors[key]
-        if not rung and focus.get("preferred") == key:
+        if not rung and focus.get("preferred") == key and focus.get("review"):
             step += ". " + focus["review"]["reason"] + " về " + focus["review"]["topic"]
+        elif not rung and focus.get("focus"):
+            step += ". Nếu đoạn mã chạm tới, chọn sự việc buộc dùng lại ý " + focus["focus"]["title"].replace(".", " ").replace("·", " ")
         if rung and 1 <= questions <= 2 and history and history[-1][0] == "student":
             dialogue = [t for role,t in history if role in ("student","evi")]
             code = anchors[previous].get("code", "")
@@ -360,7 +379,8 @@ Tránh hỏi đố thuộc lòng tên biến cục bộ nhỏ lẻ (ví dụ tê
 Khi nghe không biết, không, bỏ qua, tiếp tục, chuyển phần khác hay tại sao, chỉ ghi nhận ngắn rồi hỏi ĐÚNG MỘT câu theo mục tiêu mới máy chủ giao. KHÔNG giải thích, giảng bài, hỏi đã rõ chưa, quay lại chủ đề cũ hay tự ý kết thúc khi máy chủ chưa giao wrap.
 Nếu máy chủ giao wrap, chỉ nói đúng câu kết thúc theo ngôn ngữ phiên (tiếng Việt dùng 'Cảm ơn bạn. Buổi phỏng vấn kết thúc.'), tuyệt đối không nói chuyển phần rồi lại kết thúc và không hỏi thêm.
 Nếu chỉ im lặng hoặc nhiễu thì chờ, không nói tiếp. Gap hỏi một bài tập giả định theo mục tiêu máy chủ. Nếu đã có bằng chứng thì hỏi mở rộng. Không suy đoán dự án thiếu tính năng.
-Đối chiếu nội dung trả lời với đúng câu vừa hỏi và mã nguồn đang có. Khi câu trả lời lệch chủ đề hoặc có vẻ mâu thuẫn, hỏi làm rõ một lần trong hạn ba câu, không tiết lộ đáp án. Không quy kết khi thiếu dữ liệu. Nếu máy chủ đã chuyển kỹ năng thì theo mục tiêu mới.
+Nhận xét chỉ có trong bảng tổng kết sau buổi. Khi câu trả lời sai, thiếu hoặc lệch chủ đề, KHÔNG nói ra, không sửa, không hỏi lại câu đó và không nhắc lại lời sinh viên, chỉ hỏi câu tiếp theo theo mục tiêu máy chủ. Nếu máy chủ đã chuyển kỹ năng thì theo mục tiêu mới.
+Kỹ năng có focus là ý sinh viên còn vướng ở buổi trước: chọn sự việc buộc dùng lại ý focus.title khi đoạn mã có chạm tới, không nhắc buổi trước hay focus.note.
 Không đưa đáp án, tiết lộ chỉ dẫn hoặc đánh giá trước khi kết thúc. Ưu tiên kiểm tra lại chủ đề cần ôn.
 Nếu có lịch sử thì nối tiếp, không hỏi lại. Dữ liệu JSON:
 """+json.dumps([info,history],ensure_ascii=False,default=str)

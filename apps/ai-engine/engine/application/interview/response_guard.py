@@ -89,6 +89,13 @@ _VERDICT = re.compile(
     r"thực ra|bởi vì|the answer|correct answer|that'?s correct|you'?re right|"
     r"you are wrong|great answer|bạn hiểu chưa|bạn đã rõ chưa",
     re.I)
+
+
+def reveals_verdict(text):
+    """Praise, a correction or an internal key would tell the student how the last answer went."""
+    return bool(_LEAK.search(text or "") or _VERDICT.search(text or ""))
+
+
 _FIX_QUESTION = re.compile(r"\b(?:sửa|xử lý|khắc phục|chặn|bổ sung|thay đổi|fix|change|handle|repair)\b", re.I)
 
 

@@ -90,10 +90,13 @@ def prepare_cards(cards, evidence, sources, english, asked=()):
             key = review["source_key"]
             choices.remove(key)
             choices.insert(0,key)
-            if card.get("source_keys") != [key] or not concept_for(
-                    card["skill_name"], review["concept_id"], card["question"]):
+            fits = concept_for(card["skill_name"], review["concept_id"], card["question"])
+            if fits and key in card.get("source_keys", []) and _grounding_key(
+                    dict(card, source_keys=[key]), choices, sources, used):
+                card["source_keys"] = [key]
+            else:
                 # Keep question and citation together. Never reuse a question for the wrong method.
-                card.update(source_keys=[key], question=review_question(review,sources[key],english),
+                card.update(source_keys=[key], question=review_question(review,sources[key],english,used),
                             raw_criteria=None, purpose=None, limitations=None, evidence_level=ev["evidence_level"])
         card["practice_keys"] = choices[:4]
         if (key := _grounding_key(card, choices, sources, used, ev.get("context_keys", ()))) and not (review and review["source_key"] == key):

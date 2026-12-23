@@ -26,6 +26,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -242,5 +243,29 @@ public class InterviewAccessIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"cardId\":\"" + cid + "\",\"playbackId\":\"pb-2\"}"))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "EMPLOYER")
+    @DisplayName("Lộ trình học: nhà tuyển dụng không đọc hoặc sửa được")
+    void employerCannotReachLearningPath() throws Exception {
+        UUID id = UUID.randomUUID();
+        mockMvc.perform(get("/api/v1/student/applications/" + id + "/learning-path"))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(put("/api/v1/student/learning/preference").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":false}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "STUDENT")
+    @DisplayName("Lộ trình học: thiếu CSRF bị chặn, thiếu trường bị từ chối")
+    void learningWritesNeedCsrfAndCompleteBody() throws Exception {
+        mockMvc.perform(put("/api/v1/student/learning/preference")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":false}"))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(put("/api/v1/student/practice-sessions/" + UUID.randomUUID() + "/learning-note").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"skillName\":\"Java\"}"))
+                .andExpect(status().isBadRequest());
     }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createStudentPracticeSession, listStudentPracticeSessions } from "../../api/evi.js";
 import { EviAvatar } from "../shared/EviAvatar.jsx";
+import { LearningPath } from "./LearningPath.jsx";
 
 const sessionStatusLabels = {
   CREATED: "Đã tạo",
@@ -179,6 +180,8 @@ export function PracticeSetup({
           </div>
         </form>
 
+        <div className="evi-setup-side">
+        <LearningPath applicationId={application?.applicationId} onPractice={setFocusSkillKey} />
         <aside className="panel evi-recent-card">
           <h3>Phiên luyện gần đây</h3>
           {recentSessions.length === 0 ? (
@@ -201,6 +204,7 @@ export function PracticeSetup({
             </ul>
           )}
         </aside>
+        </div>
       </div>
     </section>
   );

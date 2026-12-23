@@ -25,6 +25,6 @@
 | E8.6a–d | Tiêu chí, dữ liệu, đánh giá từng ý và hỏi lại | **Đạt** | [E8.6a-d.md](E8.6a-d.md) |
 | E8.6e–g | Tổng kết, UI và phân quyền đánh giá nhận thức | **Đạt** | [E8.6e-g.md](E8.6e-g.md) |
 | E8.6h | 60 lượt trên 3 kho và kiểm tra hỏi lại | **Đã chạy tự động, chờ chấm độc lập** | [E8.6h.md](E8.6h.md) |
-| E9 | Đối chứng, chạy demo, hướng dẫn vận hành | **Đang làm** | E9.md, demo.md, runbook.md |
+| E9 | Bộ nhớ học tập, lộ trình riêng, nghiệm thu máy | **Đang làm, chờ hai người chấm và mic thật** | [E9.md](E9.md) |
 
 Đổi trạng thái theo kết quả thực tế. Dùng **Chưa thực hiện**, **Đang làm**, **Bị chặn**, **Chưa đạt** hoặc **Đạt**. Ghi rõ phần phụ thuộc còn thiếu nếu bị chặn. Khi có biên bản, đổi tên tệp ở cột cuối thành liên kết tương đối. Không ghi khóa dịch vụ, audio gốc, dữ liệu CV hay ghi chú phỏng vấn cá nhân vào Git.

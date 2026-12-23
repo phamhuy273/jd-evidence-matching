@@ -9,6 +9,18 @@ from typing import Any
 from engine.application.interview.rubric import LEVEL_LABELS, SUPPORT_LABELS
 
 
+def _headline(concepts: list[dict[str, Any]]) -> str:
+    """Name what went well and what to look at first, straight from the verified reviews."""
+    good = [c["title"] for c in concepts if c["level"] == "UNDERSTOOD"]
+    weak = [c["title"] for c in concepts if c["possibleContradiction"] or c["level"] in ("MISCONCEPTION", "PARTIAL")]
+    parts = []
+    if good:
+        parts.append("Bạn đã giải thích được " + ", ".join(good[:2]) + (f" và {len(good) - 2} ý khác" if len(good) > 2 else ""))
+    if weak:
+        parts.append("Nên xem lại trước tiên " + weak[0])
+    return ". ".join(parts) + "." if parts else "Các câu trả lời chưa đủ chi tiết để kết luận mức độ hiểu."
+
+
 def build_practice_summary(
     ordered_reviews: list[dict[str, Any]],
     cards: list[dict[str, Any]],
@@ -64,6 +76,7 @@ def build_practice_summary(
                     "nextQuestion": concept.get("nextQuestion") or "",
                     "answerTurnId": turn_id,
                     "answeredCardId": card_id,
+                    "clarified": card.get("origin_turn_kind") == "CLARIFY",
                 }
             )
 
@@ -107,7 +120,8 @@ def build_practice_summary(
             display_label = "Cần kiểm tra lại"
         elif self_corrected:
             support = "SELF_CORRECTED"
-            display_label = "Đã hiểu (tự sửa sau làm rõ)"
+            # A mock interview never asks for clarification: the later answer was to a different question.
+            display_label = "Đã hiểu (tự sửa sau làm rõ)" if latest["clarified"] else "Đã hiểu ở câu sau"
         elif final_level == "UNDERSTOOD" and support == "GUIDED_HINT":
             display_label = "Đã hiểu sau gợi ý"
         elif reason_code == "SELF_REPORTED_UNKNOWN":
@@ -120,11 +134,16 @@ def build_practice_summary(
         if possible:
             display_label = "Có điểm cần xem lại"
 
+        # The final report is the only place a mistake is mentioned, even when a later answer was right.
+        earlier = None if possible or latest["contradiction"] else next(
+            (s["possibleContradiction"] or s["contradiction"] for s in reversed(steps[:-1])
+             if s["possibleContradiction"] or s["contradiction"]), None)
+
         journey_labels = [LEVEL_LABELS.get(s["level"], s["level"]) for s in steps]
         journey_labels = [x for i, x in enumerate(journey_labels) if i == 0 or x != journey_labels[i - 1]]
         journey_text = " → ".join(journey_labels)
         if self_corrected:
-            journey_text += " (tự sửa sau câu làm rõ)"
+            journey_text += " (tự sửa sau câu làm rõ)" if latest["clarified"] else " (ở một câu hỏi khác)"
         elif final_level == "UNDERSTOOD" and support == "GUIDED_HINT":
             journey_text += " (có gợi ý — nên thử lại không gợi ý)"
 
@@ -148,9 +167,10 @@ def build_practice_summary(
                 "question": latest["question"],
                 "answerExcerpt": latest["answerExcerpt"],
                 "correctPart": latest["correctPart"],
-                "missingPart": latest["missingPart"],
+                "missingPart": "" if possible and reason_code == "NEEDS_CLARIFICATION" else latest["missingPart"],
                 "contradiction": latest["contradiction"],
                 "possibleContradiction": possible,
+                "earlierContradiction": earlier,
                 "sourceKeys": latest["sourceKeys"],
                 "nextQuestion": latest["nextQuestion"],
             }
@@ -196,15 +216,17 @@ def build_practice_summary(
 
     unverified_notes = []
     for c in concepts_out:
+        if c["possibleContradiction"]:
+            continue  # Already shown in full on its own card.
         if c["evidenceLevel"] == "none" or c["level"] == "INSUFFICIENT":
-            note = f"{c['title']}: {c['possibleContradiction'] or c['missingPart'] or c['displayLabel']}"
+            note = f"{c['title']}: {c['missingPart'] or c['displayLabel']}"
             if note not in unverified_notes:
                 unverified_notes.append(note)
     if unavailable_count > 0:
         unverified_notes.append(f"Có {unavailable_count} lượt chưa nhận xét được do gián đoạn kỹ thuật.")
 
     return {
-        "headline": llm_headline or f"Tổng kết {len(concepts_out)} ý kiến thức từ các lượt đã trả lời.",
+        "headline": llm_headline or _headline(concepts_out),
         "items": items[:12],
         "concepts": concepts_out,
         "next_practice": next_practice,

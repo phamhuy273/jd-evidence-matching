@@ -77,13 +77,15 @@ def test_partial_cannot_loop_or_be_mistaken_for_confirmed_error(session):
     assert session.cards[-1]["question"] == "New topic?"
 
 
-def test_mock_hides_review_and_allows_self_correction(session):
+def test_mock_moves_on_without_revealing_a_wrong_answer(session):
     session.scope.practice_mode = "MOCK"
-    session.answer("MISCONCEPTION", "Lỗi 400")
-    out = session.answer("UNDERSTOOD", "World vì defaultValue")
-    assert session.reviews[-1]["concepts"][0]["level"] == "UNDERSTOOD"
+    out = session.answer("MISCONCEPTION", "Lỗi 400")
+    # The mistake is kept for the final report while the student only sees the next question.
+    assert session.reviews[0]["concepts"][0]["possibleContradiction"] == "Sai cơ chế"
     assert "review" not in out["payload_json"]["result"]
     assert out["approved_question"] == "New topic?"
+    assert session.cards[-1]["parent_card_id"] is None
+    assert session.cards[-1]["origin_turn_kind"] == "ANSWER"
 
 
 def test_hint_is_preserved_on_clarification(session):

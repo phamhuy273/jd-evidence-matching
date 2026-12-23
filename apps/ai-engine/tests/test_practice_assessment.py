@@ -1,5 +1,6 @@
 """Unit tests for E8.6a–e concept assessment rubric, criteria validation, rules & summary."""
 
+import pytest
 from engine.application.interview.assessment import evaluate_turn_answer, to_legacy_feedback
 from engine.application.interview.criteria import build_and_validate_criteria
 from engine.application.interview.practice_summary import build_practice_summary
@@ -140,7 +141,7 @@ def test_e86e_summary_preserves_self_correction_conflicts_and_zero_scores():
     cid = criteria["concepts"][0]["conceptId"]
     cards = [
         {"id": "c1", "skill_key": "rev-3-0", "skill_name": "REST API", "question": "Q1", "evidence_level": "intent_match", "source_keys": ["src-1"]},
-        {"id": "c2", "skill_key": "rev-3-0", "skill_name": "REST API", "question": "Q2", "evidence_level": "intent_match", "source_keys": ["src-1"]},
+        {"id": "c2", "origin_turn_kind": "CLARIFY", "skill_key": "rev-3-0", "skill_name": "REST API", "question": "Q2", "evidence_level": "intent_match", "source_keys": ["src-1"]},
     ]
     reviews = [
         {
@@ -183,3 +184,16 @@ def test_e86e_summary_preserves_self_correction_conflicts_and_zero_scores():
     empty = build_practice_summary([{"review_status": "UNAVAILABLE"}], cards, sources)
     assert empty["concepts"] == []
     assert empty["items"] == []
+
+
+@pytest.mark.parametrize("quote,proposal",[("Em sẽ gán đường dẫn mặc định là trang chủ.",True),("Nên thêm kiểm tra null.",True),
+    ("Theo em khi khóa tài khoản thì token bị hủy ngay.",False),("Token sẽ tự hết hiệu lực khi đóng trình duyệt.",False)])
+def test_a_proposed_fix_is_not_a_wrong_claim_about_the_code(quote,proposal):
+    from engine.application.interview.assessment import is_proposal
+    assert is_proposal(quote) == proposal
+
+
+def test_titles_without_accents_are_replaced_and_english_ones_kept():
+    from engine.application.interview.criteria import _bare_vietnamese
+    assert _bare_vietnamese("Xu ly loi xac thuc du lieu")
+    assert not _bare_vietnamese("Spring Argument Resolver") and not _bare_vietnamese("Xử lý lỗi xác thực")

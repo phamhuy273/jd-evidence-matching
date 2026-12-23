@@ -7,11 +7,14 @@ import os
 import re
 from typing import Any
 
-from engine.application.interview import assessment, criteria, practice_summary, tools, practice_followup
+from engine.application.interview import assessment, criteria, deferred_review, practice_summary, tools, practice_followup
 from engine.application.interview.budget import TurnBudget
 from engine.application.interview.contracts import SessionScope, ToolResult, VerifiedSource
-from engine.application.interview.response_guard import _code_traits, safe_reply
+from engine.application.interview.deferred_review import OBSERVE_RULES
+from engine.application.interview.learning_planner import QUESTIONS_PER_SKILL, focus_for, next_card
+from engine.application.interview.response_guard import _code_traits, grounded, reveals_verdict, safe_reply
 from engine.application.interview.scenarios import (
+    asks_for_a_name, describes_the_code, hands_over_the_fix, quotes_code,
     gap_question, is_situational, near_duplicate, pool_for, lost_accents, names_unknown_file, strip_source_keys,
 )
 from engine.application.interview.question_policy import POLICY_VERSION, QuestionPolicy, resolve_question_policy
@@ -27,6 +30,8 @@ logger = logging.getLogger(__name__)
 
 _LEVEL_RANK = {"none": 0, "technology_only": 1, "intent_match": 2}
 _RANK_LEVEL = {0: "none", 1: "technology_only", 2: "intent_match"}
+# A longer question is hard to follow by ear and keeps the student waiting while it is read.
+SPOKEN_WORDS = 45
 _ALLOWED_TOOLS = {"read_evidence", "find_symbol", "read_context", "search_code"}
 
 
@@ -188,6 +193,7 @@ def _build_prompt(
     language: str,
     finish_only: bool = False,
     active_criteria: dict[str, Any] | None = None,
+    asked_before: list[str] | None = None,
 ) -> str:
     visible_sources = _visible_sources(skill_evidence, sources_map)
     highest_level = (
@@ -247,26 +253,16 @@ def _build_prompt(
             "skill_key": payload.get("skillKey"),
         },
         **({"assessment_criteria": active_criteria} if active_criteria else {}),
+        **({"asked_before": asked_before} if asked_before else {}),
         "tool_observations": tool_observations[-6:],
     }
 
     assess_note = (
         " Khi có followup.priorExcerpt, chỉ đặt same_contradiction=true nếu câu hiện tại xác nhận chính xác cùng nhận định sai lần trước. Không trích lời cũ thay lời mới."
-        " Với ANSWER, trả concept_observations theo assessment_criteria. Sao chép conceptId vào concept_id,"
-        " trích nguyên văn lời SV vào answer_evidence và dùng source_keys của tiêu chí. Không cho điểm."
-        " Thiếu một phần đã hỏi thì PARTIAL, khẳng định sai rõ ràng thì MISCONCEPTION kèm contradiction,"
-        " kể cả khi điều sai nằm ngoài ý chính của câu hỏi, miễn là SV đã khẳng định rõ và nó trái với mã được trích hoặc trái nguyên tắc an toàn cơ bản"
-        " (ví dụ để mật khẩu trong payload JWT, bỏ kiểm tra chữ ký, ghép chuỗi SQL). contradiction nêu ngắn gọn SV nói gì và mã hoặc nguyên tắc nói gì."
-        " Khi đó clarify_question là một câu hỏi trung lập ngắn nhắc lại đúng điều SV vừa nói, không lộ đáp án."
-        " thiếu dữ liệu thì INSUFFICIENT. Khi UNDERSTOOD, bỏ trống missing_part và contradiction."
-        " Khi UNDERSTOOD hoặc PARTIAL, correct_part bắt buộc nêu ngắn gọn ý SV đã nói đúng."
-        " Câu chung chung có thể gắn vào mọi đoạn mã, ví dụ 'nhận dữ liệu rồi xử lý và trả kết quả', là INSUFFICIENT,"
-        " vì chưa trả lời tình huống đang hỏi."
-        " Chấp nhận diễn đạt tương đương. Chỉ đòi tên hàm hoặc cú pháp khi câu hỏi yêu cầu tường minh."
-        " Ví dụ hỏi vị trí dữ liệu thì mô tả đúng vị trí đã đủ, không bắt nhớ tên API."
+        + OBSERVE_RULES +
         " Sau câu đúng, đề xuất ví dụ mới. Mỗi thẻ mới có criteria gồm question_kind và 1–3 concepts."
         " Mỗi ý phải có expected_core_points cụ thể bám đề, accepted_equivalents, misconception_signals,"
-        " clarify_prompt trung lập và knowledge_basis. Viết tiếng Việt có dấu khi ngôn ngữ là vi."
+        " clarify_prompt trung lập và knowledge_basis. Viết tiếng Việt có dấu khi ngôn ngữ là vi, kể cả title. title là tên ngắn của ý kiến thức, không phải tên lớp hay tên kỹ năng."
         " Không suy diễn tên thư viện từ tên biến."
         if _practice_assessment_enabled() and scope.mode == "STUDENT"
         else ""
@@ -279,7 +275,14 @@ def _build_prompt(
         else (
             "Nếu có review, hỏi theo topic trên đúng source_key đó, dùng concept_id đã cho, nêu lý do ôn ngắn gọn. Khi repeated hãy đổi tình huống. Khi challenge=apply hỏi về ca biên. Ưu tiên giúp sinh viên giải thích luồng, tự kiểm tra kiến thức và luyện xử lý tình huống trên mã đã chọn. Định dạng trường JSON SV: KHÔNG trả listening_points hay follow_up_hint. "
             + ("Khi kind=ANSWER, trả thêm object feedback gồm clear_points, code_verified, gaps, practice_tip, source_keys (tách phần nói rõ khỏi phần code xác nhận). "
-               if scope.practice_mode == "GUIDED" else "Đang ở chế độ MOCK: khi bỏ qua, chuyển chủ đề ngay. Khi lệch câu hỏi hoặc mâu thuẫn với đoạn mã, hỏi làm rõ trung lập tối đa một lần. Không giảng đáp án. Chỉ đưa câu tiếp theo, đánh giá nội bộ qua concept_observations (KHÔNG gửi feedback). ")
+               if scope.practice_mode == "GUIDED" else "Đang ở chế độ MOCK: nhận xét chỉ có ở cuối buổi. Khi bỏ qua, chuyển chủ đề ngay. Câu tiếp theo KHÔNG được khen, chê, sửa lỗi, nhắc lại lời SV, hỏi lại câu vừa trả lời hay để lộ câu trả lời đúng hoặc sai. "
+               "Dùng câu trả lời để chọn hướng: trả lời tốt thì sang một sự việc khó hơn, trả lời thiếu hoặc sai thì sang một sự việc MỚI chạm cùng ý đó, không biết thì sự việc nhỏ và dễ hơn. Đánh giá nội bộ qua concept_observations (KHÔNG gửi feedback). "
+               "Với kỹ năng có nguồn, điền code_anchor TRƯỚC: chép nguyên văn một dòng trong snippet được trích (một điều kiện, lời gọi, giá trị hoặc nhánh lỗi) quyết định câu trả lời. "
+               "Rồi viết sự việc khiến đúng dòng đó chạy hoặc không chạy, và hỏi hậu quả mà người dùng hay hệ thống gặp phải. KHÔNG hỏi tên annotation, decorator, thuộc tính, cú pháp hay thư viện. "
+               "Mỗi question tối đa 40 từ. KHÔNG gợi ý cách sửa hay nhắc tên giải pháp (ví dụ 'nếu bạn thêm danh sách thu hồi'). KHÔNG kể trong question mã đang gọi gì, đang có gì hay thiếu gì: để SV tự đọc mã và nói ra. "
+               "Khi lập thẻ mở đầu, thêm deeper_question: một sự việc KHÁC trên đúng đoạn mã đó, khó hơn một bậc (ca biên, lỗi giữa chừng, tải tăng), cũng theo situation_rule. "
+               "Nếu kỹ năng có focus trong skill_evidence_levels: viết một sự việc mới trên nguồn của kỹ năng để SV phải dùng lại đúng ý focus.title mà buổi trước còn vướng (focus.note), và đặt concept_id của ý đó bằng focus.concept_id. "
+               "Nếu không nguồn nào chạm tới ý đó thì bỏ qua focus và không dùng concept_id của nó. Không nhắc tới buổi trước hay focus trong question. ")
             + "Khi kind=HINT, trả object hint gồm hint_text và source_keys (không lộ nguyên đáp án)."
             + assess_note
         )
@@ -290,6 +293,8 @@ def _build_prompt(
         card_count = _target_card_count(scope.duration_minutes, len(target_skills))
         task_instruction = (
             f"Lập ĐỦ {card_count} thẻ câu hỏi phỏng vấn, mỗi kỹ năng trong jd_skills tối đa một thẻ, theo đúng situation_rule. "
+            + ("asked_before là các câu SV đã gặp ở buổi trước: không dùng lại sự việc hay cách hỏi của chúng. " if asked_before else "")
+            +
             "Nếu một hit nguồn nhắc tới hàm/class/test/DTO khác cần đọc rõ trước khi hỏi -> gọi find_symbol / read_context / search_code trước. "
             "Nếu các nguồn hiện có đã đủ cụ thể hoặc rõ ràng thiếu nguồn -> trả action='finish' ngay."
         )
@@ -338,6 +343,28 @@ def _build_prompt(
         + json.dumps(untrusted, ensure_ascii=False)
         + "\n</UNTRUSTED_DATA>"
     )
+
+
+def _usable_deeper(text, key, card, sources, asked):
+    row = sources[key]
+    return bool(text and is_situational(text) and safe_reply(text, "deep") and not reveals_verdict(text)
+                and not asks_for_a_name(text) and not describes_the_code(text) and not hands_over_the_fix(text)
+                and len(text.split()) <= SPOKEN_WORDS
+                and not near_duplicate(text, [card["question"], *asked], 0.6)
+                and grounded(text, dict(phase="deep", source_keys=[key]), {key: dict(file=row["file_path"], code=row["snippet"])}))
+
+
+def _label_focus(cards, evidence):
+    """Tell the student why an old gap comes back, only when the question really carries that gap."""
+    for card in cards:
+        focus = (evidence.get(card["skill_key"]) or {}).get("focus")
+        raw = card.get("raw_criteria")
+        concepts = raw.get("concepts") if focus and isinstance(raw, dict) else None
+        if any(isinstance(c, dict) and c.get("concept_id") == focus["concept_id"] for c in concepts or []):
+            for concept in concepts:
+                if concept.get("concept_id") == focus["concept_id"]:
+                    concept["title"] = focus["title"]
+            card["purpose"] = f"{focus['reason']} · {focus['title']}"
 
 
 def _visible_sources(evidence, sources_map):
@@ -465,14 +492,19 @@ def _needs_repair(card: dict[str, Any], scope: SessionScope) -> bool:
         return True
     if scope.mode == "EMPLOYER":
         return len(card["listening_points"]) < 2 or not card["follow_up_hint"]
-    return scope.practice_mode == "MOCK" and not safe_reply(card["question"], "deep")
+    return scope.practice_mode == "MOCK" and (not safe_reply(card["question"], "deep") or not card.get("anchored", True)
+                                            or len(card["question"].split()) > SPOKEN_WORDS)
 
 
 def _card_schema(schema: dict[str, Any], mode: str) -> dict[str, Any]:
     """HR cards are incomplete without the notes that tell the interviewer what to listen for."""
-    if mode != "EMPLOYER":
-        return schema
     schema = copy.deepcopy(schema)
+    if mode != "EMPLOYER":
+        item = schema["properties"]["cards"]["items"]
+        # Written before the question, so the event is built around a line that can decide the answer.
+        item["properties"] = {"skill_key": item["properties"]["skill_key"], "code_anchor": {"type": "string"}, **item["properties"],
+                              "deeper_question": {"type": "string"}}
+        return schema
     schema["properties"]["cards"]["items"]["required"] += ["listening_points", "follow_up_hint"]
     return schema
 
@@ -544,6 +576,8 @@ def _ground_cards(
     if kind in ("FINISH", "HINT"):
         return []
     valid_sources = set(sources_map.keys())
+    mock = scope.mode == "STUDENT" and getattr(scope, "practice_mode", None) == "MOCK"
+    mock_answer = kind == "ANSWER" and mock
     max_cards = _target_card_count(scope.duration_minutes, len(target_skills)) if kind == "PREPARE" else 1
     grounded: list[dict[str, Any]] = []
     if isinstance(raw_cards, list):
@@ -582,6 +616,12 @@ def _ground_cards(
             if getattr(scope, "language", "vi") != "en" and lost_accents(question):
                 logger.info("Evi card dropped: Vietnamese without diacritics (%s)", sk)
                 continue
+            if mock and (asks_for_a_name(question) or describes_the_code(question) or hands_over_the_fix(question)):
+                logger.info("Evi card dropped: trivia or a claim about the code (%s) %s", sk, question[:200])
+                continue
+            if mock_answer and reveals_verdict(question):
+                logger.info("Evi card dropped: the question comments on the previous answer (%s)", sk)
+                continue
             limitations = strip_source_keys(raw.get("limitations"), sources_map)
             if level != "none" and _ABSENCE_CLAIM.search(limitations):
                 limitations = _SNIPPET_ONLY
@@ -608,13 +648,16 @@ def _ground_cards(
                     "skill_key": sk,
                     "skill_name": entry.get("skillName") or sk,
                     "question": question[:800],
-                    "purpose": strip_source_keys(raw.get("purpose"), sources_map)[:300] or None,
+                    # The student sees the purpose, so a follow-up must not explain why it was chosen.
+                    "purpose": None if mock_answer else strip_source_keys(raw.get("purpose"), sources_map)[:300] or None,
                     "evidence_level": level,
                     "source_keys": skeys,
                     "limitations": limitations[:500] if limitations else None,
                     "minutes": minutes_int,
                     "listening_points": listening_points,
                     "follow_up_hint": follow_up_hint[:400] if follow_up_hint else None,
+                    "anchored": level == "none" or not mock or quotes_code(raw.get("code_anchor"), [sources_map[k]["snippet"] for k in skeys]),
+                    "deeper": strip_source_keys(raw.get("deeper_question"), sources_map)[:800] if mock and level != "none" else None,
                     "raw_criteria": raw.get("criteria") if scope.mode == "STUDENT" else None,
                 }
             )
@@ -770,6 +813,46 @@ def _load_ordered_reviews(cur, session_id: str) -> list[dict[str, Any]]:
     return rows
 
 
+def _visited_card_ids(cur, session_id: str) -> set[str]:
+    cur.execute(
+        """
+        SELECT DISTINCT COALESCE(answered_card_id::text, payload_json->>'cardId')
+        FROM interview_turns
+        WHERE session_id = %s::uuid AND status = 'SUCCEEDED' AND kind IN ('ANSWER', 'SKIP')
+        """,
+        (session_id,),
+    )
+    return {row[0] for row in cur.fetchall() if row[0]}
+
+
+def _stay_on_skill(cards, active) -> bool:
+    # Skipped or not, every opened question of this skill counts. An unopened one is never its successor.
+    return sum(c["skill_key"] == active["skill_key"] for c in cards) < QUESTIONS_PER_SKILL
+
+
+def _advance(cur, scope, kind, payload, cards, active):
+    """Open the next prepared question of the plan at once. None when a new question has to be written."""
+    if not hasattr(cur, "fetchall"):
+        return None
+    visited = _visited_card_ids(cur, scope.session_id)
+    if kind == "SWITCH_SKILL":
+        card = next_card(cards, visited, getattr(scope, "active_card_id", None), skill=payload.get("skillKey"))
+    elif not active:
+        return None
+    elif kind == "ANSWER" and _stay_on_skill(cards, active):
+        return None
+    else:
+        card = next_card(cards, visited, active["id"], leaving=active["skill_key"])
+    if card is None:
+        return None
+    payload["result"] = dict(card_ids=[], question_fallback_used=False, feedback_fallback_used=False,
+                             hint_fallback_used=False, summary_fallback_used=False, citation_retry=False,
+                             fallback_used=False, prepared_card=card["id"])
+    return dict(session_status="ACTIVE", approved_question=card["question"],
+                answered_card_id=active["id"] if kind == "ANSWER" else None, active_card_id=card["id"],
+                payload_json=payload, timing_json={}, token_usage={})
+
+
 def run_turn(
     cur,
     scope: SessionScope,
@@ -778,17 +861,19 @@ def run_turn(
     payload: dict[str, Any] | None,
     *,
     llm_fn=None,
+    final=True,
 ) -> dict[str, Any]:
     """Execute one interview turn via bounded tool loop + schema-validated Gemini decisions."""
     payload = dict(payload or {})
     if scope.mode == "STUDENT" and getattr(scope, "practice_mode", "GUIDED") == "MOCK" and kind == "HINT":
         raise ValueError("Chế độ thi thử không hỗ trợ gợi ý.")
     selected = list(scope.selected_skill_keys) or [s["skillKey"] for s in scope.skills_snapshot]
-    learning = {}
+    learning, asked_before = {}, []
     if scope.mode == "STUDENT" and kind == "PREPARE":
-        from .learning_memory import review_plan
+        from .learning_memory import recent_questions, review_plan
         names = {s["skillKey"]:s["skillName"] for s in scope.skills_snapshot}
         learning, targets = review_plan(cur, scope, [names[k] for k in selected if k in names])
+        asked_before = recent_questions(cur, scope)
         positions = {n:i for i,n in enumerate(targets)}
         selected.sort(key=lambda k: positions.get(names.get(k),len(targets)))
     sources_map = _load_session_sources_map(cur, scope.session_id)
@@ -811,13 +896,24 @@ def run_turn(
         target_skills = [requested] if requested else selected[:1]
     if not target_skills or any(k not in selected for k in target_skills):
         raise ValueError("Unknown interview skill")
+    assess_enabled = _practice_assessment_enabled() and scope.mode == "STUDENT"
+    mock = scope.mode == "STUDENT" and getattr(scope, "practice_mode", None) == "MOCK"
+    if mock and assess_enabled and kind in ("ANSWER", "SKIP", "SWITCH_SKILL"):
+        if moved := _advance(cur, scope, kind, payload, existing_cards, active):
+            # The answer is reviewed with the others when the session ends.
+            return moved
+    # Nothing is prepared any more: write a question for the skill discussed least, as after a skip.
+    answered_id = None
+    if (mock and assess_enabled and kind == "ANSWER" and active and len(selected) > 1
+            and not _stay_on_skill(existing_cards, active)):
+        answered_id, kind = active["id"], "SKIP"
     skipped_sources: list[str] = []
     if kind == "SKIP" and scope.mode == "STUDENT" and active:
         # Leave the skipped subject. Prefer the selected skill that has been discussed least.
         skipped_sources = list(active["source_keys"])
         others = [k for k in selected if k != active["skill_key"]]
         if others:
-            asked = [c["skill_key"] for c in existing_cards if c.get("origin_turn_kind") != "PREPARE"]
+            asked = [c["skill_key"] for c in existing_cards if mock or c.get("origin_turn_kind") != "PREPARE"]
             start = selected.index(active["skill_key"])
             others.sort(key=lambda k: (asked.count(k), (selected.index(k) - start) % len(selected)))
             target_skills = [others[0]]
@@ -838,6 +934,25 @@ def run_turn(
             fresh = [k for k in ev["source_keys"] if k not in skipped_sources]
             if any(k not in ev.get("context_keys", []) for k in fresh):
                 ev["source_keys"] = fresh
+        if mock and kind == "PREPARE":
+            # Follow the plan, and take new skills in the order the student's own code can support them.
+            from .learning_planner import plan
+            from .practice_quality import strong_keys
+
+            def support(key):
+                ev = skill_evidence.get(key) or {}
+                own = [k for k in ev.get("source_keys", []) if k not in ev.get("context_keys", [])]
+                return 0 if strong_keys(own, sources_map) else 1 if own else 2
+            by_name = {names[k]: k for k in sorted((k for k in selected if k in names), key=support)}
+            targets = plan(list(by_name), learning)
+            selected = [by_name[n] for n in targets]
+            target_skills = selected[:_target_card_count(scope.duration_minutes, len(selected))]
+            skill_evidence = {k: skill_evidence[k] for k in target_skills if k in skill_evidence}
+            for ev in skill_evidence.values():
+                # A data holder or a constant gives nothing to reason about when a real method is available.
+                own = [k for k in ev["source_keys"] if k not in ev.get("context_keys", [])]
+                ev["source_keys"] = strong_keys(own, sources_map) + [k for k in ev["source_keys"] if k not in own] \
+                    if strong_keys(own, sources_map) else ev["source_keys"]
         if learning:
             from .learning_planner import target_source
             from .practice_quality import strong_keys
@@ -849,6 +964,8 @@ def run_turn(
                     repeated, key = match
                     ev["review"] = dict(targets[name], source_key=key, repeated=repeated,
                                         concept_id=learning[name]["concept_id"])
+                elif focus := focus_for(learning.get(name), targets.get(name)):
+                    ev["focus"] = focus
     else:
         for sk in target_skills:
             entry = scope.skill_by_key(sk) or {}
@@ -865,7 +982,6 @@ def run_turn(
                 "context_keys": [k for k in skeys if sources_map[k]["origin"] != "INITIAL_HIT"],
             }
 
-    assess_enabled = _practice_assessment_enabled() and scope.mode == "STUDENT"
     active_criteria: dict[str, Any] | None = None
     if assess_enabled and kind == "ANSWER" and active:
         active_criteria = criteria.load_card_criteria(cur, scope.session_id, active["id"])
@@ -883,11 +999,13 @@ def run_turn(
     last_reason_code: str | None = None
     grounded_cards = []
     drafts: dict[str, dict[str, Any]] = {}
-    asked_questions = [c["question"] for c in existing_cards]
+    asked_questions = [c["question"] for c in existing_cards] + asked_before
     retried = False
     stop_tools = False
     needs_cards = kind not in ("HINT", "FINISH")
-    skip_model_for_empty_finish = kind == "FINISH" and scope.mode == "STUDENT" and answered_ids is not None and len(summary_cards) == 0
+    # With sealed reviews the final report is built from them, so a separate headline call adds nothing.
+    skip_model_for_empty_finish = kind == "FINISH" and scope.mode == "STUDENT" and (
+        assess_enabled or answered_ids is not None and len(summary_cards) == 0)
 
     while not skip_model_for_empty_finish:
         can_ask, stop_reason = budget.can_call_model()
@@ -907,7 +1025,7 @@ def run_turn(
         prompt = _build_prompt(
             scope,
             kind,
-            payload,
+            {k: v for k, v in payload.items() if k != "answer"} if answered_id else payload,
             skill_evidence,
             sources_map,
             summary_cards if kind == "FINISH" else existing_cards,
@@ -917,6 +1035,7 @@ def run_turn(
             scope.language if hasattr(scope, "language") else "vi",
             finish_only=grace_synthesis or retried or stop_tools,
             active_criteria=active_criteria,
+            asked_before=asked_before,
         )
         must_finish = (
             grace_synthesis
@@ -943,6 +1062,7 @@ def run_turn(
                     remaining,
                     _validate_decision,
                     max_attempts=max(1, min(2, budget.max_model_calls - budget.model_calls)),
+                    first_seconds=14.0 if kind == "PREPARE" else 9.0,
                 )
             else:
                 decision, usage = model_caller(
@@ -981,7 +1101,7 @@ def run_turn(
                     last_reason_code = "INCOMPLETE_CARDS"
                     todo = [k for k in target_skills if k not in complete][:wanted - len(complete)]
                     tool_observations.append({"system": (
-                        f"INCOMPLETE_CARDS: trả thêm thẻ cho đúng các skill_key {json.dumps(todo, ensure_ascii=False)}. "
+                        f"INCOMPLETE_CARDS: thẻ trước bị loại vì chưa phải tình huống, hỏi tên gọi, kể sẵn mã đang làm gì, hoặc code_anchor không có trong snippet. Trả thêm thẻ cho đúng các skill_key {json.dumps(todo, ensure_ascii=False)}. "
                         "Mỗi thẻ phải theo situation_rule, câu đầu kể sự việc chứ không mở bằng tên tệp hay tên lớp, có source_keys đúng kỹ năng trong available_sources "
                         "và đủ listening_points, follow_up_hint nếu là HR.")})
                     continue
@@ -989,7 +1109,7 @@ def run_turn(
                 grounded_cards = sorted(drafts.values(), key=lambda c: order[c["skill_key"]])[:wanted]
                 final_decision = decision
                 break
-            if not active_criteria:
+            if mock or not active_criteria:
                 grounded_cards = fresh
             missing_review = (not decision.get("concept_observations") if active_criteria
                               else guided_answer and not decision.get("feedback"))
@@ -1050,7 +1170,15 @@ def run_turn(
         from .practice_quality import prepare_cards
         if learning:
             grounded_cards.sort(key=lambda c: selected.index(c["skill_key"]))
+        drafted = {id(c): (c["question"], list(c["source_keys"])) for c in grounded_cards}
         prepare_cards(grounded_cards, skill_evidence, sources_map, scope.language == "en", asked_questions)
+        for card in grounded_cards:
+            # The deeper question belongs to the snippet it was written for.
+            deeper = card.get("deeper") or ""
+            keys = card["source_keys"]
+            if not (len(keys) == 1 and keys[0] in drafted[id(card)][1] and _usable_deeper(deeper, keys[0], card, sources_map, asked_questions)):
+                card["deeper"] = None
+        _label_focus(grounded_cards, skill_evidence)
 
     review_obj = None
     followup = None
@@ -1068,9 +1196,11 @@ def run_turn(
             prior_clarify_count=int(confirmed),
             technical_error=final_decision is None,
         )
-        grounded_cards, followup = practice_followup.choose_question(
-            active, active_criteria, review_obj, grounded_cards, scope.language,
-        )
+        if not mock:
+            # A mock interview never asks the same thing again: that would tell the student the answer was wrong.
+            grounded_cards, followup = practice_followup.choose_question(
+                active, active_criteria, review_obj, grounded_cards, scope.language,
+            )
         if followup:
             question_fallback_used = False
 
@@ -1219,6 +1349,10 @@ def run_turn(
             summary_fallback_used = not skip_model_for_empty_finish
             result_block["summary_fallback_used"] = summary_fallback_used
         if assess_enabled:
+            late = deferred_review.complete(cur, scope, sources_map, final=final, caller=llm_fn)
+            budget.model_calls += late["model_calls"]
+            budget.input_tokens += late["input_tokens"]
+            budget.output_tokens += late["output_tokens"]
             ordered_reviews = _load_ordered_reviews(cur, scope.session_id)
             result_block["summary"] = practice_summary.build_practice_summary(
                 ordered_reviews,
@@ -1270,7 +1404,7 @@ def run_turn(
         next_session_status = "ACTIVE"
 
     approved_question = grounded_cards[0]["question"] if grounded_cards else (result_block.get("summary", {}).get("headline"))
-    answered_card_id = active["id"] if (scope.mode == "STUDENT" and kind == "ANSWER" and active) else None
+    answered_card_id = answered_id or active["id"] if (scope.mode == "STUDENT" and (answered_id or kind == "ANSWER") and active) else None
     active_card_id = inserted_card_ids[0] if (scope.mode == "STUDENT" and inserted_card_ids) else None
     return {
         "session_status": next_session_status,

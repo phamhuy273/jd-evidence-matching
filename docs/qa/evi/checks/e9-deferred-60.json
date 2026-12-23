@@ -1,0 +1,304 @@
+{
+ "rows": [
+  {
+   "id": "Q01-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q01-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q01-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q01-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q01-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q02-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q02-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q02-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q02-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q02-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q03-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q03-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q03-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q03-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q03-alternative",
+   "kind": "alternative",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q04-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q04-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q04-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q04-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q04-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q05-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q05-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q05-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q05-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q05-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q06-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q06-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q06-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q06-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q06-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q07-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q07-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q07-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q07-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q07-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q08-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q08-partial",
+   "kind": "partial",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q08-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q08-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q08-alternative",
+   "kind": "alternative",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q09-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q09-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q09-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q09-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q09-alternative",
+   "kind": "alternative",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q10-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q10-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q10-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q10-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q10-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q11-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q11-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q11-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q11-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q11-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q12-correct",
+   "kind": "correct",
+   "label": "UNDERSTOOD"
+  },
+  {
+   "id": "Q12-partial",
+   "kind": "partial",
+   "label": "PARTIAL"
+  },
+  {
+   "id": "Q12-wrong",
+   "kind": "wrong",
+   "label": "SAI-CẦN-XEM-LẠI"
+  },
+  {
+   "id": "Q12-uncertain",
+   "kind": "uncertain",
+   "label": "INSUFFICIENT"
+  },
+  {
+   "id": "Q12-alternative",
+   "kind": "alternative",
+   "label": "UNDERSTOOD"
+  }
+ ]
+}

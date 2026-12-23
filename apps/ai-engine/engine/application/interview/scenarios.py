@@ -209,6 +209,43 @@ def is_situational(question):
     return bool(_EVENT_OPENING.match((question or "").strip()))
 
 
+_NAME_TRIVIA = re.compile(
+    r"\b(?:annotation|decorator|chú thích|từ khóa|cú pháp|thư viện|thuộc tính|tham số cấu hình)\b[^.?!]{0,24}\bnào\b|"
+    r"\b(?:những|các) (?:thuộc tính|annotation|decorator|trường) nào\b|\bwhich (?:annotation|decorator|keyword|library|property)\b", re.I)
+# "đang gọi dispatch(...)" reports the code. "người dùng đang dùng token cũ" is an ordinary event.
+_CALL_REPORT = re.compile(
+    r"\bđang (?:gọi|sử dụng|dùng|cấu hình|khai báo)\s+(?:hàm\s+|lớp\s+|phương thức\s+)?[`'\"@]?"
+    r"(?:[a-z]+[A-Z]\w*|[A-Z][a-z]+[A-Z]\w*|\w+\()")
+_ABSENCE_REPORT = re.compile(
+    r"\b(?:chưa|không) có (?:logic|cơ chế|đoạn|bước|phần) (?:kiểm tra|xử lý|xác thực)|\bthiếu (?:logic|cơ chế|bước) ", re.I)
+
+
+def asks_for_a_name(question):
+    """Recalling the name of an annotation or a property shows memory, not understanding."""
+    return bool(_NAME_TRIVIA.search(question or ""))
+
+
+def describes_the_code(question):
+    """The student should read the code. A question that already reports it gives the answer away or misstates it."""
+    return bool(_CALL_REPORT.search(question or "") or _ABSENCE_REPORT.search(question or ""))
+
+
+_FIX_GIVEN = re.compile(
+    r"\bnếu bạn (?:thêm|dùng|sử dụng|đổi|thay|lưu|áp dụng)\b|\bsửa ở đâu để\b|\bbằng cách (?:thêm|dùng|sử dụng|kiểm tra)\b|"
+    r"\bif you (?:add|use|store|replace)\b", re.I)
+
+
+def hands_over_the_fix(question):
+    """Naming the remedy inside the question answers it for the student."""
+    return bool(_FIX_GIVEN.search(question or ""))
+
+
+def quotes_code(anchor, snippets):
+    """The line that decides the answer must really be in the cited code."""
+    wanted = "".join((anchor or "").split())
+    return len(wanted) >= 6 and any(wanted in "".join(text.split()) for text in snippets)
+
+
 def _words(text):
     return set(re.findall(r"\w+", (text or "").casefold()))
 

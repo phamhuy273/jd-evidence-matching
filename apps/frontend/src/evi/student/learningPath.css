@@ -1,0 +1,28 @@
+.learning-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.evi-setup-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.learning-path header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.learning-path h3 { margin: 0; font: 700 1.2rem/1.35 var(--font-display); }
+.learning-path h4 { margin: 4px 0 0; font-size: 1rem; }
+.learning-path p { margin: 0; line-height: 1.6; }
+.learning-path ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.learning-path li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  padding: 10px 0;
+  border-top: 1px solid var(--divider);
+}
+.learning-path li::before { content: counter(step); grid-row: span 2; color: var(--evi-text); font-weight: 700; }
+.learning-path li span { color: var(--text-muted); }
+.learning-path details { border-top: 1px solid var(--divider); padding-top: 10px; }
+.learning-path summary { cursor: pointer; min-height: 32px; }
+.learning-path [data-level] { color: var(--text-muted); font-size: .92rem; }
+.learning-path [data-level="understood"] { color: var(--success-text); }
+.learning-path [data-level="misconception"] { color: var(--danger-text); }
+.learning-topic { display: grid; justify-items: start; gap: 6px; padding: 10px 0 14px; }

@@ -46,13 +46,14 @@ def qa():
         cur.execute("CREATE SCHEMA test_learning")
         cur.execute("SET LOCAL search_path=test_learning,public")
         for table in ("interview_sessions","interview_sources","interview_cards","evi_dialogue",
-                      "evi_native_tickets","practice_turn_reviews","interview_turns"):
+                      "evi_native_tickets","practice_turn_reviews","interview_turns","practice_card_criteria"):
             cur.execute(f"CREATE TABLE {table} (LIKE public.{table} INCLUDING ALL)")
         cur.execute("CREATE TABLE users(id uuid PRIMARY KEY)")
         cur.execute("CREATE TABLE job_descriptions(id uuid, title text, level text)")
         cur.execute("CREATE TABLE interview_memory(session_id uuid references interview_sessions ON DELETE CASCADE, skill text,status text,topic text, primary key(session_id,skill))")
         from pathlib import Path
-        sql = (Path(__file__).resolve().parents[2]/"database/init/10-LearningMemory.sql").read_text(encoding="utf8")
+        folder = Path(__file__).resolve().parents[2]/"database/init"
+        sql = "\n".join((folder/name).read_text(encoding="utf8") for name in ("10-LearningMemory.sql","11-LearningPath.sql"))
         cur.execute(sql)
         cur.execute(sql)
         yield cur
@@ -400,3 +401,152 @@ def test_delete_uses_owning_schema_even_with_another_search_path(qa):
     for table in ("interview_memory","evi_learning_observations"):
         qa.execute(f"SELECT count(*) FROM test_learning.{table}")
         assert qa.fetchone()==(0,)
+
+
+def finished(cur, scope, *concepts):
+    from engine.application.interview.learning_memory import record_finish
+    summary = dict(concepts=list(concepts))
+    record_finish(cur,scope,dict(session_status="COMPLETED",payload_json={"result":{"summary":summary}}))
+    return summary["concepts"]
+
+
+WRONG = dict(skillName="Java",conceptId="java.pool",title="Giới hạn luồng",level="INSUFFICIENT",answerTurnId="t",
+             reasonCode="NEEDS_CLARIFICATION",possibleContradiction="Bạn nói pool tự tăng vô hạn, mã đặt tối đa 8.",
+             evidenceLevel="intent_match",sourceKeys=[],support="INDEPENDENT")
+
+
+def test_one_wrong_answer_is_remembered_and_closed_only_by_a_retest(qa):
+    from engine.application.interview.learning_memory import history, learning_path
+    from engine.application.interview.learning_planner import focus_for, plan
+    owner = str(uuid4())
+    a,b,c = [session(qa,owner,i) for i in (5,3,0)]
+    finished(qa,a,WRONG)
+    row = history(qa,b,["Java"])["Java"]
+    assert (row["level"],row["conflict"],row["focus_title"]) == ("PARTIAL",True,"Giới hạn luồng")
+    focus = focus_for(row,plan(["Java"],{"Java":row})["Java"])
+    assert "tối đa 8" in focus["note"]
+    path = learning_path(qa,owner,["Java","Database"])
+    assert path["next"][0]["skillName"]=="Java" and path["next"][0]["topic"]=="Giới hạn luồng"
+    assert path["untried"]==["Database"] and path["skills"][0]["topics"][0]["sessionId"]==a.session_id
+    # Doing well on another idea does not close the old gap.
+    good = dict(skillName="Java",level="UNDERSTOOD",answerTurnId="t",evidenceLevel="none",support="INDEPENDENT")
+    finished(qa,b,dict(good,conceptId="java.streams",title="Stream"))
+    assert history(qa,c,["Java"])["Java"]["focus_title"]=="Giới hạn luồng"
+    item, = finished(qa,c,dict(good,conceptId=focus["concept_id"],title=focus["title"]))
+    assert item["previous_status"]=="Cần hiểu thêm" and not item["transferred"]
+    after = history(qa,session(qa,owner),["Java"])["Java"]
+    assert after["level"]=="UNDERSTOOD"
+
+
+def test_path_hides_other_owners_and_respects_exclusion_and_opt_out(qa):
+    from engine.application.interview.learning_memory import learning_path
+    owner = str(uuid4())
+    finished(qa,session(qa,owner,1),WRONG)
+    assert not learning_path(qa,str(uuid4()),["Java"])["skills"]
+    qa.execute("UPDATE evi_learning_observations SET excluded_at=now()")
+    assert not learning_path(qa,owner,["Java"])["skills"]
+    qa.execute("UPDATE evi_learning_observations SET excluded_at=NULL")
+    assert learning_path(qa,owner,["Java"])["skills"]
+    qa.execute("INSERT INTO evi_learning_preferences VALUES (%s,false)",(owner,))
+    path = learning_path(qa,owner,["Java"])
+    assert not path["skills"] and not path["next"]
+
+
+def pending_answer(cur, scope, text, key):
+    from psycopg.types.json import Jsonb
+    from engine.application.interview.criteria import build_and_validate_criteria
+    question = "Khách bấm gửi hai lần. Transaction rollback khi nào?"
+    cur.execute("""INSERT INTO interview_cards(session_id,skill_key,skill_name,question,evidence_level)
+        VALUES (%s,'2','Database',%s,'none') RETURNING id""",(scope.session_id,question))
+    card = cur.fetchone()[0]
+    frozen = build_and_validate_criteria(dict(skill_name="Database",question=question,evidence_level="none"),{},{})
+    cur.execute("INSERT INTO practice_card_criteria(session_id,card_id,question_kind,criteria_json) VALUES (%s,%s,'EXPLAIN',%s)",
+                (scope.session_id,card,Jsonb(frozen)))
+    cur.execute("""INSERT INTO interview_turns(session_id,kind,status,request_key,request_hash,payload_json,answered_card_id,created_at)
+        VALUES (%s,'ANSWER','SUCCEEDED',%s,'h',%s,%s,clock_timestamp()) RETURNING id""",
+        (scope.session_id,key,Jsonb({"answer":text}),card))
+    return cur.fetchone()[0], frozen["concepts"][0]["conceptId"]
+
+
+def test_missing_reviews_are_filled_at_the_end_and_survive_overload(qa):
+    from engine.application.interview import deferred_review as dr
+    from engine.application.interview.agent import _load_ordered_reviews
+    scope = session(qa,str(uuid4()),status="ACTIVE")
+    scope.language = "vi"
+    lost, cid = pending_answer(qa,scope,"Rollback khi có lỗi giữa chừng.","a")
+    pending_answer(qa,scope,"Em không biết câu này.","b")
+    # One review was already recorded as unavailable while the provider was overloaded.
+    qa.execute("""INSERT INTO practice_turn_reviews(session_id,answer_turn_id,review_status) VALUES (%s,%s,'UNAVAILABLE')""",
+               (scope.session_id,lost))
+    def down(*_):
+        raise dr.AgentProviderError("PROVIDER_ERROR","503")
+    with pytest.raises(dr.ReviewUnavailable):
+        dr.complete(qa,scope,{},final=False,caller=down)
+    calls = []
+    def model(prompt,schema,seconds,parse):
+        calls.append(prompt)
+        assert "không biết câu này" not in prompt
+        return parse({"reviews":[{"answer_id":1,"concept_observations":[dict(concept_id=cid,proposed_level="UNDERSTOOD",
+            answer_evidence="Rollback khi có lỗi giữa chừng.",correct_part="Nêu đúng rollback")]}]}),{"attempts":1}
+    assert dr.complete(qa,scope,{},caller=model)["model_calls"]==1
+    qa.execute("UPDATE practice_turn_reviews r SET answered_card_id=t.answered_card_id FROM interview_turns t WHERE t.id=r.answer_turn_id")
+    rows = _load_ordered_reviews(qa,scope.session_id)
+    assert [r["review_json"]["concepts"][0]["level"] for r in rows]==["UNDERSTOOD","PARTIAL"]
+    dr.complete(qa,scope,{},caller=model)
+    assert len(calls)==1
+
+
+def test_last_attempt_records_unavailable_instead_of_looping(qa):
+    from engine.application.interview import deferred_review as dr
+    scope = session(qa,str(uuid4()),status="ACTIVE")
+    scope.language = "vi"
+    pending_answer(qa,scope,"Rollback khi có lỗi giữa chừng.","a")
+    def down(*_):
+        raise dr.AgentProviderError("PROVIDER_ERROR","503")
+    dr.complete(qa,scope,{},final=True,caller=down)
+    qa.execute("SELECT review_status FROM practice_turn_reviews")
+    assert qa.fetchall()==[("UNAVAILABLE",)]
+
+
+def test_plan_opens_each_prepared_skill_after_two_questions():
+    from engine.application.interview.agent import _advance, _stay_on_skill
+    cards = [dict(id=k,skill_key=k,origin_turn_kind="PREPARE",question=k) for k in ("java","sql","jwt")]
+    class Cur:
+        visited = []
+        def execute(self,*_): pass
+        def fetchall(self): return [(v,) for v in self.visited]
+    cur, scope = Cur(), Scope(session_id="s",active_card_id="java")
+    assert _stay_on_skill(cards,cards[0]) and _advance(cur,scope,"ANSWER",{},cards,cards[0]) is None
+    follow = dict(id="java2",skill_key="java",origin_turn_kind="ANSWER",question="java2")
+    cards.append(follow)
+    cur.visited = ["java"]
+    out = _advance(cur,scope,"ANSWER",{"answer":"x"},cards,follow)
+    assert out["active_card_id"]=="sql" and out["answered_card_id"]=="java2"
+    assert _advance(cur,scope,"SKIP",{},cards,cards[1])["active_card_id"]=="jwt"
+    assert _advance(cur,scope,"SWITCH_SKILL",{"skillKey":"jwt"},cards,None)["active_card_id"]=="jwt"
+    cur.visited = ["java","java2","sql","jwt"]
+    assert _advance(cur,scope,"ANSWER",{},cards,follow) is None
+
+
+@pytest.mark.parametrize("text,bad",[("Đúng rồi. Máy chủ mất điện, dữ liệu ra sao?",True),
+                                      ("Máy chủ vừa mất điện. Đoạn mã trong A.java phản ứng ra sao?",False)])
+def test_next_question_never_grades_the_last_answer(text,bad):
+    from engine.application.interview.response_guard import reveals_verdict
+    assert reveals_verdict(text)==bad
+
+
+def test_report_mentions_an_earlier_mistake_after_a_later_right_answer():
+    from engine.application.interview.practice_summary import build_practice_summary
+    cards = [dict(id=i,skill_key="j",skill_name="Java",question=i,source_keys=[],evidence_level="none",origin_turn_kind="ANSWER") for i in "ab"]
+    base = dict(conceptId="java.pool",title="Giới hạn luồng",support="INDEPENDENT")
+    rows = [dict(answer_turn_id=i,answered_card_id=i,review_status="READY",review_json={"concepts":[dict(base,**c)]}) for i,c in
+            (("a",dict(level="INSUFFICIENT",possibleContradiction="Pool không tăng vô hạn.")),("b",dict(level="UNDERSTOOD",correctPart="Tối đa 8.")))]
+    concept, = build_practice_summary(rows,cards,{})["concepts"]
+    assert concept["displayLabel"]=="Đã hiểu ở câu sau" and concept["earlierContradiction"]=="Pool không tăng vô hạn."
+
+
+def test_equal_gaps_follow_the_order_shown_to_the_student():
+    from engine.application.interview.learning_planner import plan
+    row = dict(level="PARTIAL",assessed_at=TODAY)
+    past = {"Docker":row,"REST API":row}
+    assert [n for n in plan(["REST API","Node","Docker"],past,TODAY) if n in past]==["Docker","REST API"]

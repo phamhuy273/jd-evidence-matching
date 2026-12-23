@@ -62,20 +62,6 @@ def room():
     return r
 
 
-def test_semantic_probe_once(monkeypatch):
-    monkeypatch.setenv("GEMINI_API_KEY","unit")
-    classify=MagicMock(return_value="OFF_TOPIC")
-    monkeypatch.setattr(live_checks,"classify", classify)
-    r=room()
-    r.last_question=binding(CUE,SKILLS)
-    r.last_text="Trong Order.java, bạn tạo đơn thế nào?"
-    r.buffers["student"]="Em sẽ đổi màu giao diện"
-    assert "hỏi lại trung lập" in asyncio.run(r.check_answer(CUE))
-    r.last_question["clarification"]=True
-    assert asyncio.run(r.check_answer(CUE))==CUE
-    classify.assert_called_once_with(r.last_text,r.buffers["student"],"Java",CODE)
-
-
 @pytest.mark.parametrize("available",[True,False])
 def test_bad_audio_never_sent(monkeypatch,available):
     monkeypatch.setenv("GEMINI_API_KEY","unit")
@@ -92,16 +78,6 @@ def test_bad_audio_never_sent(monkeypatch,available):
     else:
         r.client.send_bytes.assert_not_awaited()
         assert r.client.send_json.await_args.args[0]["type"]=="captionOnly"
-
-
-def test_semantic_and_keyword_share_one_clarification(monkeypatch):
-    monkeypatch.setenv("GEMINI_API_KEY","unit")
-    monkeypatch.setattr(live_checks,"classify",lambda *args:"OFF_TOPIC")
-    r=room()
-    r.last_question=dict(binding(CUE,SKILLS),clarification=True)
-    r.buffers["student"]="Em sẽ xử lý giao dịch"
-    keyword="deep Java · hỏi lại trung lập về dữ liệu đầu vào dựa trên s (Order.java)."
-    assert "hỏi lại trung lập" not in asyncio.run(r.check_answer(keyword))
 
 
 def test_reuse_only_latest_approved_question(monkeypatch):
@@ -168,8 +144,7 @@ def test_rotates_verified_sources_but_keeps_one_typed_citation():
     assert set(used)=={"create","update","cancel"}
 
 
-def test_probe_retains_prior_source_then_rotates(monkeypatch):
-    from engine.application.interview.native import coaching
+def test_live_room_never_returns_to_a_wrong_answer():
     r=room()
     r.info={"skills":[dict(name="Java",evidence="intent_match",refs=["s","b"],
                             anchors={"s":{"file":"Order.java"},"b":{"file":"Other.java"}})]}
@@ -177,18 +152,8 @@ def test_probe_retains_prior_source_then_rotates(monkeypatch):
     r.limit=600
     r.remember("evi","Trong Order.java, bạn kiểm tra đầu vào thế nào?",0)
     r.buffers["student"]="Em thêm một giao dịch để rollback"
-    assert "Order.java" in r.control()
-    r.buffers["student"]="Em muốn thay đổi màu giao diện"
-    next_cue=r.control()
-    assert "Other.java" in next_cue
-    monkeypatch.setenv("GEMINI_API_KEY","unit")
-    monkeypatch.setattr(live_checks,"classify",lambda *args:"OFF_TOPIC")
-    probe=asyncio.run(r.check_answer(next_cue))
-    assert binding(probe,r.info["skills"])["source_keys"]==["s"]
-    r.history.append(("student",r.buffers["student"]))
-    r._reply_meta=binding(probe,r.info["skills"])
-    r.remember("evi","Bạn kiểm tra đầu vào thế nào?",1)
-    assert "Other.java" in r.control()
+    cue=r.control()
+    assert "Other.java" in cue and "hỏi lại" not in cue
 
 
 def test_bootstrap_and_same_file_are_not_interchangeable():
@@ -225,3 +190,65 @@ def test_rejected_reply_uses_the_question_already_read_aloud(monkeypatch):
     r.client.send_bytes.assert_awaited_once_with(b"ready")
     assert safe_reply(r.buffers["evi"],CUE)
     replacement.assert_not_called()
+
+
+SCRIPT = ["Khách bấm đặt hàng hai lần. Đoạn mã trong Order.java xử lý lần thứ hai ra sao?",
+          "Kho vừa hết hàng khi khách bấm mua. Đoạn mã trong Order.java phản ứng thế nào?"]
+
+
+def scripted_room(monkeypatch):
+    monkeypatch.setenv("EVI_LIVE_API_KEY","unit")
+    r=room()
+    r.automatic, r.limit = True, 600
+    r.info={"skills":[dict(name="Java",evidence="intent_match",refs=["s","b"],script=[("s",t) for t in SCRIPT],
+                            anchors={"s":{"file":"Order.java"},"b":{"file":"Other.java"}})]}
+    r.sources={**SOURCES,"b":dict(file="Other.java",code=CODE)}
+    return r
+
+
+def test_prepared_question_is_asked_at_once_and_the_live_reply_is_dropped(monkeypatch):
+    r=scripted_room(monkeypatch)
+    async def read(text):
+        return text.encode()
+    monkeypatch.setattr(live_checks,"steady_readback",read)
+    async def turn():
+        r._record_reserve(CUE)
+        assert await r._speak_ahead(CUE)==SCRIPT[0]
+        r._held_text="Vâng"
+        r._held_audio.extend(b"xx")
+        await r._release_reply()
+    asyncio.run(turn())
+    r.client.send_bytes.assert_awaited_once_with(SCRIPT[0].encode())
+    assert r.buffers["evi"]==SCRIPT[0] and r._reply_meta["playback"]=="prepared"
+    assert r._reply_meta["source_keys"]==["s"]
+
+
+def test_second_question_is_read_ahead_and_never_repeated(monkeypatch):
+    r=scripted_room(monkeypatch)
+    read=AsyncMock(return_value=b"pcm")
+    monkeypatch.setattr(live_checks,"steady_readback",read)
+    r._reply_meta=dict(binding(CUE,r.info["skills"]),question_id="1")
+    r.history=[("student","em sẵn sàng"),("phase","deep")]
+    async def ahead():
+        r.remember("evi",SCRIPT[0],60)
+        before=list(r.history)
+        r._look_ahead()
+        assert r.history==before
+        await asyncio.sleep(0)
+    asyncio.run(ahead())
+    texts=[c.args[0] for c in read.await_args_list]
+    assert texts[0]==SCRIPT[1] and len(texts)==2 and SCRIPT[0] not in texts
+    r.history += [("student","em trả lời xong câu đầu rồi"),("source","s"),("evi",SCRIPT[1]),("student","em trả lời xong câu hai rồi")]
+    assert "Other.java" in r.control()
+
+
+def test_missing_audio_leaves_the_turn_to_the_live_model(monkeypatch):
+    r=scripted_room(monkeypatch)
+    async def broken(_):
+        raise RuntimeError("down")
+    monkeypatch.setattr(live_checks,"steady_readback",broken)
+    async def turn():
+        r._record_reserve(CUE)
+        return await r._speak_ahead(CUE)
+    assert asyncio.run(turn()) is None and not r._delivered
+    r.client.send_bytes.assert_not_awaited()

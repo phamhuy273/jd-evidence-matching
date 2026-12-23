@@ -17,6 +17,16 @@ def _slug(text: str, fallback: str = "concept") -> str:
     return (clean or fallback)[:48]
 
 
+_BARE_SYLLABLES = set("xu ly loi du lieu kiem tra quyen truy cap khoi tao cach nguoi dung giao dich thoi han thu hoi"
+                      " tham so gia tri mac dinh dieu kien ket noi bao mat luong phan hoi yeu cau trang thai".split())
+
+
+def _bare_vietnamese(title: str) -> bool:
+    """A Vietnamese title that lost its accents, as opposed to an English one."""
+    words = title.casefold().split()
+    return title.isascii() and sum(w in _BARE_SYLLABLES for w in words) >= max(2, len(words) // 2)
+
+
 def _default_question_kind(question: str, evidence_level: str) -> str:
     q = (question or "").lower()
     if evidence_level == "none":
@@ -68,6 +78,9 @@ def build_and_validate_criteria(
             title = str(item.get("title") or "").strip()[:160]
             if not title or not isinstance(item.get("title"), str):
                 continue
+            if _bare_vietnamese(title):
+                where = visible_sources[card_sources[0]]["file_path"].split("/")[-1] if card_sources else ""
+                title = f"{skill_name} tại {where}" if where else f"Nguyên lý thực thi {skill_name}"
             basis = str(item.get("knowledge_basis") or "").strip().upper()
             if basis not in KNOWLEDGE_BASES:
                 basis = "HYPOTHETICAL"
@@ -168,6 +181,8 @@ def build_and_validate_criteria(
             )
 
     return {
+        # A checked second question on the same code. Server-only, for the spoken interview.
+        **({"deeper": card["deeper"]} if card.get("deeper") else {}),
         "criteriaVersion": CRITERIA_VERSION,
         "origin": "MODEL" if generated else "LOCAL",
         "requiresExplanation": bool(re.search(

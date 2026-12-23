@@ -20,6 +20,16 @@ from engine.application.interview.rubric import (
 ASSESSMENT_VERSION = "e8.6-v2"
 
 
+_PROPOSAL = re.compile(
+    r"^(?:dạ,?\s+)?(?:(?:theo|nếu là)\s+(?:em|mình|tôi),?\s+(?:thì\s+)?)?(?:em|mình|tôi|nhóm em|chúng em)?\s*"
+    r"(?:sẽ|nên|đề xuất|muốn|cần)\s+\w+|^i(?:\s+would|\s+will|'d)\b", re.I)
+
+
+def is_proposal(quote: str) -> bool:
+    """A plan to change the code says nothing about what the student thinks the code does today."""
+    return bool(_PROPOSAL.search((quote or "").strip()))
+
+
 def _optional_note(value: Any) -> str:
     text = str(value or "").strip()[:320]
     if text.casefold().rstrip(".! ") in {"không có", "khong co", "none", "null", "n/a", "-"}:
@@ -196,6 +206,11 @@ def evaluate_turn_answer(
         correct_part = _optional_note(obs.get("correct_part"))
         missing_part = _optional_note(obs.get("missing_part"))
         contradiction = _optional_note(obs.get("contradiction")) or None
+        if contradiction and is_proposal(answer_ev):
+            contradiction = None
+            if proposed_level == "MISCONCEPTION":
+                proposed_level = "PARTIAL"
+                missing_part = missing_part or "Cần nói rõ đoạn mã hiện tại phản ứng ra sao trước khi đề xuất cách sửa."
         bound = allowed_sources.intersection(spec.get("sourceKeys") or [])
         cited = obs.get("source_keys") or []
         raw_skeys = [k for k in cited if isinstance(k, str) and k in bound]
@@ -344,7 +359,7 @@ def save_turn_review(
     answered_card_id: str | None,
     review: dict[str, Any],
 ) -> None:
-    """Idempotently store one concept review per confirmed ANSWER turn."""
+    """Store one concept review per confirmed ANSWER turn. A finished review is never overwritten."""
     if not hasattr(cur, "execute"):
         return
     cur.execute(
@@ -352,7 +367,10 @@ def save_turn_review(
         INSERT INTO practice_turn_reviews
             (session_id, answer_turn_id, answered_card_id, criteria_version, evaluator_version, review_status, review_json)
         VALUES (%s::uuid, %s::uuid, %s::uuid, %s, %s, %s, %s::jsonb)
-        ON CONFLICT (answer_turn_id) DO NOTHING
+        ON CONFLICT (answer_turn_id) DO UPDATE
+        SET criteria_version = EXCLUDED.criteria_version, evaluator_version = EXCLUDED.evaluator_version,
+            review_status = EXCLUDED.review_status, review_json = EXCLUDED.review_json
+        WHERE practice_turn_reviews.review_status <> 'READY'
         """,
         (
             session_id,

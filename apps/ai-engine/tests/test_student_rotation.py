@@ -53,7 +53,8 @@ def test_neutral_probe():
     skills=[dict(name="Java",evidence="intent_match",refs=["a"],anchors={"a":{"file":"A.java"}})]
     h=[("phase","deep"),("evi","Luồng xử lý?"),("student","Em gọi sang service"),
        ("evi","Tại sao dùng OrderRequest?"),("student","Em dùng transaction để rollback")]
-    assert "hỏi lại trung lập" in coaching("deep",h,skills)
+    assert "hỏi lại trung lập" not in coaching("deep",h,skills)
+    assert "hỏi lại trung lập" in coaching("deep",h,skills,allow_probe=True)
     h.extend([("evi","Vì sao dùng DTO?"),("student","Em dùng transaction để rollback")])
     assert coaching("deep",h,skills).startswith("gap")
 

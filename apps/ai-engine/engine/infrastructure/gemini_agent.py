@@ -180,6 +180,7 @@ def generate_agent_json(
     validate,
     *,
     max_attempts: int = 2,
+    first_seconds: float = 14.0,
 ) -> tuple[Any, dict[str, Any]]:
     """Call Gemini JSON API bounded by remaining_seconds with JSON repair within turn budget."""
     api_key = (os.getenv("GEMINI_API_KEY") or GEMINI_API_KEY).strip()
@@ -210,7 +211,8 @@ def generate_agent_json(
             last_reason = "TIME_BUDGET_EXCEEDED"
             break
         attempts_used = attempt + 1
-        read_timeout = max(3.0, min(14.0, left - 0.3))
+        # A stalled first call should leave the waiting student enough time for the second model.
+        read_timeout = max(3.0, min(first_seconds if attempt == 0 and attempts_allowed > 1 else 14.0, left - 0.3))
         model = models[model_index]
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         instruction = (

@@ -8,7 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Response, UploadFile
 from pydantic import BaseModel
 
-from engine.application.interview import tools
+from engine.application.interview import learning_memory, tools
 from engine.infrastructure import gemini_voice, interview_store, postgres
 
 router = APIRouter(prefix="/api/v1/internal/interviews", tags=["Evi Internal"])
@@ -82,6 +82,21 @@ async def internal_transcribe_audio(
     except gemini_voice.VoiceProviderError as err:
         raise HTTPException(status_code=err.status_code, detail=err.message)
     return {"code": 200, "status": "SUCCESS", "data": res}
+
+
+class LearningPathRequest(BaseModel):
+    owner_user_id: UUID
+    skills: list[str]
+
+
+@router.post("/learning-path", dependencies=[Depends(require_internal_auth)])
+def student_learning_path(request: LearningPathRequest):
+    """The caller has already checked that this student owns the application the skills come from."""
+    if not _flag("EVI_ENABLED") or not _flag("EVI_STUDENT_ENABLED"):
+        raise HTTPException(status_code=403, detail="Chế độ luyện phỏng vấn cho sinh viên chưa được bật.")
+    with postgres.connect() as conn, conn.cursor() as cur:
+        path = learning_memory.learning_path(cur, str(request.owner_user_id), request.skills[:60])
+    return {"code": 200, "status": "SUCCESS", "data": path}
 
 
 class ExecuteToolRequest(BaseModel):

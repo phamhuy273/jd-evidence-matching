@@ -5,6 +5,7 @@ import { EvidenceViewer } from "../shared/EvidenceViewer.jsx";
 import { ToolTimeline } from "../shared/ToolTimeline.jsx";
 import "./practiceSummary.css";
 import { ConceptReview } from "./ConceptReview.jsx";
+import { LearningPath } from "./LearningPath.jsx";
 
 function LearningProgress({ item }) {
   const date = item.previous_date?.split("-").reverse().join("/");
@@ -19,7 +20,7 @@ function LearningProgress({ item }) {
   </>;
 }
 
-export function PracticeSummary({ summary, sessionId, events, error, busy, onSelectSource: externalSelect, onRestart, onDelete, onBack }) {
+export function PracticeSummary({ summary, sessionId, applicationId, events, error, busy, onSelectSource: externalSelect, onRestart, onDelete, onBack }) {
   const concepts = Array.isArray(summary?.concepts) ? summary.concepts : [];
   const nextPractice = Array.isArray(summary?.next_practice) ? summary.next_practice : [];
   const items = Array.isArray(summary?.items) ? summary.items : [];
@@ -160,6 +161,8 @@ export function PracticeSummary({ summary, sessionId, events, error, busy, onSel
           </div>
         </div>
       )}
+
+      {applicationId && <LearningPath applicationId={applicationId} />}
 
       {!noAnswers && unverifiedNotes.length > 0 && (
         <div className="evi-alert evi-alert--info">

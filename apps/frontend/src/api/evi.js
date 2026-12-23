@@ -96,6 +96,18 @@ export function deleteStudentPracticeSession(sessionId) {
   return api(`student/practice-sessions/${sessionId}`, undefined, "DELETE");
 }
 
+export function getLearningPath(applicationId) {
+  return api(`student/applications/${applicationId}/learning-path`);
+}
+
+export function setLearningEnabled(enabled) {
+  return api("student/learning/preference", { enabled }, "PUT");
+}
+
+export function setLearningNote({ sessionId, skillName, conceptId }, excluded) {
+  return api(`student/practice-sessions/${sessionId}/learning-note`, { skillName, conceptId, excluded }, "PUT");
+}
+
 /* ---------- Voice & Consent API (E6) ---------- */
 
 let cachedVoiceCsrf = null;

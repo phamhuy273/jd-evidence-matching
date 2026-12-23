@@ -62,7 +62,8 @@ services:
       - ./apps/database/init/08-ExperienceBank.sql:/migrations/08-ExperienceBank.sql:ro
       - ./apps/database/init/09-ExperienceSeeds.sql:/migrations/09-ExperienceSeeds.sql:ro
       - ./apps/database/init/10-LearningMemory.sql:/migrations/10-LearningMemory.sql:ro
-    entrypoint: ["psql", "--single-transaction", "--set", "ON_ERROR_STOP=1", "--file", "/migrations/02-Enterprise.sql", "--file", "/migrations/03-Recruitment.sql", "--file", "/migrations/04-EvaluationRuns.sql", "--file", "/migrations/05-Interviews.sql", "--file", "/migrations/06-PracticeAssessment.sql", "--file", "/migrations/07-NativeInterview.sql", "--file", "/migrations/08-ExperienceBank.sql", "--file", "/migrations/09-ExperienceSeeds.sql", "--file", "/migrations/10-LearningMemory.sql"]
+      - ./apps/database/init/11-LearningPath.sql:/migrations/11-LearningPath.sql:ro
+    entrypoint: ["psql", "--single-transaction", "--set", "ON_ERROR_STOP=1", "--file", "/migrations/02-Enterprise.sql", "--file", "/migrations/03-Recruitment.sql", "--file", "/migrations/04-EvaluationRuns.sql", "--file", "/migrations/05-Interviews.sql", "--file", "/migrations/06-PracticeAssessment.sql", "--file", "/migrations/07-NativeInterview.sql", "--file", "/migrations/08-ExperienceBank.sql", "--file", "/migrations/09-ExperienceSeeds.sql", "--file", "/migrations/10-LearningMemory.sql", "--file", "/migrations/11-LearningPath.sql"]
     depends_on:
       postgres-vector:
         condition: service_healthy

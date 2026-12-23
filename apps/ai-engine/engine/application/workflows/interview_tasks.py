@@ -4,10 +4,15 @@ import json
 import logging
 
 from engine.application.interview import agent
+from engine.application.interview.deferred_review import ReviewUnavailable
 from engine.application.workflows import runs
 from engine.infrastructure import interview_store, postgres
 
 logger = logging.getLogger(__name__)
+
+LAST_ATTEMPT = 2
+# An overloaded provider needs longer than a crashed worker before the next try.
+OVERLOAD_DELAY = (15, 45)
 
 
 def dispatch_one(task, broker_errors) -> bool:
@@ -183,7 +188,7 @@ def execute_turn(turn_id: str, attempt: int, *, llm_fn=None) -> bool:
                 outcome = None
                 if kind == "FINISH" and mode == "STUDENT" and scope.practice_mode == "MOCK":
                     from engine.application.interview import native_review
-                    outcome = native_review.finish(cur,scope,payload,llm_fn)
+                    outcome = native_review.finish(cur,scope,payload,llm_fn,final=int(attempt) >= LAST_ATTEMPT)
                 outcome = outcome or agent.run_turn(
                     cur,
                     scope,
@@ -191,6 +196,7 @@ def execute_turn(turn_id: str, attempt: int, *, llm_fn=None) -> bool:
                     kind,
                     payload,
                     llm_fn=llm_fn,
+                    final=int(attempt) >= LAST_ATTEMPT,
                 )
 
                 if kind == "FINISH" and mode == "STUDENT":
@@ -250,6 +256,10 @@ def execute_turn(turn_id: str, attempt: int, *, llm_fn=None) -> bool:
                     (outcome["session_status"], outcome.get("active_card_id"), session_id_str),
                 )
         return True
+    except ReviewUnavailable as error:
+        logger.warning("Session review postponed for turn %s (attempt %s): %s", turn_id, attempt, error)
+        _handle_turn_failure(turn_id, attempt, session_id_str, delay=OVERLOAD_DELAY[min(int(attempt), 1)])
+        return False
     except Exception:
         logger.exception("Interview turn %s (attempt %s) failed", turn_id, attempt)
         _handle_turn_failure(turn_id, attempt, session_id_str)
@@ -268,7 +278,7 @@ def _mark_stale_or_cancelled(turn_id: str, attempt: int, session_id: str) -> Non
         )
 
 
-def _handle_turn_failure(turn_id: str, attempt: int, session_id: str) -> None:
+def _handle_turn_failure(turn_id: str, attempt: int, session_id: str, *, delay: int = 2) -> None:
     next_attempt = int(attempt) + 1
     with postgres.connect() as conn, conn.cursor() as cur:
         if next_attempt <= 3:
@@ -284,10 +294,10 @@ def _handle_turn_failure(turn_id: str, attempt: int, session_id: str) -> None:
                 cur.execute(
                     """
                     INSERT INTO interview_commands (turn_id, attempt, available_at)
-                    VALUES (%s::uuid, %s, now() + interval '2 seconds')
+                    VALUES (%s::uuid, %s, now() + %s * interval '1 second')
                     ON CONFLICT (turn_id, attempt) DO NOTHING
                     """,
-                    (turn_id, next_attempt),
+                    (turn_id, next_attempt, delay),
                 )
         else:
             cur.execute(

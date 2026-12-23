@@ -295,7 +295,7 @@ export function PracticeRoom({
 
   if (session?.status === "COMPLETED") {
     return <PracticeSummary key={session.sessionId} summary={session.summary}
-      sessionId={session.sessionId} events={session.events} error={error}
+      sessionId={session.sessionId} applicationId={applicationId} events={session.events} error={error}
       busy={actionBusy || sessionBusy} onRestart={onRestart}
       onBack={onBack} onDelete={handleDelete} />;
   }

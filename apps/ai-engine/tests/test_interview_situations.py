@@ -123,3 +123,21 @@ def test_fallback_situations_fit_settings_files_and_repositories():
         assert "biến cấu hình" in pool[0] and not any("thiếu một trường" in q for q in pool)
     pool = pool_for("JPA/Hibernate", dict(file="ProductRepository.java", code="Product findById(Long id);"), traits)
     assert not any("thiếu một trường" in q for q in pool)
+
+
+def test_trivia_and_code_reports_are_not_questions():
+    from engine.application.interview.scenarios import asks_for_a_name, describes_the_code, quotes_code
+    assert asks_for_a_name("Khách thấy dữ liệu cũ. Bạn sẽ thêm decorator nào vào controller?")
+    assert asks_for_a_name("Khách gửi link lạ. Mã sẽ lấy giá trị từ những thuộc tính nào của payload?")
+    assert describes_the_code("Khách tắt máy. Hàm này đang gọi dispatch(setMyStream()), màn hình ra sao?")
+    assert describes_the_code("Hệ thống báo lỗi vì chưa có logic kiểm tra trùng. Bạn sửa ở đâu?")
+    for good in ("Token vừa đổi hạn lên 24 giờ. Nếu một người đang dùng token cũ, JwtTokenService.java xử lý ra sao?",
+                 "Khách bấm gửi hai lần. Đoạn mã trong OrderService.java sẽ xử lý lần thứ hai ra sao?",
+                 "Một nhân viên vừa nghỉ việc nhưng token vẫn còn hạn. Với JwtFilter.java, họ còn gọi được API không?"):
+        assert not asks_for_a_name(good) and not describes_the_code(good)
+    assert quotes_code("if (user == null)", ["  if (user == null) {\n return; }"])
+    assert not quotes_code("if (order == null)", ["if (user == null) {"]) and not quotes_code("", ["x"])
+
+    from engine.application.interview.scenarios import hands_over_the_fix
+    assert hands_over_the_fix("Nếu bạn thêm một danh sách đen vào Redis, bạn sẽ đổi phương thức nào?")
+    assert not hands_over_the_fix("Token vẫn còn hạn. Người đó còn gọi được API không? Bạn sẽ sửa ở đâu?")

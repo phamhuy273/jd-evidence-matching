@@ -5,6 +5,7 @@ import time
 from engine.infrastructure.gemini_agent import generate_agent_json, AgentProviderError
 from .native import context, excerpt, skip_request
 from . import experience
+from .deferred_review import OVERLOADED, ReviewUnavailable
 from .learning_planner import TOPICS, concept_for
 
 LEVELS=["Đã hiểu","Cần hiểu thêm","Đang hiểu sai","Chưa đủ dữ liệu"]
@@ -15,7 +16,8 @@ FIELDS={"skill_name":{"type":"string"},"status_label":{"type":"string","enum":LE
 SCHEMA={"type":"object","required":["headline","items"],"properties":{"headline":{"type":"string"},
         "items":{"type":"array","items":{"type":"object","properties":FIELDS,"required":list(FIELDS)}}}}
 
-FIELDS["concept_id"]={"type":"string","enum":list(TOPICS)+[""]}
+FIELDS["concept_id"]={"type":"string"}
+FIELDS["topic_title"]={"type":"string"}
 SCHEMA["properties"]["experience"]={"type":"object","properties":{
     "skill_name":{"type":"string"},"pattern_id":{"type":"string","enum":list(experience.PATTERNS)},
     "score":{"type":"integer","minimum":1,"maximum":5},
@@ -49,7 +51,7 @@ def pair_dialogue(rows):
     return transcript,bindings
 
 
-def validate(result, students, names, sources, bindings=None):
+def validate(result, students, names, sources, bindings=None, focuses=None):
     items=[]
     for item in result["items"]:
         name=item["skill_name"]
@@ -65,19 +67,25 @@ def validate(result, students, names, sources, bindings=None):
                 continue
         quotes=[students[i-1] for i in ids] if ids else []
         if not quotes: continue
+        conflict = False
         if item["status_label"]==LEVELS[2]:
             confirmed = bindings is None or any(bindings[i]["clarification"] for i in sorted(ids)[1:])
             repeated = confirmed and len(set(quotes))>=2
             if not refs or (bindings is None and not repeated): continue
             if not repeated:
                 # One conflicting answer is worth reviewing, but it is not a confirmed misconception.
+                conflict = True
                 item=dict(item,status_label=LEVELS[1],takeaway="Có điểm cần xem lại so với mã. "+item["takeaway"])
         bound = [bindings[i] for i in ids] if bindings else []
         topic = concept_for(name,item.get("concept_id")," ".join(b.get("question","") for b in bound))
+        title = str(item.get("topic_title") or "").strip()[:120]
+        focus = (focuses or {}).get(name)
+        if not topic and focus and item.get("concept_id") == focus["concept_id"]:
+            topic, title = focus["concept_id"], focus["title"]
         support = ("UNKNOWN" if not bound or any(b.get("phase")=="typed" for b in bound)
                    else "SELF_CORRECTED" if any(b.get("clarification") for b in bound) else "INDEPENDENT")
         items.append(dict(skill_name=name,status_label=item["status_label"],source_keys=refs,
-                          concept_id=topic,turn_ref="answer:"+str(ids[-1]),support=support,
+                          concept_id=topic,topic_title=title,conflict=conflict,turn_ref="answer:"+str(ids[-1]),support=support,
                           takeaway=item["takeaway"][:700],next_step=item["next_step"][:400],quotes=quotes[:2]))
     if bindings is not None and items:
         for name in names:
@@ -92,7 +100,7 @@ def validate(result, students, names, sources, bindings=None):
             for name in names])
     return dict(headline="Tổng kết phỏng vấn cùng Evi",items=items)
 
-def finish(cur,scope,payload,caller=None):
+def finish(cur,scope,payload,caller=None,final=True):
     cur.execute("SELECT role,body FROM evi_dialogue WHERE session_id=%s ORDER BY id",(scope.session_id,))
     history=cur.fetchall()
     if not history: return None
@@ -118,6 +126,7 @@ def finish(cur,scope,payload,caller=None):
     info,sources=context(cur,scope,include_examples=False)
     students=[text for role,text in history if role=="student"]
     names=[s["name"] for s in info["skills"]]
+    focuses={s["name"]:s["focus"] for s in info["skills"] if s.get("focus")}
     summary=dict(headline="Chưa đủ dữ liệu để đánh giá",items=[])
     usage={}
     if students:
@@ -135,14 +144,17 @@ ghi đúng khóa nguồn vào source_keys. skill_name phải khớp chính xác 
 Đề xuất bài tập cụ thể. Không suy diễn về khả năng khi repo thiếu bằng chứng.
 Không trừ điểm cho nội dung chưa được hỏi. Nếu mới chỉ chào hỏi thì chọn Chưa đủ dữ liệu.
 Chọn concept_id trong topics chỉ khi câu hỏi thực sự kiểm tra đúng chủ đề, nếu không hãy bỏ trường này.
+retest là ý từng vướng ở buổi trước theo kỹ năng. Chỉ khi câu trả lời lần này thực sự cho biết sinh viên đã nắm ý đó hay chưa thì đặt concept_id bằng concept_id của retest.
+topic_title là tên ngắn dưới 12 từ của đúng ý kiến thức được nhận xét, ví dụ "Thu hồi token khi khóa tài khoản", không phải tên kỹ năng. Xưng hô với sinh viên là "bạn". takeaway nêu cả điều đã nói đúng lẫn điều sai hoặc thiếu, và điều mã thực sự làm.
+Không viết khóa nguồn (src-…) trong lời nhận xét, hãy gọi bằng tên tệp.
 Tách riêng đánh giá câu hỏi Evi khỏi đánh giá sinh viên. Có thể bỏ trường experience.
 Chỉ chọn tối đa một câu Evi đã hỏi rõ tên tệp, có trả lời và căn cứ nguồn cùng kỹ năng.
 Trừu tượng hóa thành pattern_id trong patterns, tuyệt đối không sao chép nội dung riêng.
 score chỉ chấm câu hỏi Evi, mỗi tiêu chí một điểm: chính xác kỹ thuật, bám mã thật, một ý rõ ràng,
 đào sâu lý do hoặc ca biên, giúp phân biệt mức hiểu. Bỏ nếu sai, chung chung hoặc không khớp mẫu.
-"""+json.dumps(dict(topics=TOPICS,skills=names,dialogue=transcript,sources=evidence,patterns=experience.PATTERNS),ensure_ascii=False)
+"""+json.dumps(dict(topics=TOPICS,retest={n:dict(concept_id=f["concept_id"],title=f["title"]) for n,f in focuses.items()},skills=names,dialogue=transcript,sources=evidence,patterns=experience.PATTERNS),ensure_ascii=False)
         def parse(result):
-            summary=validate(result,students,names,sources,bindings)
+            summary=validate(result,students,names,sources,bindings,focuses)
             summary["_proposal"]=result.get("experience")
             return summary
         for attempt in range(2):
@@ -154,7 +166,10 @@ score chỉ chấm câu hỏi Evi, mỗi tiêu chí một điểm: chính xác k
                 reason=getattr(exc,"reason_code",type(exc).__name__)
                 logging.getLogger(__name__).warning("Native review unavailable: %s",reason)
                 summary["headline"]="Chưa thể xác minh nhận xét. Bạn có thể xem lại hội thoại."
-                if reason not in ("TIME_BUDGET_EXCEEDED","RATE_LIMITED_429") or attempt: break
+                if reason not in OVERLOADED or attempt:
+                    if reason in OVERLOADED and not final:
+                        raise ReviewUnavailable(reason) from exc
+                    break
                 time.sleep(3)
     summary["dialogue"]=[dict(role=r,text=t) for r,t in history if r in ("student","evi")]
     payload["result"]={"summary":summary}

@@ -7,7 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 
-let server, PracticeSetup, PracticeRoom, PracticeSummary;
+let server, PracticeSetup, PracticeRoom, PracticeSummary, LearningPathView;
 
 before(async () => {
   server = await createServer({
@@ -18,6 +18,7 @@ before(async () => {
   ({ PracticeSetup } = await server.ssrLoadModule("/evi/student/PracticeSetup.jsx"));
   ({ PracticeRoom } = await server.ssrLoadModule("/evi/student/PracticeRoom.jsx"));
   ({ PracticeSummary } = await server.ssrLoadModule("/evi/student/PracticeSummary.jsx"));
+  ({ LearningPathView } = await server.ssrLoadModule("/evi/student/LearningPath.jsx"));
 });
 
 test("Learning history shows dated previous assessment and verified transfer in both summaries", () => {
@@ -389,4 +390,23 @@ test("Practice answers share one question and speaker across text and voice tabs
   assert.match(html, /Xác nhận quyền micro/);
   assert.doesNotMatch(html, /evi-voice-disclosure|evi-subtitle-box/);
   assert.doesNotMatch(render(false), /practice-speaker|practice-modes|Xác nhận quyền micro/);
+});
+
+test("Learning path shows what comes next, why, and lets the student reject or turn off the memory", () => {
+  const path = {
+    enabled: true,
+    next: [{ skillName: "JWT", reason: "Kiểm tra lại phần còn vướng", topic: "Thu hồi token" }],
+    skills: [{ skillName: "JWT", topics: [{ sessionId: "s", conceptId: "g-1", title: "Thu hồi token", level: "PARTIAL",
+      label: "Có điểm cần xem lại", note: "Token vẫn dùng được tới khi hết hạn.", transferred: false,
+      assessedOn: "2026-12-20", dueOn: "2026-12-21" }] }],
+    untried: ["Docker"], excluded: [{ sessionId: "s2", conceptId: "", title: "", skillName: "java" }],
+  };
+  const html = renderToStaticMarkup(createElement(LearningPathView, { path }));
+  assert.match(html, /Kiểm tra lại phần còn vướng: Thu hồi token/);
+  assert.match(html, /21\/12\/2026/);
+  assert.match(html, /Nhận xét này chưa đúng/);
+  assert.match(html, /Khôi phục/);
+  assert.match(html, /Chưa luyện: Docker/);
+  const off = renderToStaticMarkup(createElement(LearningPathView, { path: { ...path, enabled: false } }));
+  assert.doesNotMatch(off, /Buổi tới Evi ưu tiên hỏi lại/);
 });

@@ -2,6 +2,9 @@ package com.matching.api.controller;
 
 import com.matching.application.service.InterviewAccessService;
 import com.matching.application.service.InterviewSessionService;
+import com.matching.application.service.StudentLearningService;
+import com.matching.contract.request.LearningNoteRequest;
+import com.matching.contract.request.LearningPreferenceRequest;
 import com.matching.contract.request.CreateStudentPracticeRequest;
 import com.matching.contract.request.FinishInterviewRequest;
 import com.matching.contract.request.InterviewConsentRequest;
@@ -27,6 +30,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -44,6 +48,7 @@ public class StudentPracticeController {
 
     private final InterviewSessionService sessions;
     private final InterviewAccessService access;
+    private final StudentLearningService learning;
 
     @GetMapping("/applications/{applicationId}/practice-sessions")
     public ApiResponse<java.util.List<InterviewSessionSummaryItem>> list(@PathVariable UUID applicationId) {
@@ -58,6 +63,22 @@ public class StudentPracticeController {
             @RequestBody(required = false) CreateStudentPracticeRequest request) {
         return ApiResponse.accepted("Đã tiếp nhận yêu cầu tạo phiên luyện phỏng vấn với Evi.",
                 sessions.createStudentSession(applicationId, idempotencyKey, request));
+    }
+
+    @GetMapping("/applications/{applicationId}/learning-path")
+    public ApiResponse<Map<String, Object>> learningPath(@PathVariable UUID applicationId) {
+        return ApiResponse.success(learning.path(applicationId));
+    }
+
+    @PutMapping("/learning/preference")
+    public ApiResponse<Map<String, Object>> learningPreference(@Valid @RequestBody LearningPreferenceRequest request) {
+        return ApiResponse.success(learning.setEnabled(request.enabled()));
+    }
+
+    @PutMapping("/practice-sessions/{sessionId}/learning-note")
+    public ApiResponse<Map<String, Object>> learningNote(
+            @PathVariable UUID sessionId, @Valid @RequestBody LearningNoteRequest request) {
+        return ApiResponse.success(learning.setExcluded(sessionId, request));
     }
 
     @GetMapping("/practice-sessions/{sessionId}")

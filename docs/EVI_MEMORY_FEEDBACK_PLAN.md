@@ -11,6 +11,10 @@ Mục tiêu của phiên bản đầu là chứng minh được một chu trình
 - Trong `apps/ai-engine`, lệnh `python -m engine.application.interview.backfill_learning` chạy thử và rollback. Chỉ thêm `--apply` khi muốn ghi lịch sử thẻ cũ đã chấm, không có memory và còn quyền lưu. Công cụ giữ ngày cũ, không gọi Gemini. Bộ nhớ cũ đã có được đọc trực tiếp.
 - Kiểm thử trên PostgreSQL 16 và pgvector tách biệt với dữ liệu đang dùng. Đặt `DATABASE_URL` trỏ đến DB QA tên `evi_qa` đã nạp đủ migration và bật `EVI_LEARNING_QA=1`, `EVI_TEST_DB=1`. Chạy `python -m pytest -q tests/test_learning_memory.py tests/test_experience_bank.py tests/test_experience_operations.py tests/test_native_demo.py`. Các lượt Live dùng dữ liệu hội thoại giả lập và đầu ra mô hình xác định để kiểm chứng logic ứng dụng, không đo chất lượng giọng nói hay độ chính xác của Gemini.
 
+## Bản triển khai PR4–5 (24/12/2026)
+
+Đã có màn hình lộ trình, loại và khôi phục nhận xét, tắt bộ nhớ, ghi chú điểm vướng và câu hỏi bám điểm đó. Chưa làm: phản hồi “quá dễ/khó” và “câu hỏi hữu ích”, trang lịch sử đầy đủ, nút xóa toàn bộ bộ nhớ. Kết quả thử ở [E9](qa/evi/E9.md).
+
 ## 1. Kết quả đọc mã hiện tại
 
 Đã tính cả thay đổi chưa commit và các tệp mới ở working tree. Đường dẫn ở bảng dưới tính từ apps/. AI là ai-engine/engine/application/interview/.
