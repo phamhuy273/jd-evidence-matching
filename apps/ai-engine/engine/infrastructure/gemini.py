@@ -8,7 +8,7 @@ import time
 import requests
 from pydantic import ValidationError
 
-from engine.application.evidence.evidence_scope import retrievable_skill_names
+from engine.application.evidence.evidence_scope import retrievable_skill_name, retrievable_skill_names
 from engine.application.jd.jd_skills import filter_jd_skills
 from engine.application.jd.jd_requirements import exact_excerpt
 from engine.config import GEMINI_API_KEY
@@ -55,6 +55,7 @@ def generate_json(prompt, validate, schema=None):
     raise RuntimeError("Gemini chưa trả kết quả hợp lệ sau ba lần yêu cầu.")
 
 
+MAX_SCORED_SKILLS = 20
 SKILL_SCHEMA = {
     "type": "array",
     "items": {
@@ -75,8 +76,9 @@ def extract_skill_scope_from_jd(job_title, raw_jd_text):
     prompt = (
         f"Danh mục kỹ năng có bằng chứng trực tiếp trong mã nguồn hoặc cấu hình: {catalog}. "
         "Tìm các yêu cầu công nghệ được JD nêu đích danh (kể cả tên viết tắt và tên tương đương). "
-        "Ưu tiên các kỹ năng thuộc danh mục. Nếu còn chỗ, ghi nhận những yêu cầu kỹ thuật khác "
-        "để người duyệt biết chúng nằm ngoài phạm vi chấm. Trả tối đa 20 mục. "
+        "Liệt kê các kỹ năng thuộc danh mục trước, rồi liệt kê đủ mọi công nghệ, thư viện, công cụ, dịch vụ "
+        "và giao thức khác được nêu tên, mỗi tên một mục, để người duyệt biết chúng nằm ngoài phạm vi chấm. "
+        "Trả tối đa 50 mục. "
         "Giữ tên được nêu trong JD, kể cả phiên bản. Không suy ra Java từ Spring Boot, SQL từ MySQL, "
         "hay một framework từ yêu cầu OOP/Clean Code. Không coi công nghệ được phủ định, ví dụ công nghệ "
         "được nêu là không cần kinh nghiệm, là yêu cầu. "
@@ -91,9 +93,9 @@ def extract_skill_scope_from_jd(job_title, raw_jd_text):
     )
 
     def validate(items):
-        if not isinstance(items, list) or len(items) > 20:
+        if not isinstance(items, list) or len(items) > 50:
             raise ValueError("Số kỹ năng không hợp lệ.")
-        skills = []
+        skills, scored = [], 0
         for item in items:
             skill = SkillItem.model_validate(item)
             skill.skill_name = skill.skill_name.strip()
@@ -101,6 +103,10 @@ def extract_skill_scope_from_jd(job_title, raw_jd_text):
             if not skill.skill_name or not quote:
                 raise ValueError("Kỹ năng không có trích dẫn JD hợp lệ.")
             skill.original_context = quote
+            if retrievable_skill_name(skill.skill_name):
+                scored += 1
+                if scored > MAX_SCORED_SKILLS:
+                    continue
             skills.append(skill)
         return filter_jd_skills(skills, raw_jd_text)
 

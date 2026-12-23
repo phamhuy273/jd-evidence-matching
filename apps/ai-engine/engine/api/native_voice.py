@@ -46,6 +46,7 @@ class Room:
         self._held_text = ""
         self._guard_cue = None
         self._suppress_reply = False
+        self._reserve = None
 
     def _session_refs(self):
         ordered = []
@@ -193,6 +194,42 @@ class Room:
         self._guard_cue = None
         self._suppress_reply = False
 
+    def _fallback_reply(self, cue, meta):
+        """The verified question for this turn when the live reply cannot be used."""
+        if meta["clarification"] and self.last_text and not clarification_topic(cue):
+            return self.last_text, self.last_audio
+        english = getattr(self,"language","vi").startswith("en")
+        src = self.sources.get(meta["source_keys"][0]) if meta["phase"] == "deep" and meta["source_keys"] else None
+        prior_evi = [body for role, body in self.history if role == "evi"]
+        text = fallback(cue,english,src=src,used_questions=prior_evi)
+        return (name_method(text,src,english=english) if meta["phase"] == "deep" and src else text), None
+
+    def _drop_reserve(self):
+        reserve, self._reserve = getattr(self,"_reserve",None), None
+        if reserve:
+            reserve[1].cancel()
+            reserve[1].add_done_callback(lambda job: job.cancelled() or job.exception())
+
+    def _record_reserve(self, cue):
+        """Read the fallback aloud while the live reply is spoken, so that rejecting it costs no extra wait."""
+        self._drop_reserve()
+        meta = binding(cue,self.info["skills"])
+        if meta["phase"] not in ("deep","gap") or not getattr(self,"language",None) or not os.getenv("EVI_LIVE_API_KEY"):
+            return
+        text, audio = self._fallback_reply(cue,meta)
+        if not audio:
+            self._reserve = (text,asyncio.create_task(live_checks.steady_readback(text)))
+
+    async def _reserved_audio(self, text, seconds):
+        reserve = getattr(self,"_reserve",None)
+        if not reserve or reserve[0] != text:
+            return None
+        try:
+            return await asyncio.wait_for(reserve[1],seconds)
+        except Exception as exc:
+            log.warning("Reserved question unavailable: %s",type(exc).__name__)
+            return None
+
     async def _release_reply(self):
         if self._suppress_reply and not normalized(self.buffers["student"]):
             self._discard_reply()
@@ -204,34 +241,39 @@ class Room:
             cue = await self.check_answer(cue)
         meta = binding(cue,self.info["skills"])
         self._wrap_dispatched = meta["phase"] == "wrap"
-        english = getattr(self,"language","vi").startswith("en")
         text = self._held_text.strip()
         prior_evi = [body for role, body in self.history if role == "evi"]
         prior_norm = {normalized(body) for body in prior_evi if body}
         repeated = (not meta["clarification"]) and (text == self.last_text or normalized(text) in prior_norm)
+        speakable = safe_reply(text,cue) and 0 < len(self._held_audio) <= 960000 and not repeated
         approved = (safe_reply(text,cue) and len(self._held_audio) <= 960000
                     and (not self.sources or grounded(text,meta,self.sources))
                     and not repeated)
+        spare = (text,bytes(self._held_audio)) if speakable and not approved else None
+        if not approved:
+            log.warning("Live reply replaced: safe=%s repeated=%s words=%s phase=%s",
+                        safe_reply(text,cue),repeated,len(text.split()),meta["phase"])
         audio = bytes(self._held_audio) if approved else None
         replay = False
         if not approved:
-            src = self.sources.get(meta["source_keys"][0]) if meta["phase"] == "deep" and meta["source_keys"] else None
-            text = fallback(cue,english,src=src,used_questions=prior_evi)
-            if meta["clarification"] and self.last_text and not clarification_topic(cue):
-                text = self.last_text
-                audio = self.last_audio
-                replay = bool(audio)
-            elif meta["phase"] == "deep" and src:
-                text = name_method(text,src,english=english)
+            text, audio = self._fallback_reply(cue,meta)
+            replay = bool(audio)
         replacement_kind = "tts"
-        budget = 7.5
+        if not audio and (audio := await self._reserved_audio(text,8)):
+            replacement_kind = "readback"
+        budget = 15
         if self.reply_started:
-            budget = min(budget, 16 - (time.monotonic()-self.reply_started))
+            # One reading takes about 12 seconds, so never leave less than that.
+            budget = max(13, min(budget, 24 - (time.monotonic()-self.reply_started)))
         if not audio and budget > 1 and getattr(self,"language",None) and os.getenv("GEMINI_API_KEY"):
             try:
                 audio,replacement_kind = await asyncio.wait_for(live_checks.replacement(text,self.language),budget)
             except Exception as exc:
                 log.warning("Voice fallback unavailable: %s",type(exc).__name__)
+        if not audio and spare and not meta["clarification"]:
+            # A safe question on the right subject is better heard than read in silence.
+            text,audio = spare
+            replacement_kind = "live"
         playback = "browser"
         if audio:
             playback = "replay" if replay else "live" if approved and self._held_audio else replacement_kind
@@ -248,6 +290,7 @@ class Room:
         self._discard_reply()
 
     def _reset_turn_cue(self):
+        self._drop_reserve()
         self._discard_reply()
         self._turn_cue=None
         self._turn_cue_sent=False
@@ -343,6 +386,7 @@ class Room:
                     elif normalized(self.buffers["student"]) or self._turn_cue is not None:
                         cue=await self.update_phase(latch=True,dispatch=True)
                         self._turn_cue_sent=True
+                        self._record_reserve(cue)
                         result={"instruction":cue}
                     else:
                         if self.last_question is not None or any(r == "evi" for r, _ in self.history):

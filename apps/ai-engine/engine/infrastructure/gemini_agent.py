@@ -242,6 +242,9 @@ def generate_agent_json(
             last_reason = "RATE_LIMITED_429" if response.status_code == 429 else "PROVIDER_ERROR"
             if response.status_code in (404, 429, 500, 502, 503, 504):
                 model_index = min(model_index + 1, len(models) - 1)
+                # An overloaded provider answers at once; a short pause gives the second model a chance.
+                if attempt + 1 < attempts_allowed and remaining_seconds - (time.monotonic() - started) > 6:
+                    time.sleep(1.2)
             else:
                 raise AgentProviderError(last_reason, f"Gemini HTTP {response.status_code}", attempts=attempts_used)
         except AgentProviderError:

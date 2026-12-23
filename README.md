@@ -46,7 +46,7 @@
 
 Ngưỡng mặc định là `MIN_EVIDENCE_SIMILARITY=0.35`. Giới hạn 5 đoạn áp dụng cho đối sánh JD. Khi sinh viên luyện tập, Evi có thể lấy một tập đoạn mã lớn hơn để luân phiên ví dụ giữa các buổi.
 
-**Bảng xếp hạng** dùng tỷ lệ nhóm yêu cầu có minh chứng. Nhóm bắt buộc chiếm 70%, nhóm ưu tiên chiếm 30%. Nếu JD chỉ có một loại, loại đó chiếm 100%. Các lựa chọn cùng nhóm “hoặc” tính một lần. Hồ sơ chưa lập chỉ mục đủ kho được tách khỏi phần xếp hạng. Hồ sơ cùng độ phủ được đồng hạng.
+**Bảng xếp hạng** dùng tỷ lệ nhóm yêu cầu có minh chứng. Nhóm bắt buộc chiếm 70%, nhóm ưu tiên chiếm 30%. Nếu JD chỉ có một loại, loại đó chiếm 100%. Các lựa chọn cùng nhóm “hoặc” tính một lần. Nếu JD có yêu cầu bắt buộc mà hồ sơ không có minh chứng cho nhóm nào, điểm xếp hạng giảm còn một nửa và giao diện hiện cảnh báo “Thiếu toàn bộ kỹ năng bắt buộc”. Hồ sơ chưa lập chỉ mục đủ kho được tách khỏi phần xếp hạng. Hồ sơ cùng điểm được đồng hạng.
 
 Ví dụ, hồ sơ có minh chứng cho 5/5 nhóm bắt buộc và 1/2 nhóm ưu tiên đạt **85% độ phủ công nghệ**. Tỷ lệ này mô tả mã trong các kho đã xét. Người phỏng vấn vẫn cần kiểm tra phần đóng góp và mức độ hiểu của ứng viên.
 

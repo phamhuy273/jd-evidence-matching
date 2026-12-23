@@ -8,7 +8,21 @@ Never touches cross-role history or scores.
 from dataclasses import asdict, dataclass
 from typing import Any
 
-POLICY_VERSION = "e8.2-v1"
+POLICY_VERSION = "e8.7-v2"
+
+SITUATION_RULE = (
+    "Mỗi câu hỏi mới là một TÌNH HUỐNG: 1–2 câu ngắn kể một sự việc đời thường xảy ra khi hệ thống đang chạy "
+    "(khách hàng, nhân viên, máy chủ, bản cập nhật, dữ liệu tăng), rồi MỘT câu hỏi đoạn mã được trích sẽ phản ứng ra sao. "
+    "Có thể thêm đúng một câu ngắn hỏi sẽ sửa ở đâu. Tổng cộng không quá 55 từ, dùng từ dễ hiểu khi nghe đọc. "
+    "Ví dụ giọng văn, không chép lại: 'Một nhân viên vừa nghỉ việc. Tài khoản đã khóa, nhưng token vẫn còn hạn. "
+    "Với đoạn mã trong <tên tệp được trích>, người đó còn gọi được API không? Bạn sẽ sửa ở đâu?' "
+    "Câu đầu tiên phải kể ai hoặc cái gì vừa gặp chuyện gì. KHÔNG mở đầu bằng 'Trong <tệp>', 'Tại <lớp>' hay tên hàm; "
+    "tên tệp hoặc tên hàm chỉ xuất hiện ở câu hỏi phía sau. "
+    "Sự việc phải chạm tới một điều kiện, nhánh lỗi, giá trị mặc định, truy vấn, trạng thái hoặc quyền THẬT CÓ trong snippet "
+    "để trả lời được bằng chính đoạn mã đó. Không nói trước đoạn mã làm đúng hay thiếu gì, "
+    "vì bạn chỉ thấy một phần kho mã. Nêu tên tệp hoặc tên hàm đúng một lần, không nêu đường dẫn hay số dòng. "
+    "Mỗi thẻ dùng một sự việc khác nhau. Khi chưa có mã, kể tình huống giả định có nhắc tên kỹ năng và hỏi cách xử lý."
+)
 
 
 @dataclass(frozen=True)
@@ -25,6 +39,7 @@ class QuestionPolicy:
     missing_evidence_rule: str
     single_source_variation: str
     forbidden_patterns: tuple[str, ...]
+    situation_rule: str = SITUATION_RULE
     policy_version: str = POLICY_VERSION
 
     def to_prompt_dict(self) -> dict[str, Any]:
@@ -49,12 +64,12 @@ def resolve_question_policy(
 
     if norm_mode == "EMPLOYER":
         goal = (
-            "Lập dàn ý xác minh quyết định thiết kế, giao tiếp liên thành phần và điều kiện biên."
+            "Lập các tình huống thực tế để ứng viên giải thích mã của mình phản ứng ra sao và sẽ sửa ở đâu."
             if norm_kind == "PREPARE"
             else (
                 "Tổng hợp điểm cần trao đổi tiếp theo dựa trên các câu HR đã dùng."
                 if norm_kind == "FINISH"
-                else "Kiểm chứng phát biểu từ ghi chú HR, thử thay đổi yêu cầu hoặc hỏi chiến lược kiểm thử."
+                else "Kiểm chứng phát biểu từ ghi chú HR bằng một tình huống cụ thể, thay đổi yêu cầu hoặc hỏi cách kiểm thử."
             )
         )
         question_type = (
@@ -83,7 +98,7 @@ def resolve_question_policy(
                 "Chọn điểm cần xác minh, ưu tiên giao tiếp giữa các thành phần hoặc điều kiện biên."
             ),
             missing_evidence_rule=(
-                "Hỏi ứng viên đã triển khai yêu cầu ở module/hệ thống nào (nêu rõ chưa thấy trong kho đã xét), "
+                "Kể một tình huống giả định cần kỹ năng đó và hỏi cách xử lý, ghi trong limitations là chưa thấy module nào trong kho đã xét, "
                 "không khẳng định đã làm hoặc thiếu năng lực."
             ),
             single_source_variation=single_rule,
@@ -96,7 +111,7 @@ def resolve_question_policy(
 
     # STUDENT branch
     if norm_kind == "PREPARE":
-        goal = "Cho sinh viên lần theo một ví dụ đầu vào cụ thể để dự đoán đầu ra hoặc giải thích luồng xử lý."
+        goal = "Kể một sự việc thực tế và để sinh viên lần theo đoạn mã, dự đoán điều gì sẽ xảy ra."
         qtype = "conceptual_with_assumption" if norm_level == "none" else "trace_data_flow_or_predict_output"
     elif norm_kind == "HINT":
         goal = "Gợi ý hướng tự kiểm tra dòng mã mấu chốt mà không tiết lộ đáp án."

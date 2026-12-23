@@ -16,7 +16,7 @@ def test_stale_single_database_choice_requests_reapproval_before_queueing(monkey
     db = MagicMock()
     cur = db.return_value.__enter__.return_value.cursor.return_value.__enter__.return_value
     jd = "Yêu cầu một trong các CSDL: MySQL, PostgreSQL, Oracle, SQL Server."
-    cur.fetchall.return_value = [("PostgreSQL", "DATABASE", "MANDATORY", jd, jd, None)]
+    cur.fetchall.return_value = [("PostgreSQL", "DATABASE", "MANDATORY", jd, jd, None, "DRAFT")]
     monkeypatch.setattr(postgres, "connect", db)
     publish = MagicMock()
     monkeypatch.setattr(enterprise.runs, "request_run", publish)
@@ -83,7 +83,7 @@ def test_rankings_do_not_mix_old_scores_revisions_or_changed_snapshot_sets():
         # Previous scorers used different file filters and technology signals, even for ungrouped JDs.
         for version in ("enterprise-evidence-v5", "enterprise-evidence-v6", "enterprise-evidence-v7",
                         "enterprise-evidence-v8", "enterprise-evidence-v8.1", "enterprise-evidence-v9",
-                        "enterprise-evidence-v10.1", "enterprise-evidence-v10.2"):
+                        "enterprise-evidence-v10.1", "enterprise-evidence-v10.2", "enterprise-evidence-v10.3"):
             cur.execute("UPDATE evaluation_results SET assessment_version=%s", (version,))
             assert recruiting_store.rankings(cur, job) == ([], 1)
             assert recruiting_store.assessment(cur, evaluation_id) is None
@@ -91,6 +91,10 @@ def test_rankings_do_not_mix_old_scores_revisions_or_changed_snapshot_sets():
         assert recruiting_store.rankings(cur, job) == ([], 1)
         with pytest.raises(recruiting_store.ApprovedChoicesChanged):
             recruiting_store.job_skills(cur, job, 0)
+        # A published JD cannot be edited, so evaluation continues with its approved criteria.
+        cur.execute("UPDATE job_descriptions SET publication_status='PUBLISHED'")
+        assert len(recruiting_store.job_skills(cur, job, 0)) == 3
+        cur.execute("UPDATE job_descriptions SET publication_status='DRAFT'")
         cur.execute("UPDATE evaluation_results SET assessment_version=%s", (recruiting_store.ASSESSMENT_VERSION,))
         cur.execute("UPDATE candidate_repositories SET status='PENDING' WHERE url='two'")
         assert recruiting_store.rankings(cur, job) == ([], 1)

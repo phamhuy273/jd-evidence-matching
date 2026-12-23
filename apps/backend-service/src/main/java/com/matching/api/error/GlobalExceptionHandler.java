@@ -42,6 +42,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleValidationException(MethodArgumentNotValidException ex) {
         String errorMessage = ex.getBindingResult().getFieldErrors().stream()
                 .map(FieldError::getDefaultMessage)
+                .distinct()
                 .collect(Collectors.joining("; "));
 
         log.warn("Dữ liệu đầu vào không hợp lệ: {}", errorMessage);

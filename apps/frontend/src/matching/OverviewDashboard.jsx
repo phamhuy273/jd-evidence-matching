@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { jobs } from "../api/recruiting.js";
+import { WaitState } from "../ui/WaitState.jsx";
+import { rankingScore } from "./evidenceCoverage.js";
 
 const statusBadgeMap = {
   APPROVED: { label: "Đã duyệt", tone: "success" },
@@ -23,6 +25,8 @@ function initials(name) {
 
 export function OverviewDashboard({
   catalog,
+  catalogState = { status: "ready" },
+  onRetryCatalog,
   activeJob,
   candidates,
   ranking,
@@ -36,6 +40,7 @@ export function OverviewDashboard({
   const [query, setQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState("ALL");
 
+  const known = catalogState.status === "ready";
   const readyRepos = candidates.reduce(
     (sum, c) => sum + c.repositories.filter((r) => r.status === "COMPLETED").length,
     0
@@ -77,8 +82,8 @@ export function OverviewDashboard({
               </svg>
             </span>
           </div>
-          <dd>{catalog.length}</dd>
-          <span className="kpi-foot">{approvedJobsCount} vị trí đã duyệt kỹ năng</span>
+          <dd>{known ? catalog.length : "–"}</dd>
+          <span className="kpi-foot">{known ? `${approvedJobsCount} vị trí đã duyệt kỹ năng` : "Chưa có dữ liệu"}</span>
         </div>
 
         <div className="kpi-tile kpi-tile--periwinkle">
@@ -90,8 +95,8 @@ export function OverviewDashboard({
               </svg>
             </span>
           </div>
-          <dd>{candidates.length}</dd>
-          <span className="kpi-foot">{totalRepos > 0 ? `${readyRepos}/${totalRepos} kho sẵn sàng` : "Chưa nạp hồ sơ"}</span>
+          <dd>{known ? candidates.length : "–"}</dd>
+          <span className="kpi-foot">{!known ? "Chưa có dữ liệu" : totalRepos > 0 ? `${readyRepos}/${totalRepos} kho sẵn sàng` : "Chưa nạp hồ sơ"}</span>
         </div>
 
         <div className="kpi-tile kpi-tile--lavender">
@@ -103,8 +108,8 @@ export function OverviewDashboard({
               </svg>
             </span>
           </div>
-          <dd>{ranking.length}</dd>
-          <span className="kpi-foot">{ranking.length > 0 ? "Đã có bảng xếp hạng" : "Sẵn sàng đánh giá"}</span>
+          <dd>{known ? ranking.length : "–"}</dd>
+          <span className="kpi-foot">{!known ? "Chưa có dữ liệu" : ranking.length > 0 ? "Đã có bảng xếp hạng" : "Sẵn sàng đánh giá"}</span>
         </div>
 
         <div className="kpi-tile kpi-tile--frost">
@@ -116,8 +121,8 @@ export function OverviewDashboard({
               </svg>
             </span>
           </div>
-          <dd>{approvedSkillsCount}</dd>
-          <span className="kpi-foot">{activeJob?.status === "APPROVED" ? "Đã khóa phê duyệt" : "Đang chờ duyệt"}</span>
+          <dd>{known ? approvedSkillsCount : "–"}</dd>
+          <span className="kpi-foot">{!known ? "Chưa có dữ liệu" : activeJob?.status === "APPROVED" ? "Đã khóa phê duyệt" : "Đang chờ duyệt"}</span>
         </div>
       </dl>
 
@@ -163,7 +168,17 @@ export function OverviewDashboard({
             </div>
           </div>
 
-          {filteredCatalog.length === 0 ? (
+          {catalogState.status === "loading" ? (
+            <div className="panel-body-pad"><WaitState title="Đang tải danh sách vị trí…" /></div>
+          ) : catalogState.status === "error" ? (
+            <div className="panel-body-pad">
+              <div className="repo-empty-box" role="alert">
+                <strong>Chưa tải được danh sách vị trí</strong>
+                <p className="workspace-empty-copy">{catalogState.message}</p>
+                <button type="button" className="btn-next" onClick={onRetryCatalog}>Tải lại danh sách</button>
+              </div>
+            </div>
+          ) : filteredCatalog.length === 0 ? (
             <div className="panel-body-pad">
               <div className="repo-empty-box">
                 <p className="workspace-empty-copy">
@@ -270,8 +285,8 @@ export function OverviewDashboard({
                         <strong>{candidate.name}</strong>
                         <span>
                           {candidate.repositories.length} kho GitHub
-                          {matchedRank && Number.isFinite(matchedRank.coverage_score)
-                            ? ` — Độ phủ ${matchedRank.coverage_score}%`
+                          {matchedRank && Number.isFinite(rankingScore(matchedRank))
+                            ? `, điểm ${rankingScore(matchedRank)}%${matchedRank.mandatory_missing ? ", thiếu toàn bộ kỹ năng bắt buộc" : ""}`
                             : ""}
                         </span>
                       </div>
@@ -285,7 +300,7 @@ export function OverviewDashboard({
             {ranking.length > 0 && (
               <div className="overview-card-foot">
                 <button type="button" className="btn-next btn-next--full" onClick={() => onNavigate("results")}>
-                  <span>Xem bảng xếp hạng &amp; bằng chứng mã nguồn</span>
+                  <span>Xem xếp hạng và bằng chứng</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                     <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
                   </svg>

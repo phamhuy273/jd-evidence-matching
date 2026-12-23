@@ -20,6 +20,20 @@ before(async () => {
   ({ PracticeSummary } = await server.ssrLoadModule("/evi/student/PracticeSummary.jsx"));
 });
 
+test("Learning history shows dated previous assessment and verified transfer in both summaries", () => {
+  const progress = {previous_status:"Cần hiểu thêm",previous_date:"2026-12-08",transferred:true,review_in_days:14};
+  for (const summary of [
+    {concepts:[{skillName:"Java",conceptId:"x",level:"UNDERSTOOD",...progress}]},
+    {items:[{skill_name:"Java",status_label:"Đã hiểu",...progress}]}
+  ]) {
+    const html = renderToStaticMarkup(createElement(PracticeSummary,{summary,events:[]}));
+    assert.match(html,/Lần đánh giá gần nhất/);
+    assert.match(html,/08\/12\/2026/);
+    assert.match(html,/Đã vận dụng trên ví dụ khác/);
+    assert.match(html,/14 ngày/);
+  }
+});
+
 after(async () => {
   await server?.close();
 });
@@ -124,6 +138,26 @@ test("E5-U2: PracticeRoom shows one active question, hides all intermediate feed
 
   assert.doesNotMatch(mockHtml, /Đã giải thích rõ/);
   assert.match(mockHtml, /kết thúc buổi phỏng vấn/);
+});
+
+test("Completed sessions show only the report, even with a leftover active card", () => {
+  for (const summary of [
+    { headline: "Chưa có dữ liệu trả lời để tổng kết mức độ hiểu.",
+      unverified_notes: ["Bạn chưa gửi câu trả lời nào được đánh giá trước khi kết thúc phiên."] },
+    { items: [{skill_name:"Spring Boot",status_label:"Cần hiểu thêm",source_keys:["src-8"]}] },
+    null,
+  ]) {
+    const html = renderToStaticMarkup(createElement(PracticeRoom, {
+      initialCapabilities: {nativeUrl:"ws://localhost/live"},
+      initialSession: {sessionId:"example",status:"COMPLETED",practiceMode:"MOCK",summary,
+        cards:[{question:"Câu hỏi cũ",sourceKeys:["src-1"]}],events:[{seq:1}]},
+    }));
+    assert.match(html,/practice-report/);
+    assert.doesNotMatch(html,/Câu hỏi cũ|evi-practice-grid|evi-mobile-tabs|evi-topbar/);
+    if (summary?.items) { assert.match(html,/Xem mã/); assert.doesNotMatch(html,/src-8/); }
+    else assert.doesNotMatch(html,/Nhật ký công cụ|Lưu ý khi xem kết quả/);
+    if (summary?.headline) assert.match(html,/Chưa ghi nhận câu trả lời/);
+  }
 });
 
 test("E5-U3: PracticeSummary renders headline, skill items, and restart/delete controls", () => {

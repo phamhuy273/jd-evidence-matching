@@ -17,13 +17,7 @@ export function Icon({ name, size = 18 }) {
 }
 
 export function PortalHeading({ title, children }) {
-  return <div className="student-banner">
-    <svg className="student-wave" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
-      {Array.from({length: 34}, (_, i) => <path key={i} fill="none" stroke="currentColor"
-        d={"M0 " + (190 + i * 2) + " C220 " + (200 - i * 9) + " 310 " + (-160 + i * 12) + " 620 " + (104 - i * 5)} />)}
-    </svg>
-    <h1>{title}</h1><p>{children}</p>
-  </div>;
+  return <header className="student-heading"><h1>{title}</h1><p>{children}</p></header>;
 }
 
 const modes = { ONSITE: "Tại văn phòng", HYBRID: "Kết hợp", REMOTE: "Từ xa" };

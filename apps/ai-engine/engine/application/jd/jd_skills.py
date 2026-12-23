@@ -3,7 +3,7 @@
 from engine.application.evidence.evidence_scope import (
     required_tags, retrievable_skill_name,
 )
-from engine.application.jd.jd_requirements import alternative_id, exact_excerpt, in_excerpt, source_mentions
+from engine.application.jd.jd_requirements import NOT_REQUIRED, alternative_id, exact_excerpt, in_excerpt, source_mentions
 from engine.contracts import ExcludedSkill, ExtractSkillsData, SkillReviewWarning
 
 
@@ -29,7 +29,7 @@ def approved_choices_need_review(rows, raw_jd_text):
         if not group and not any(m.alternatives or m.unresolved for m in occurrences):
             continue
         related = in_excerpt(occurrences, raw_jd_text or "", exact_excerpt(quote or "", raw_jd_text or ""))
-        positive = [m for m in related if m.importance not in ("NEGATED", "HISTORICAL")]
+        positive = [m for m in related if m.importance not in NOT_REQUIRED]
         selected = _select_grounded_mention(positive, priority)
         if selected is None:
             if group or positive:
@@ -58,10 +58,10 @@ def filter_jd_skills(proposals, raw_jd_text=None, *, reviewed=False):
     # contain just the surviving skills, so recover this information from the JD.
     for name, occurrences in mentions.items():
         for mention in occurrences:
-            if not mention.unresolved or mention.importance in ("NEGATED", "HISTORICAL"):
+            if not mention.unresolved or mention.importance in NOT_REQUIRED:
                 continue
             options = mention.alternatives
-            label = " hoặc ".join(options) if options else mention.source
+            label = " hoặc ".join(options) if options else name + " hoặc công nghệ khác"
             key = label.casefold()
             if key in excluded:
                 continue
@@ -93,15 +93,17 @@ def filter_jd_skills(proposals, raw_jd_text=None, *, reviewed=False):
                 related = in_excerpt(mentions.get(name, []), raw_jd_text, quote)
                 if not related:
                     reason = "Chưa tìm thấy tên công nghệ hoặc tên tương đương trong phần JD được trích."
-                elif not any(m.importance not in ("NEGATED", "HISTORICAL") for m in related):
+                elif not any(m.importance not in NOT_REQUIRED for m in related):
                     if any(m.importance == "HISTORICAL" for m in related):
                         reason = "Câu trích mô tả công nghệ từng dùng. Cần trích yêu cầu hiện tại để đưa vào chấm."
                         warn(name, reason, next(m for m in related if m.importance == "HISTORICAL"))
+                    elif any(m.importance == "OTHER_TEAM" for m in related):
+                        reason = "Câu trong JD nói về công nghệ của nhóm khác mà vị trí này phối hợp cùng."
                     else:
                         reason = "Câu trong JD nói rõ vị trí không yêu cầu công nghệ này."
 
         if related and not reason:
-            positive = [m for m in related if m.importance not in ("NEGATED", "HISTORICAL")]
+            positive = [m for m in related if m.importance not in NOT_REQUIRED]
             selected = _select_grounded_mention(positive, priority)
             if selected is None:
                 continue
@@ -131,7 +133,7 @@ def filter_jd_skills(proposals, raw_jd_text=None, *, reviewed=False):
             })
 
     for name, found in mentions.items():
-        positive = next((m for m in found if m.importance not in ("NEGATED", "HISTORICAL") and not m.unresolved), None)
+        positive = next((m for m in found if m.importance not in NOT_REQUIRED and not m.unresolved), None)
         if name not in accepted and positive and retrievable_skill_name(name):
             warn(name, "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt.", positive)
 

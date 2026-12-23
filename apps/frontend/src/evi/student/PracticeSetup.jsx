@@ -173,8 +173,8 @@ export function PracticeSetup({
           {error && <p className="field-error" role="alert">{error}</p>}
 
           <div className="evi-setup-actions">
-            <button type="submit" className="btn-next" disabled={!canStart}>
-              {busy ? "Đang tạo phòng luyện…" : "Bắt đầu phỏng vấn →"}
+            <button type="submit" className="btn-next btn-evi" disabled={!canStart}>
+              {busy ? "Đang tạo phòng luyện…" : "Bắt đầu phỏng vấn"}
             </button>
           </div>
         </form>

@@ -1,0 +1,16 @@
+Chay ngay 23/12/2026 tren ma nguon trong thu muc lam viec
+== ai-engine, 3 phan chay song song: pytest -q
+195 passed, 12 skipped, 1 warning in 37.59s
+434 passed, 78 skipped, 1 warning in 8.14s
+171 passed, 15 skipped, 1 warning in 6.80s
+== ai-engine, cac test can PostgreSQL (RUN_VECTOR_DB_TESTS=1)
+66 passed in 4.00s
+== frontend: node --test tests/*.test.mjs
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2462.8992

@@ -41,6 +41,11 @@ export function ConceptReview({ concept, showJourney = false, onSelectSource }) 
           <strong>Điểm cần đính chính:</strong> {concept.contradiction}
         </p>
       )}
+      {!concept.contradiction && concept.possibleContradiction && (
+        <p className="evi-concept-contradiction">
+          <strong>Có thể chưa đúng, nên xem lại:</strong> {concept.possibleContradiction}
+        </p>
+      )}
       {concept.missingPart && (
         <p className="evi-concept-point">
           <strong>Cần bổ sung:</strong> {concept.missingPart}

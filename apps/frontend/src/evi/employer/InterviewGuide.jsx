@@ -14,6 +14,8 @@ import {
 } from "../../api/evi.js";
 import { EviAvatar, resolveAvatarState } from "../shared/EviAvatar.jsx";
 import { Evi3DStage } from "../shared/Evi3DStage.jsx";
+import { EviThinking } from "../shared/EviThinking.jsx";
+import { WaitState } from "../../ui/WaitState.jsx";
 import { EvidenceViewer } from "../shared/EvidenceViewer.jsx";
 import { ToolTimeline } from "../shared/ToolTimeline.jsx";
 import { useEviSession, nextDraftIdempotencyKey } from "../shared/useEviSession.js";
@@ -228,9 +230,7 @@ export function InterviewGuide({ evaluationId, sessionId, initialCapabilities = 
 
   if (loading && !session) {
     return (
-      <div className="panel evi-loading-box" role="status">
-        <EviAvatar state="preparing" variant="hero" label="Đang tải không gian phỏng vấn Evi…" />
-      </div>
+      <WaitState tone="evi" title="Đang tải không gian phỏng vấn Evi…" />
     );
   }
 
@@ -301,6 +301,13 @@ export function InterviewGuide({ evaluationId, sessionId, initialCapabilities = 
       {error && <p className="field-error" role="alert">{error}</p>}
       {actionMessage && <p className="evi-status-banner" role="status">{actionMessage}</p>}
 
+      {sessionBusy && (
+        <div className="evi-waiting-card">
+          <strong>{cards.length ? "Evi đang tra cứu mã nguồn và soạn câu tiếp…" : "Evi đang đọc mã nguồn và lập dàn ý…"}</strong>
+          <EviThinking note={(s) => s < 30 ? "Bạn có thể tiếp tục xem dàn ý và mã nguồn trong lúc chờ." : "Vẫn đang xử lý. Kết quả sẽ tự hiện, không cần tải lại trang."} />
+        </div>
+      )}
+
       {session?.summary && (
         <article className="panel evi-summary-panel">
           <h3>{session.summary.headline || "Tổng kết buổi phỏng vấn"}</h3>
@@ -346,7 +353,7 @@ export function InterviewGuide({ evaluationId, sessionId, initialCapabilities = 
             {session && <span>{session.durationMinutes} phút</span>}
           </div>
           {sessionBusy && cards.length === 0 ? (
-            <p className="evi-muted" role="status">Evi đang đọc mã nguồn và lập dàn ý…</p>
+            <p className="evi-muted">Các câu hỏi sẽ xuất hiện ở đây.</p>
           ) : (
             <ol className="evi-outline-list">
               {cards.map((card, idx) => {
@@ -544,10 +551,10 @@ export function InterviewGuide({ evaluationId, sessionId, initialCapabilities = 
                         <div>
                           <button
                             type="submit"
-                            className="btn-next"
+                            className="btn-next btn-evi"
                             disabled={sessionBusy || actionBusy || !followUpNote.trim()}
                           >
-                            {sessionBusy ? "Evi đang tra cứu & soạn câu tiếp…" : "Đề xuất câu hỏi tiếp theo →"}
+                            {sessionBusy ? "Evi đang tra cứu & soạn câu tiếp…" : "Đề xuất câu hỏi tiếp theo"}
                           </button>
                         </div>
                       </form>

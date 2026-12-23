@@ -18,6 +18,8 @@ x-ai-environment: &ai-environment
   EVI_LIVE_TRANSCRIBE_ENABLED: ${EVI_LIVE_TRANSCRIBE_ENABLED:-false}
   EVI_VOICE_ENABLED: ${EVI_VOICE_ENABLED:-false}
   EVI_REALTIME_ENABLED: ${EVI_REALTIME_ENABLED:-false}
+  EVI_LEARNING_READ: ${EVI_LEARNING_READ:-true}
+  EVI_LEARNING_WRITE: ${EVI_LEARNING_WRITE:-true}
   EVI_PRACTICE_ASSESSMENT_ENABLED: ${EVI_PRACTICE_ASSESSMENT_ENABLED:-false}
   EVI_INTERNAL_TOKEN: ${EVI_INTERNAL_TOKEN:-}
 
@@ -58,7 +60,9 @@ services:
       - ./apps/database/init/06-PracticeAssessment.sql:/migrations/06-PracticeAssessment.sql:ro
       - ./apps/database/init/07-NativeInterview.sql:/migrations/07-NativeInterview.sql:ro
       - ./apps/database/init/08-ExperienceBank.sql:/migrations/08-ExperienceBank.sql:ro
-    entrypoint: ["psql", "--single-transaction", "--set", "ON_ERROR_STOP=1", "--file", "/migrations/02-Enterprise.sql", "--file", "/migrations/03-Recruitment.sql", "--file", "/migrations/04-EvaluationRuns.sql", "--file", "/migrations/05-Interviews.sql", "--file", "/migrations/06-PracticeAssessment.sql", "--file", "/migrations/07-NativeInterview.sql", "--file", "/migrations/08-ExperienceBank.sql"]
+      - ./apps/database/init/09-ExperienceSeeds.sql:/migrations/09-ExperienceSeeds.sql:ro
+      - ./apps/database/init/10-LearningMemory.sql:/migrations/10-LearningMemory.sql:ro
+    entrypoint: ["psql", "--single-transaction", "--set", "ON_ERROR_STOP=1", "--file", "/migrations/02-Enterprise.sql", "--file", "/migrations/03-Recruitment.sql", "--file", "/migrations/04-EvaluationRuns.sql", "--file", "/migrations/05-Interviews.sql", "--file", "/migrations/06-PracticeAssessment.sql", "--file", "/migrations/07-NativeInterview.sql", "--file", "/migrations/08-ExperienceBank.sql", "--file", "/migrations/09-ExperienceSeeds.sql", "--file", "/migrations/10-LearningMemory.sql"]
     depends_on:
       postgres-vector:
         condition: service_healthy

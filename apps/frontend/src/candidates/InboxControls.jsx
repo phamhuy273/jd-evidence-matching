@@ -27,7 +27,7 @@ export function ApplicationActions({ candidate: c, refresh }) {
     } catch (e) { setError(e.message); }
     finally { setSaving(false); refresh(); }
   }
-  return <div className="recruit-actions">
+  return <div className="candidate-stage">
     <strong>{stages[c.status]}</strong>
     {next[c.status] && <>
       <button type="button" disabled={saving} className="btn-ghost btn-xs" onClick={() => submit(next[c.status])}>
@@ -35,7 +35,7 @@ export function ApplicationActions({ candidate: c, refresh }) {
       </button>
       <button type="button" disabled={saving} className="btn-ghost btn-xs" onClick={() => submit("REJECTED")}>Từ chối</button>
     </>}
-    {c.run && <span title={c.run.id}>{runLabels[c.run.status]}{running(c) ? " · " + c.run.progress + "%" : ""}
+    {c.run && <span title={c.run.id}>{runLabels[c.run.status]}{running(c) ? " " + c.run.progress + "%" : ""}
       {c.run.partial && " · Thiếu kho, không xếp hạng"}
       {c.run.error_code && " · " + c.run.error_code}
     </span>}
@@ -62,7 +62,7 @@ export function InboxControls({ candidates, selected, setSelected, filter, setFi
     finally { setSending(false); }
   }
   return <>
-    <div className="recruit-actions">
+    <div className="inbox-bar">
       <select aria-label="Lọc vòng tuyển dụng" value={filter} onChange={e => {setFilter(e.target.value); setPage(0); setSelected([]);}}>
         <option value="">Tất cả vòng tuyển dụng</option>
         {Object.entries(stages).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
@@ -73,11 +73,11 @@ export function InboxControls({ candidates, selected, setSelected, filter, setFi
       </button>
       <button type="button" className="btn-evaluate" disabled={!canEvaluate || !chosen.length || sending || chosen.length > 100}
         onClick={send}>Đối sánh đã chọn ({chosen.length})</button>
-      {pages > 1 && <>
+      {pages > 1 && <div className="inbox-pages">
         <button className="btn-ghost btn-xs" disabled={!page} onClick={() => setPage(page-1)}>Trước</button>
         <span>{page+1}/{pages}</span>
         <button className="btn-ghost btn-xs" disabled={page+1>=pages} onClick={() => setPage(page+1)}>Sau</button>
-      </>}
+      </div>}
     </div>
     {chosen.length > 100 && <p>Chọn tối đa 100 hồ sơ mỗi lượt.</p>}
     {summary && <p role="status">{summary}</p>}

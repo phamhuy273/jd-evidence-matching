@@ -7,10 +7,11 @@ import { JobForm } from "../jobs/JobForm.jsx";
 import { SkillReview } from "../jobs/SkillReview.jsx";
 import { BrandLogo, BrandWordmark } from "../ui/BrandLogo.jsx";
 import { SiteTheme } from "../ui/theme.jsx";
-import { SignalBackdrop } from "../ui/SignalBackdrop.jsx";
 import { EvidenceResults } from "./EvidenceResults.jsx";
 import { OverviewDashboard } from "./OverviewDashboard.jsx";
 import { WorkspacePanel } from "./WorkspaceTabs.jsx";
+import { readPlace, startTab } from "./place.js";
+import { MIN_JD_WORDS, countWords } from "../jobs/jdLength.js";
 
 const emptyRun = { status: "", progress: null, message: "", ranking: [], outdatedCount: 0 };
 
@@ -35,13 +36,12 @@ export function Workspace({ accountId, onSignOut }) {
     try { return JSON.parse(sessionStorage.getItem(taskKey)); }
     catch { return null; }
   }
-  const [activeTab, setActiveTab] = useState(() => {
-    if (window.location.hash === "#review") return "results";
-    if (window.location.hash === "#jd") return "jd";
-    return "overview";
-  });
+  const placeKey = "ce:place:" + accountId;
+  const [savedPlace] = useState(() => readPlace(placeKey));
+  const [activeTab, setActiveTab] = useState(() => startTab(window.location.hash, savedPlace));
   const workspaceStart = useRef(null);
   const [catalog, setCatalog] = useState([]);
+  const [catalogState, setCatalogState] = useState({ status: "loading", attempt: 0 });
   const [job, setJob] = useState(null);
   const [draftDirty, setDraftDirty] = useState(false);
   const [skillsDirty, setSkillsDirty] = useState(false);
@@ -65,6 +65,7 @@ export function Workspace({ accountId, onSignOut }) {
   const hasReadyCandidate = candidates.some((candidate) =>
     candidate.repositories.some((repo) => repo.status === "COMPLETED")
   );
+  const jdTooShort = job?.publicationStatus === "DRAFT" && countWords(job?.content ?? "") < MIN_JD_WORDS;
   const statusInfo = jobStatusMeta[job?.status] ?? { label: "Bản nháp", tone: "neutral" };
   const pageInfo = navMeta[activeTab] ?? navMeta.overview;
 
@@ -80,14 +81,29 @@ export function Workspace({ accountId, onSignOut }) {
 
   const autoSelectInitialJob = useRef(true);
 
+  // A link from the landing page picks the tab once. After that a reload returns to the last tab.
+  useEffect(() => {
+    if (["#review", "#jd"].includes(window.location.hash)) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!jobId && autoSelectInitialJob.current) return;
+    try { sessionStorage.setItem(placeKey, JSON.stringify({ tab: activeTab, jobId: jobId ?? null })); }
+    catch { /* Storage can be unavailable in private browsing. */ }
+  }, [placeKey, activeTab, jobId]);
+
   useEffect(() => {
     let active = true;
     jobs.list().then((items) => {
       if (!active) return;
       setCatalog(items);
+      setCatalogState(current => ({ ...current, status: "ready", message: "" }));
       if (autoSelectInitialJob.current && !jobId && items.length > 0) {
         const pending = pendingTask();
         const preferred = items.find(item => item.id === pending?.jobId)
+          ?? items.find(item => item.id === savedPlace?.jobId)
           ?? items.find((item) => item.status === "APPROVED") ?? items[0];
         jobs.get(preferred.id).then((firstJob) => {
           if (active && autoSelectInitialJob.current) {
@@ -96,9 +112,12 @@ export function Workspace({ accountId, onSignOut }) {
           }
         }).catch(() => {});
       }
-    }).catch(() => {});
+    }).catch((error) => {
+      // A list that is already on screen stays useful, so only the first load reports a failure.
+      if (active) setCatalogState(current => current.status === "ready" ? current : { ...current, status: "error", message: error.message });
+    });
     return () => { active = false; };
-  }, [job?.title, job?.status, job?.revision]);
+  }, [job?.title, job?.status, job?.revision, catalogState.attempt]);
 
   useEffect(() => {
     setCandidates([]);
@@ -273,7 +292,6 @@ export function Workspace({ accountId, onSignOut }) {
 
   return <>
     <a className="skip-link" href="#main">Chuyển tới không gian đối sánh</a>
-    <SignalBackdrop variant="workspace" />
 
     <div className="app-shell">
       {/* Left Enterprise Navigation Sidebar */}
@@ -327,12 +345,6 @@ export function Workspace({ accountId, onSignOut }) {
             </svg>
             <span>Trang giới thiệu</span>
           </a>
-          <a className="sidebar-ext-link" href="/swagger-ui.html">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
-            </svg>
-            <span>OpenAPI Docs</span>
-          </a>
         </div>
       </aside>
 
@@ -353,7 +365,7 @@ export function Workspace({ accountId, onSignOut }) {
 
             <div className="topbar-right">
               {activeTab === "overview" && (
-                <button type="button" className="btn-primary-action btn-topbar-cta" disabled={busy} onClick={handleCreateNewJob}>
+                <button type="button" className="btn-primary-action btn-topbar-cta" aria-label="Thêm công việc" disabled={busy} onClick={handleCreateNewJob}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" aria-hidden="true">
                     <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
                   </svg>
@@ -375,6 +387,7 @@ export function Workspace({ accountId, onSignOut }) {
                 key={item.id}
                 type="button"
                 className={"mobile-nav-pill" + (activeTab === item.id ? " is-active" : "")}
+                aria-current={activeTab === item.id ? "page" : undefined}
                 onClick={() => selectTab(item.id)}
               >
                 {item.label}
@@ -389,6 +402,8 @@ export function Workspace({ accountId, onSignOut }) {
           {activeTab === "overview" && (
             <OverviewDashboard
               catalog={catalog}
+              catalogState={catalogState}
+              onRetryCatalog={() => setCatalogState(current => ({ status: "loading", attempt: current.attempt + 1 }))}
               activeJob={job}
               candidates={candidates}
               ranking={run.ranking}
@@ -410,7 +425,8 @@ export function Workspace({ accountId, onSignOut }) {
                 />
                 {jobId && !draftDirty && (
                   <div className="workspace-next">
-                    <button type="button" className="btn-next" onClick={() => selectTab("skills")}>
+                    {jdTooShort && <p className="field-hint">Đã lưu bản nháp. JD cần thêm {MIN_JD_WORDS - countWords(job.content ?? "")} từ để trích xuất kỹ năng.</p>}
+                    <button type="button" className="btn-next" disabled={jdTooShort} onClick={() => selectTab("skills")}>
                       <span>Tiếp tục duyệt kỹ năng</span>
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
                         <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
@@ -422,20 +438,16 @@ export function Workspace({ accountId, onSignOut }) {
 
               {/* Right Summary & Guide Panel matching Card 03 */}
               <aside className="panel jd-guide-panel" aria-label="Tóm tắt và hướng dẫn JD">
-                <span className="guide-pill">Tóm tắt &amp; Lưu ý</span>
                 <h2 className="sub-legend">Chuẩn hóa JD để AI trích xuất chính xác</h2>
                 <ul className="guide-list">
                   <li>
-                    <span className="guide-dot" aria-hidden="true" />
                     <span>Mô tả công việc cần tối thiểu <strong>100 từ</strong> và nêu rõ công nghệ, framework hoặc nhiệm vụ kỹ thuật.</span>
                   </li>
                   <li>
-                    <span className="guide-dot" aria-hidden="true" />
                     <span>Hỗ trợ tải tệp <strong>PDF, DOCX, TXT, Markdown</strong> tối đa 5 MB để điền nhanh nội dung.</span>
                   </li>
                   <li>
-                    <span className="guide-dot" aria-hidden="true" />
-                    <span>Sau khi lưu JD, chuyển sang bước <strong>02. Kỹ năng</strong> để Gemini bóc tách và bạn xác nhận tiêu chí chấm điểm.</span>
+                    <span>Sau khi lưu JD, chuyển sang bước <strong>Duyệt kỹ năng</strong> để Gemini bóc tách và bạn xác nhận tiêu chí chấm điểm.</span>
                   </li>
                 </ul>
                 {jobId && (
@@ -475,8 +487,11 @@ export function Workspace({ accountId, onSignOut }) {
           <WorkspacePanel id="candidates" activeTab={activeTab}>
             {jobId ? (
               <div className="workspace-candidates">
-<details className="panel">
-                  <summary>Thêm ứng viên thủ công</summary>
+                <details className="panel add-candidate">
+                  <summary>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                    Thêm ứng viên thủ công
+                  </summary>
                   <CandidateForm key={jobId} jobId={jobId} disabled={busy} onSaved={() => setRefresh((value) => value + 1)} />
                 </details>
                 <div className="panel">

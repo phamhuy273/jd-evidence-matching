@@ -7,7 +7,7 @@ import re
 from textwrap import dedent
 
 from engine.application.evidence.evidence_scope import JWT_TEST_TAGS, language_for_suffix
-from engine.application.evidence.evidence_web import http_roles, template_tags
+from engine.application.evidence.evidence_web import express_handler, http_roles, template_tags
 from engine.application.evidence.source_kind import is_test_path
 from engine.chunking.java.java_annotations import standalone_spring_endpoint, verified_annotation_code
 from engine.chunking.python.python_jwt import jwt_callees
@@ -30,12 +30,13 @@ _PYTHON_CONTINUED_IMPORT = re.compile(
 _JVM_RULES = (
     ("springboot", r"org\.springframework\.boot\b", r"@(?:[\w.]+\.)?(?:SpringBoot(?:Application|Test|Configuration)|(?:Enable)?ConfigurationProperties|EnableAutoConfiguration)\b|\bSpringApplication(?:Builder)?\s*[.(]"),
     ("springmvc", r"org\.springframework\.(web|stereotype)\b", r"@(?:[\w.]+\.)?(?:RestControllerAdvice|ControllerAdvice|ExceptionHandler|RestController|Controller|GetMapping|PostMapping|PutMapping|DeleteMapping|PatchMapping|RequestMapping|RequestBody|PathVariable)\b"),
-    ("springsecurity", r"org\.springframework\.security\b", r"\b(?:SecurityFilterChain|HttpSecurity|WebSecurityConfigurerAdapter|PasswordEncoder)\b|@(?:[\w.]+\.)?(?:EnableWebSecurity|EnableMethodSecurity|EnableGlobalMethodSecurity|PreAuthorize|PostAuthorize)\b"),
+    ("springsecurity", r"org\.springframework\.security\b", r"\b(?:SecurityFilterChain|HttpSecurity|WebSecurityConfigurerAdapter|PasswordEncoder|SecurityWebFilterChain|SecurityContextHolder|UsernamePasswordAuthenticationToken|"
+     r"AuthenticationManager|AuthenticationProvider|UserDetailsService)\b|@(?:[\w.]+\.)?(?:EnableWebSecurity|EnableMethodSecurity|EnableGlobalMethodSecurity|PreAuthorize|PostAuthorize)\b"),
     ("springdata", r"org\.springframework\.data\b", r"\b(?:CrudRepository|JpaRepository|PagingAndSortingRepository|MongoRepository|RepositoryDefinition)\b|@(?:[\w.]+\.)?(?:Query|Modifying)\b"),
     ("jpa", r"(?:jakarta|javax)\.persistence\b|org\.hibernate\b|org\.springframework\.data\.jpa\b", r"@(?:[\w.]+\.)?(?:Entity|Table|Column|Id|GeneratedValue|JoinColumn|OneToMany|ManyToOne|ManyToMany|OneToOne|MappedSuperclass|Embeddable|Query|Modifying)\b|\b(?:JpaRepository|JpaSpecificationExecutor|EntityManager|SessionFactory)\b"),
     ("junit", r"\borg\.junit\b", r"@(?:[\w.]+\.)?(?:Test|ParameterizedTest|RepeatedTest|TestFactory|BeforeEach|AfterEach|BeforeAll|AfterAll|Before|After)\b|\b(?:Assertions|Assert)\.assert\w+\s*\("),
     ("mockmvc", r"org\.springframework\.(?:test\.web\.servlet|boot\.test\.autoconfigure\.web\.servlet)", r"\b(?:MockMvc|MockMvcBuilders|MockMvcRequestBuilders|MockMvcResultMatchers)\b|@(?:[\w.]+\.)?(?:AutoConfigureMockMvc|WebMvcTest)\b|\b\w*mockMvc\s*\.\s*perform\s*\("),
-    ("mockito", r"\borg\.mockito\b", r"@(?:[\w.]+\.)?(?:Mock|Spy|InjectMocks|Captor)\b|\b(?:Mockito\.)?(?:mock|verify|when)\s*\("),
+    ("mockito", r"\borg\.mockito\b", r"@(?:[\w.]+\.)?(?:Mock|Spy|InjectMocks|Captor)\b|\b(?:Mockito\.)?(?:mock|verify|when|given)\s*\("),
     ("spring", r"org\.springframework\b", r"@(?:[\w.]+\.)?(?:Service|Component|Repository|Bean|Configuration|Autowired|Value|Scheduled|Async|EnableScheduling|EnableAsync|EventListener)\b|@org\.springframework\.transaction\.annotation\.Transactional\b"),
 )
 _JVM_RULES = [(tag, re.compile(pkg), re.compile(use)) for tag, pkg, use in _JVM_RULES]
@@ -238,6 +239,18 @@ def chunk_evidence_tags(chunk):
                 tags.add("springboot")
             if tags.intersection(("springboot", "springmvc", "springsecurity", "springdata", "mockmvc")):
                 tags.add("spring")
+            if re.search(r"\borg\.springframework\.security\.oauth2\.jwt\b", imports + "\n" + code):
+                # Spring's decoder verifies the signature and claims. A password encoder has the same method name.
+                spring_actions = set()
+                if re.search(r"\bJwtEncoderParameters\b|\b\w*jwt\w*\s*\.\s*encode\s*\(", code, re.I):
+                    spring_actions.add("jwt_sign")
+                if re.search(r"\b\w*jwt\w*\s*\.\s*decode\s*\(", code, re.I):
+                    spring_actions.add("jwt_verify")
+                if re.search(r"\bNimbusJwt(?:Encoder|Decoder)\b", code):
+                    spring_actions.add("jwt_config")
+                if spring_actions:
+                    tags.add("jwt")
+                    tags.update(JWT_TEST_TAGS.get(a, a) if is_test_path(path) else a for a in spring_actions)
             if re.search(r"\b(?:io\.jsonwebtoken|com\.auth0\.jwt|com\.nimbusds\.jwt)\b", imports + "\n" + code):
                 java_jwt_actions = set()
                 if (re.search(r"\b(?:Jwts\s*\.\s*builder|JWT\s*\.\s*create)\s*\(", code)
@@ -284,6 +297,8 @@ def chunk_evidence_tags(chunk):
                 for tag in JWT_TEST_TAGS.keys() & tags:
                     tags.remove(tag)
                     tags.add(JWT_TEST_TAGS[tag])
+            if "rest_server" in tags and express_handler(code):
+                tags.add("impl_http_handler")
             if re.search(r'''["'](?:react|react-dom)(?:/[^"']*)?["']''', imports) and re.search(
                 r"\b(?:React\.\w+|use[A-Z]\w*|createRoot|forwardRef|createElement|memo)\s*\(|<\s*[A-Za-z][\w.:-]*(?:\s|/?>)", code
             ):

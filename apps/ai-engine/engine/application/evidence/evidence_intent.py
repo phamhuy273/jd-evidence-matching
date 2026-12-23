@@ -17,7 +17,9 @@ _WORK = re.compile(r"\b(?:phat trien|xay dung|trien khai|lap trinh|tich hop|thie
                    r"expos(?:e|ing)|consum(?:e|ing)|design(?:ing)?|serv(?:e|ing)|"
                    r"sign(?:ing)?|verify|validat(?:e|ing)|phat hanh|xac minh|xac thuc)\b")
 _TEST = re.compile(r"\b(?:tests?|testing|kiem thu|kiem tra tu dong)\b")
-_CONFIG = re.compile(r"\b(?:configur\w*|set\s?up|cau hinh|thiet lap|dong goi|containeri[sz]\w*)\b")
+_CONFIG = re.compile(r"\b(?:configur\w*|set\s?up|cau hinh|thiet lap)\b")
+# Packaging an application says nothing about how the other tools in the clause are used.
+_PACKAGE = re.compile(r"\b(?:dong goi|containeri[sz]\w*)\b")
 _START = re.compile(r"\b(?:khoi dong|khoi chay|bootstrap\w*|launch\w*|start(?:up|ing)?|run(?:ning)?|chay)\b")
 _NO_DUPLICATE = re.compile(r"\b(?:idempoten\w*|do nothing|(?:ignore|skip)(?:\s+\w+){0,2}\s+duplicates?|"
                            r"bo qua(?:\s+\w+){0,4}\s+trung(?:\s+(?:lap|khoa))?|khong (?:ghi|chen) trung)\b")
@@ -115,7 +117,7 @@ def evidence_intent(name, category, context):
             return "implementation"
         if "jwt_config" in jwt_tags:
             return "configuration"
-    if _CONFIG.search(words):
+    if _CONFIG.search(words) or name == "Docker" and _PACKAGE.search(words):
         if name == "Spring Security" and _ACCESS.search(words):
             return "auth_configuration"
         return "configuration"
@@ -177,7 +179,8 @@ def role_satisfies(intent, role):
     if intent == "technology":
         return True
     if intent == "implementation":
-        return role in _OPERATIONS
+        # Access rules for HttpSecurity are how Spring Security is implemented.
+        return role in _OPERATIONS or role == "auth_configuration"
     if intent == "testing":
         return role in ("test", "security_test")
     if intent == "configuration":
@@ -196,6 +199,40 @@ def role_priority(intent, role):
     if role == "declaration":
         return 1
     return 0
+
+
+_TEST_CLASS = re.compile(r"@(?:[\w.]+\.)?(?:Test|ParameterizedTest|RepeatedTest)\b")
+_HTTP_RULES = re.compile(r"\b(?:(?:SecurityFilterChain|SecurityWebFilterChain|void)\s+\w+\s*\([^)]*\b(?:Server)?HttpSecurity\b)")
+_AUTH_WORK = re.compile(r"\bSecurityContextHolder\b[^;]*\.\s*setAuthentication\s*\(|\.\s*setAuthentication\s*\(|"
+                        r"\bauthenticationManager\s*\.\s*authenticate\s*\(|\bUserDetails\s+loadUserByUsername\s*\(|"
+                        r"@(?:[\w.]+\.)?(?:PreAuthorize|PostAuthorize)\b", re.I)
+_REACT_STATE = re.compile(r"\buse(?:State|Reducer|Effect|LayoutEffect|Context|Memo|Callback|Ref|Transition|"
+                          r"SyncExternalStore|[A-Z]\w*(?:Query|Mutation|Selector|Dispatch|Form))\s*(?:<[^()]*>)?\s*\(")
+_REACT_BEHAVIOUR = re.compile(r"\bon[A-Z]\w*\s*=\s*\{|\.map\s*\(|\{[^{}]*(?:&&|\?)[^{}]*<\s*\w")
+
+
+_SCRIPT_KINDS = {"AST_FUNCTION", "AST_ARROW_FUNCTION", "AST_FUNCTION_EXPR", "AST_METHOD", "AST_ARROW_METHOD",
+                 "AST_COMPONENT_WRAPPER", "AST_EXPORT_DEFAULT"}
+
+
+def _script_logic(path, kind, code):
+    """A function that decides, waits or transforms, as opposed to types, constants and tool settings."""
+    if kind not in _SCRIPT_KINDS or re.search(r"\.d\.ts$|(?:\.config|rc)\.[cm]?[jt]sx?$", path, re.I):
+        return False
+    body = _code_without_prose(code, "java")
+    return (sum(bool(line.strip()) for line in body.splitlines()) >= 4
+            and bool(re.search(r"\b(?:if|for|while|switch|try|await|yield)\b|\.(?:map|filter|reduce|forEach|then)\s*\(", body)))
+
+
+def _react_component(kind, code):
+    """State, effects, events or derived markup. Static markup alone stays a plain use of React."""
+    if kind.startswith("CONFIG_") or kind == "AST_TYPES":
+        return False
+    structural = _code_without_prose(code, "java")
+    if re.search(r"\b(?:createRoot|hydrateRoot)\s*\(|\bReactDOM\s*\.\s*render\s*\(", structural):
+        return False
+    return bool(_REACT_STATE.search(structural)
+                or re.search(r"<\s*[A-Za-z]", structural) and _REACT_BEHAVIOUR.search(structural))
 
 
 def evidence_role(name, path, kind, code, tags, *, intent=None):
@@ -218,6 +255,10 @@ def evidence_role(name, path, kind, code, tags, *, intent=None):
                     if _AUTH_ASSERT.search(statement) or redirects:
                         return "security_test"
             active = active or bool(re.search(r"\b(?:assert\w*|expect|verify|andExpect|perform)\b\s*(?:\(|\s+\w)", body))
+        elif kind == "AST_CLASS_DECLARATION" and _TEST_CLASS.search(code):
+            # Classes with @Nested groups are indexed as whole windows rather than single methods.
+            body = _code_without_prose(code, "java")
+            active = active or bool(re.search(r"\b(?:assert\w*|verify|andExpect)\s*\(", body))
         return "test" if active else "declaration"
     if _APPLICATION_SEED.search(path):
         return "auxiliary"
@@ -239,12 +280,18 @@ def evidence_role(name, path, kind, code, tags, *, intent=None):
         return "configuration"
     if name == "Spring Security" and "springsecurity" in tags:
         structural = _code_without_prose(code, "java")
-        if (re.search(r"\bSecurityFilterChain\s+\w+\s*\([^)]*\bHttpSecurity\b", structural)
+        if _AUTH_WORK.search(structural):
+            return "implementation"
+        if (_HTTP_RULES.search(structural)
                 and re.search(r"\.(?:authorize\w*|authentication\w*|csrf|oauth2\w*|formLogin|httpBasic)\s*\(", structural)):
-            if re.search(r"\.(?:authenticated|hasRole|hasAuthority|authenticationProvider|"
+            if re.search(r"\.(?:authenticated|hasRole|hasAnyRole|hasAuthority|hasAnyAuthority|authenticationProvider|"
                          r"oauth2ResourceServer|oauth2Login|formLogin|httpBasic)\s*\(", structural):
                 return "auth_configuration"
             return "configuration"
+    if name == "React" and "react" in tags and _react_component(kind, code):
+        return "implementation"
+    if name in ("JavaScript", "TypeScript") and intent == "implementation" and _script_logic(path, kind, code):
+        return "implementation"
     if kind == "SQL_SOURCE" and name in ("SQL", "PostgreSQL", "MySQL"):
         statement = _code_without_prose(code, "sql")
         if re.search(r"(?im)^\s*CREATE\s+(?:UNIQUE\s+)?(?:TABLE|INDEX)\b", statement):

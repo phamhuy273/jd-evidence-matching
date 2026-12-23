@@ -193,8 +193,8 @@ export function PrepareInterview({ candidate, onSessionReady, onBack }) {
           {error && <p className="field-error" role="alert">{error}</p>}
 
           <div className="evi-setup-actions">
-            <button type="submit" className="btn-next" disabled={!canStart}>
-              {busy ? "Đang khởi tạo phiên…" : "Bắt đầu chuẩn bị với Evi →"}
+            <button type="submit" className="btn-next btn-evi" disabled={!canStart}>
+              {busy ? "Đang khởi tạo phiên…" : "Bắt đầu chuẩn bị với Evi"}
             </button>
           </div>
         </form>

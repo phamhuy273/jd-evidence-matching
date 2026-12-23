@@ -8,7 +8,7 @@ from kombu.exceptions import OperationalError
 from redis.exceptions import RedisError
 
 from engine.application.workflows import interview_tasks, runs
-from engine.application.workflows.indexing import index_snapshot
+from engine.application.workflows.indexing import index_snapshot, reuse_snapshot
 from engine.application.workflows.recruiting import evaluate
 from engine.config import CELERY_BROKER_URL, CELERY_RESULT_BACKEND
 from engine.infrastructure import postgres, recruiting_store as store
@@ -74,6 +74,14 @@ def _index_repository(repository_id, task_id):
         return
     url, ref, resolved_at = request
     try:
+        reused = reuse_snapshot(url, ref, history_checked=resolved_at is None)
+        if reused:
+            sha, repo_id = reused
+            with postgres.connect() as conn, conn.cursor() as cur:
+                cur.execute("""UPDATE candidate_repositories SET requested_ref=%s
+                               WHERE id=%s AND task_id=%s AND status='PROCESSING'""", (sha, repository_id, task_id))
+                store.finish_index(cur, repository_id, task_id, repo_id=repo_id)
+            return
         if resolved_at is None:
             owner, repo, sha = public_snapshot(url, ref, strict=True)
         else:

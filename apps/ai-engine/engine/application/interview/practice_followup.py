@@ -2,6 +2,9 @@
 
 from copy import deepcopy
 
+from .response_guard import safe_reply
+from .scenarios import near_duplicate
+
 
 def confirmation_pending(active, frozen):
     previous = frozen.get("followup") or {}
@@ -22,6 +25,11 @@ def choose_question(active, frozen, review, proposed, language):
     item = min(items, key=lambda x: (priorities.get(x["nextAction"], 6),
                                      x.get("reasonCode") != "NEEDS_CLARIFICATION"))
     action = item["nextAction"]
+    if action in ("PRACTICE_CONCEPT", "SHIFT_CONCEPTUAL") and proposed and not near_duplicate(
+            proposed[0]["question"], [active["question"]], 0.6):
+        # "I don't know" deserves a new, smaller question instead of the same one again.
+        item.update(nextQuestion=proposed[0]["question"])
+        return proposed, None
     previous = frozen.get("followup") or {}
     if previous and (action == "CLARIFY" or previous.get("action") != "CLARIFY"):
         # A second inconclusive answer is not a new confirmation opportunity.
@@ -51,6 +59,9 @@ def choose_question(active, frozen, review, proposed, language):
             "Which first step of the example can you explain?"),
     }
     prompt = questions[action][0 if vi else 1]
+    if action == "CLARIFY" and safe_reply(item.get("nextQuestion") or "", "deep"):
+        # The reviewer's neutral question names the student's own claim.
+        prompt = item["nextQuestion"]
     root = previous.get("originalQuestion", active["question"])
     question = f"{root[:480]}\n{prompt}"
     item["nextQuestion"] = prompt

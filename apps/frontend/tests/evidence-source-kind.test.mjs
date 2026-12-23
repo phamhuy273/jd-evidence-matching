@@ -100,3 +100,13 @@ test("renders separate coverage counts and explains a technology-only JD", () =>
   assert.match(withAction, /Bằng chứng đúng thao tác<\/dt><dd><strong>1\/1<\/strong>/);
   assert.match(renderRanking([detection]), /Bằng chứng đúng thao tác<\/dt><dd>JD chưa nêu thao tác cụ thể/);
 });
+
+test("shows the halved score and a warning only when every mandatory skill is missing", () => {
+  const render = (candidate) => renderToStaticMarkup(createElement(EvidenceResults, {
+    run: { skills: [], ranking: [{ id: "example", rank: 1, skills_assessment: [], ...candidate }] },
+  }));
+  const penalized = render({ coverage_score: 30, ranking_score: 15, mandatory_missing: true });
+  assert.match(penalized, /rank-cov-val">15%/);
+  assert.match(penalized, /Thiếu toàn bộ kỹ năng bắt buộc\.<\/strong> Điểm đã giảm 50%, từ 30% còn 15%/);
+  assert.doesNotMatch(render({ coverage_score: 85, ranking_score: 85, mandatory_missing: false }), /missing-mandatory/);
+});

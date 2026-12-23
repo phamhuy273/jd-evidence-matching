@@ -130,7 +130,7 @@ export function audioRoom({ url, session, card, event, fail }) {
       replyTimer=undefined;
       waitForReply=false;
       event({type:"replyTimeout"});
-    },18000);
+    },26000);
   }
   function pauseAudio() {
     gate.reset();

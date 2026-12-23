@@ -10,8 +10,7 @@
   margin-bottom: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
 }
 
 .evi-topbar-left,
@@ -48,13 +47,13 @@
 .evi-avatar--room .evi-avatar-frame {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .evi-avatar--hero .evi-avatar-frame {
   width: 116px;
   height: 116px;
-  border-radius: 22px;
+  border-radius: 12px;
   background: radial-gradient(circle at 50% 35%, rgb(56 189 248 / 18%), var(--surface-blue) 70%);
 }
 
@@ -100,7 +99,7 @@
   display: block;
 }
 
-.evi-3d-canvas-host:focus-visible { outline: 2px solid #3776ec; outline-offset: -3px; border-radius: 14px; }
+.evi-3d-canvas-host:focus-visible { outline: 2px solid #3776ec; outline-offset: -3px; border-radius: 12px; }
 .evi-3d-canvas-host[role="img"] { cursor: default; touch-action: auto; }
 .evi-3d-canvas-host:active {
   cursor: grabbing;
@@ -118,11 +117,11 @@
 
 .evi-3d-hint {
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--background-subtle);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.92rem;
   font-weight: 600;
   white-space: nowrap;
   pointer-events: none;
@@ -209,7 +208,7 @@
 }
 
 .evi-avatar-status {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
@@ -220,11 +219,11 @@
 
 .evi-status-pill {
   padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.79rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
   font-weight: 600;
   background: var(--surface-blue);
-  color: var(--primary);
+  color: var(--link);
   border: 1px solid var(--primary-border);
   white-space: nowrap;
 }
@@ -246,9 +245,9 @@
 .evi-status-banner {
   margin: 0 0 12px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface-blue);
-  color: var(--primary-hi);
+  color: var(--link);
   border: 1px solid var(--primary-border);
   font-size: 0.9rem;
   font-weight: 500;
@@ -291,7 +290,7 @@
 }
 
 .evi-field-label {
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -308,7 +307,7 @@
   gap: 10px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--background-subtle);
   cursor: pointer;
 }
@@ -321,7 +320,7 @@
 .evi-skill-check-main {
   display: grid;
   gap: 4px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 
 .evi-skill-check-meta {
@@ -329,7 +328,7 @@
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
@@ -348,7 +347,7 @@
 .evi-choice-pill {
   padding: 7px 14px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--text-secondary);
   font: 600 0.86rem/1.3 var(--font-sans);
@@ -363,17 +362,17 @@
 
 .evi-privacy-note {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--background-muted);
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
 .evi-alert {
   padding: 11px 14px;
-  border-radius: 10px;
-  font-size: 0.88rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
@@ -391,7 +390,7 @@
 
 .evi-alert--compact {
   padding: 8px 11px;
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   gap: 3px;
 }
 
@@ -413,8 +412,8 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.74rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
   font-weight: 600;
   white-space: normal;
   line-height: 1.3;
@@ -439,19 +438,19 @@
   justify-content: space-between;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--background-subtle);
   border: 1px solid var(--divider);
 }
 
 .evi-recent-status {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .evi-recent-meta {
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
@@ -507,7 +506,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
@@ -524,7 +523,7 @@
   text-align: left;
   padding: 10px 11px;
   border: 1px solid var(--divider);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--background-subtle);
   color: var(--text-primary);
   display: grid;
@@ -551,7 +550,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
 }
 
 .evi-outline-num {
@@ -560,7 +559,7 @@
 }
 
 .evi-outline-preview {
-  font-size: 0.83rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -575,11 +574,11 @@
 .evi-skip-flag,
 .evi-approved-pill {
   padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 0.72rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
   font-weight: 700;
   background: var(--surface-blue);
-  color: var(--primary);
+  color: var(--link);
 }
 
 .evi-approved-pill {
@@ -605,8 +604,8 @@
 .evi-origin-pill,
 .evi-sha-pill {
   padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 0.76rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
   font-weight: 600;
   background: var(--background-muted);
   color: var(--text-secondary);
@@ -622,7 +621,7 @@
 }
 
 .evi-card-purpose {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -679,7 +678,7 @@
   gap: 6px;
   min-height: 34px;
   padding: 5px 12px;
-  border-radius: 9px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--background-subtle);
   color: var(--text-secondary);
@@ -695,13 +694,13 @@
 .evi-subtab.is-active {
   background: var(--surface-blue);
   border-color: var(--primary-border);
-  color: var(--primary);
+  color: var(--link);
 }
 
 .evi-subtab-tag {
   padding: 1px 6px;
-  border-radius: 999px;
-  font-size: 0.7rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
   font-weight: 600;
   background: var(--background-muted);
   color: var(--text-muted);
@@ -709,7 +708,7 @@
 
 .evi-subtab.is-active .evi-subtab-tag {
   background: var(--surface);
-  color: var(--primary);
+  color: var(--link);
 }
 
 .evi-subtab-dot {
@@ -744,7 +743,7 @@
 }
 
 .evi-voice-disclosure-summary span {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
@@ -753,12 +752,12 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.84rem;
+  font-size: 0.92rem;
 }
 
 .evi-private-head span {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.92rem;
 }
 
 .evi-private-sub,
@@ -771,12 +770,12 @@
 .evi-private-sub ul {
   margin: 4px 0 0;
   padding-left: 18px;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
 .evi-private-hint {
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
@@ -784,7 +783,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-primary);
   min-width: 0;
@@ -795,7 +794,7 @@
   min-width: 0;
   padding: 9px 11px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--text-primary);
   font: 400 0.9rem/1.5 var(--font-sans);
@@ -876,7 +875,7 @@
   border-radius: 8px;
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -892,7 +891,7 @@
   border-radius: 12px;
   border: 1px dashed var(--border);
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 
 .evi-timeline-disclosure {
@@ -908,7 +907,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -917,7 +916,7 @@
 .evi-timeline-sub {
   font-weight: 400;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.92rem;
 }
 
 .evi-timeline-list {
@@ -930,13 +929,13 @@
 
 .evi-timeline-item {
   padding: 8px 10px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--background-subtle);
   border: 1px solid var(--divider);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 5px;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -950,13 +949,13 @@
 
 .evi-seq-badge {
   font-weight: 700;
-  color: var(--primary);
+  color: var(--link);
 }
 
 .evi-tool-status {
   padding: 1px 7px;
-  border-radius: 999px;
-  font-size: 0.72rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
@@ -976,8 +975,8 @@
   border: 1px solid var(--primary-border);
   border-radius: 6px;
   background: var(--surface-blue);
-  color: var(--primary);
-  font: 600 0.75rem/1.3 var(--font-mono);
+  color: var(--link);
+  font: 600 0.88rem/1.3 var(--font-mono);
   cursor: pointer;
 }
 
@@ -996,7 +995,7 @@
   padding: 14px 18px;
   background: var(--surface);
   border: 1px solid var(--primary-border);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .evi-presenter-title,
@@ -1009,10 +1008,10 @@
 
 .evi-presenter-badge {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--success-soft);
   color: var(--success-text);
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   font-weight: 700;
 }
 
@@ -1055,13 +1054,13 @@
 
 .evi-summary-item {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--background-subtle);
   border: 1px solid var(--divider);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -1070,8 +1069,8 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.82rem;
-  color: var(--primary);
+  font-size: 0.92rem;
+  color: var(--link);
 }
 
 /* Student Practice Room */
@@ -1090,7 +1089,7 @@
 
 .evi-timer-pill {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--background-muted);
   color: var(--text-primary);
   font: 700 0.82rem/1.3 var(--font-mono);
@@ -1116,7 +1115,7 @@
 .evi-feedback-cols {
   display: grid;
   gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 
 .evi-feedback-cols ul {
@@ -1185,7 +1184,7 @@
     flex: 1;
     padding: 8px 10px;
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 8px;
     background: var(--surface);
     color: var(--text-secondary);
     font-weight: 600;
@@ -1220,13 +1219,13 @@
 
 .evi-hint-box {
   padding: 11px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface-blue);
   border: 1px solid var(--primary-border);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -1242,7 +1241,7 @@
 .portal-shell .evi-switch-row select {
   height: 36px;
   padding: 5px 10px;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   width: auto;
 }
 
@@ -1273,9 +1272,9 @@
 }
 
 .evi-voice-badge {
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--link);
 }
 
 .evi-voice-row {
@@ -1287,7 +1286,7 @@
 
 .evi-subtitle-box {
   padding: 9px 12px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--surface);
   border: 1px solid var(--divider);
   display: grid;
@@ -1297,11 +1296,9 @@
 }
 
 .evi-subtitle-label {
-  font-size: 0.74rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 .evi-subtitle-text {
@@ -1316,13 +1313,13 @@
 .evi-consent-box,
 .evi-transcript-review {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface);
   border: 1px solid var(--primary-border);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -1354,7 +1351,7 @@
 
 .evi-voice-hint,
 .evi-voice-msg {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   margin: 0;
 }
 
@@ -1390,18 +1387,18 @@
 .evi-summary-skill-title {
   margin: 0;
   font-size: 0.94rem;
-  color: var(--primary);
+  color: var(--link);
 }
 
 .evi-concept-card {
   padding: 12px 14px;
-  border-radius: 11px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--background-subtle);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -1427,8 +1424,8 @@
   align-items: center;
   gap: 5px;
   padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.78rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
   font-weight: 700;
   white-space: normal;
   line-height: 1.3;
@@ -1481,9 +1478,9 @@
 
 .evi-review-evidence-summary {
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--link);
 }
 
 .evi-review-evidence-body {
@@ -1502,9 +1499,9 @@
 
 .evi-support-badge,
 .evi-grounding-badge {
-  font-size: 0.75rem;
+  font-size: 0.92rem;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-secondary);
@@ -1512,7 +1509,7 @@
 
 .evi-next-practice-box {
   padding: 12px 14px;
-  border-radius: 11px;
+  border-radius: 8px;
   background: var(--background-subtle);
   border: 1px solid var(--primary-border);
   display: grid;
@@ -1556,3 +1553,88 @@
   }
 }
 
+
+/* ==========================================================================
+   Evi surfaces: violet marks the assistant, green stays reserved for evidence
+   ========================================================================== */
+.evi-avatar-frame { background: var(--evi-soft); border-color: var(--evi-border); }
+.evi-avatar--hero .evi-avatar-frame { width: 104px; height: 104px; border-radius: 50%; background: var(--evi-soft); }
+.evi-avatar--hero .evi-avatar-dot { right: 12px; bottom: 6px; width: 12px; height: 12px; }
+.evi-avatar-name { font: 700 1.05rem/1.3 var(--font-display); }
+.evi-avatar-status { font-size: 0.94rem; color: var(--text-secondary); }
+.evi-avatar-frame.is-audio { border-color: var(--evi); }
+.evi-avatar-wave-bar.is-lit, .evi-audio-bar.is-lit, .evi-subtab-dot { background: var(--evi); }
+
+.evi-setup-shell .evi-topbar { padding: 0; border: 0; background: none; }
+.evi-setup-shell .evi-topbar .evi-avatar { flex-direction: row-reverse; text-align: right; }
+.evi-setup-card { gap: 22px; }
+.evi-setup-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.evi-setup-sub { max-width: 68ch; font-size: 1rem; }
+.evi-field-label { font-size: 1rem; font-weight: 600; }
+.evi-skill-checklist { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.evi-skill-check { background: var(--surface); }
+.evi-skill-check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--evi); }
+.evi-skill-check:hover { border-color: var(--border-strong); }
+.evi-skill-check.is-checked { border-color: var(--evi-border); background: var(--evi-soft); }
+.evi-skill-check-main { font-size: 1rem; }
+.evi-choice-pill { min-height: 44px; padding: 7px 18px; border-color: var(--border-strong); color: var(--text-primary); font-size: 0.96rem; }
+.evi-choice-pill:hover { border-color: var(--evi); }
+.evi-choice-pill.is-active { border-color: var(--evi); background: var(--evi); color: #ffffff; }
+.evi-privacy-note { padding: 14px 16px; background: var(--background-subtle); font-size: 0.95rem; }
+.evi-recent-card h3 { font: 700 1.2rem/1.35 var(--font-display); }
+.evi-recent-list { gap: 0; }
+.evi-recent-item { padding: 12px 0; border: 0; border-top: 1px solid var(--divider); border-radius: 0; background: none; }
+.evi-recent-status { font-size: 0.96rem; }
+
+.evi-outline-btn { font: 400 0.94rem/1.45 var(--font-sans); background: var(--surface); }
+.evi-outline-btn:hover { border-color: var(--border-strong); }
+.evi-outline-item.is-selected .evi-outline-btn { border-color: var(--evi); background: var(--evi-soft); }
+.evi-outline-btn .evi-level-badge { justify-self: start; }
+.evi-outline-row { font-size: 0.98rem; }
+.evi-hr-grid { grid-template-columns: 264px minmax(0, 1.05fr) minmax(0, 1fr); }
+.evi-col-head h3 { font: 700 1.15rem/1.3 var(--font-display); color: var(--text-primary); }
+.evi-outline-col, .evi-question-card, .evi-hr-tools-panel { padding: 20px; }
+.evi-question-text { font: 700 clamp(1.3rem, 1.7vw, 1.6rem)/1.4 var(--font-display); letter-spacing: -0.01em; }
+.evi-subtabs { gap: 0 24px; padding-bottom: 0; }
+.evi-subtab { min-height: 44px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; font-size: 0.98rem; }
+.evi-subtab.is-active { border-color: var(--evi); background: none; color: var(--evi-text); }
+.evi-subtab.is-active .evi-subtab-tag { background: var(--evi-soft); color: var(--evi-text); }
+.evi-note-label { font-size: 0.96rem; }
+.evi-note-label textarea { border-color: var(--border-strong); font-size: 1rem; }
+.panel.evi-3d-companion { background: var(--evi-soft); border-color: var(--evi-border); }
+.evi-3d-companion .evi-3d-wrap { width: 100%; }
+.evi-code-window .ev-toolbar-left { flex-basis: 100%; }
+.evi-code-window .ev-toolbar-actions { margin-left: 0; }
+.evi-3d-hint { padding: 0; border: 0; background: none; font-size: 0.9rem; font-weight: 400; }
+.evi-timeline-summary { min-height: 32px; align-items: center; font-weight: 600; }
+.evi-status-banner { background: var(--evi-soft); border-color: var(--evi-border); color: var(--evi-text); }
+.evi-mobile-tab { min-height: 44px; font-family: inherit; }
+.evi-mobile-tab.is-active, .evi-source-tab.is-active { border-color: var(--evi); background: var(--evi); color: #ffffff; }
+.evi-source-tab { min-height: 36px; font-family: var(--font-mono); }
+.evi-timer-pill { font: 600 1rem/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
+.evi-btn-danger { color: var(--danger-text) !important; }
+.evi-checkbox-row { min-height: 40px; }
+.evi-checkbox-row input { flex: none; width: 18px; height: 18px; accent-color: var(--evi); }
+
+.evi-presenter-bar { border-color: var(--border); }
+.evi-presenter-question { font: 700 clamp(1.7rem, 2.6vw, 2.6rem)/1.3 var(--font-display); letter-spacing: -0.02em; }
+.evi-presenter-question-card { gap: 18px; padding: clamp(22px, 3vw, 40px); }
+.evi-presenter-shell .ev-code-pre { font-size: 1rem; }
+
+/* Waiting for Evi: received, how long, what next. */
+.evi-thinking { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 16px; width: 100%; text-align: left; }
+.evi-thinking p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+.evi-thinking-time { font-size: 0.95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evi-thinking-track { grid-column: 1 / -1; position: relative; height: 4px; overflow: hidden; border-radius: 2px; background: var(--evi-border); }
+.evi-thinking-track i { position: absolute; inset: 0 auto 0 0; width: 34%; border-radius: 2px; background: var(--evi); animation: eviSweep 1.7s ease-in-out infinite alternate; }
+@keyframes eviSweep { from { transform: translateX(0); } to { transform: translateX(195%); } }
+.evi-waiting-card { display: grid; gap: 12px; margin-bottom: 14px; padding: 18px 20px; border: 1px solid var(--evi-border); border-radius: 12px; background: var(--evi-soft); }
+.evi-waiting-card strong { font-size: 1.05rem; }
+@media (prefers-reduced-motion: reduce) { .evi-thinking-track i { animation: none; width: 100%; opacity: 0.55; } }
+
+@media (max-width: 1420px) { .evi-hr-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+@media (max-width: 1120px) { .evi-hr-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .evi-setup-shell .evi-topbar .evi-avatar { flex-direction: row; text-align: left; }
+  .evi-topbar-actions > button { flex: 1 1 auto; }
+}

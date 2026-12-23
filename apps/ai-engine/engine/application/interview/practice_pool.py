@@ -1,17 +1,31 @@
 """Rotate equally eligible practice examples without reading employer evaluations."""
 from urllib.parse import quote
+import logging
+import psycopg
 from .practice_quality import quality
+from .learning_memory import enabled, review_plan
 
 
 def practice_pool(cur, scope, skill_name, hits):
-    if len(hits) < 2:
+    if len(hits) < 2 or not enabled('READ'):
         return hits
+    try:
+        with cur.connection.transaction():
+            return _rotate(cur, scope, skill_name, hits)
+    except psycopg.Error as exc:
+        logging.getLogger(__name__).warning("Practice history unavailable (%s)", type(exc).__name__)
+        return hits
+
+
+def _rotate(cur, scope, skill_name, hits):
     # Only reuse coverage metadata. Match a span across re-indexed repository IDs.
     cur.execute("""
         WITH recent AS (
             SELECT id, updated_at FROM interview_sessions
             WHERE owner_user_id=%s AND mode='STUDENT' AND deleted_at IS NULL
               AND status='COMPLETED' AND id<>%s
+              AND NOT EXISTS (SELECT 1 FROM evi_learning_preferences p
+                              WHERE p.owner_user_id=interview_sessions.owner_user_id AND NOT p.enabled)
             ORDER BY updated_at DESC, id LIMIT 12
         )
         SELECT r.repo_url, src.commit_sha, src.file_path, src.line_start, src.line_end,
@@ -54,12 +68,6 @@ def diversify(hits, coverage):
 def review_order(cur, scope, selected):
     """Prioritize the latest unresolved topic, never importing another session's code."""
     names = {s["skillKey"]: s["skillName"] for s in scope.skills_snapshot}
-    cur.execute("""
-        SELECT DISTINCT ON (m.skill) m.skill, m.status
-        FROM interview_memory m JOIN interview_sessions s ON s.id=m.session_id
-        WHERE s.owner_user_id=%s AND s.mode='STUDENT' AND s.status='COMPLETED'
-          AND s.deleted_at IS NULL AND m.skill=ANY(%s)
-        ORDER BY m.skill, s.updated_at DESC, s.id
-    """, (scope.owner_user_id, [names[k] for k in selected if k in names]))
-    latest = dict(cur.fetchall())
-    return sorted(selected, key=lambda k: latest.get(names.get(k)) not in ("Cần hiểu thêm", "Đang hiểu sai"))
+    _, targets = review_plan(cur, scope, [names[k] for k in selected if k in names])
+    positions = {n: i for i, n in enumerate(targets)}
+    return sorted(selected, key=lambda k: positions.get(names.get(k), len(targets)))

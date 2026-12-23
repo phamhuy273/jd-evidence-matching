@@ -1,6 +1,12 @@
 """Select executable evidence within one skill, after snapshot verification."""
+import logging
 import re
-from .response_guard import safe_reply, grounded
+from .response_guard import fallback, safe_reply, grounded
+from .scenarios import gap_question, is_situational, near_duplicate
+from .learning_planner import concept_for, review_question
+
+
+log = logging.getLogger(__name__)
 
 
 def _is_trivial_accessor(code):
@@ -48,31 +54,80 @@ def strong_keys(keys, sources):
     return [k for _,k in sorted(eligible, key=lambda x:-x[0])]
 
 
-def prepare_cards(cards, evidence, sources, english):
+def _grounding_key(card, choices, sources, used, context=()):
+    """The verified source that a model question really talks about, or None when the question must be replaced."""
+    question = card["question"]
+    if not safe_reply(question, "deep") or near_duplicate(question, used):
+        return None
+    for key in card["source_keys"]:
+        # Code reached through a tool may support a question only at the lower evidence level.
+        if key in context and card.get("evidence_level") != "technology_only":
+            continue
+        row = sources.get(key)
+        if (row and (key in choices or is_situational(question))
+                and grounded(question, dict(phase="deep", source_keys=[key]),
+                             {key: dict(file=row["file_path"], code=row["snippet"])})):
+            return key
+    return None
+
+
+def _keeps_gap(card, english, used):
+    question = card["question"]
+    return (not english and safe_reply(question, "gap") and is_situational(question)
+            and grounded(question, dict(phase="gap", skill=card["skill_name"]), {})
+            and not near_duplicate(question, used))
+
+
+def prepare_cards(cards, evidence, sources, english, asked=()):
+    used = list(asked)
     for card in cards:
         ev = evidence[card["skill_key"]]
         primary = [k for k in ev["source_keys"] if k not in ev.get("context_keys", [])]
         choices = strong_keys(primary, sources)
         # Independent live rotation pool. A typed card still cites just its own snippet.
+        review = ev.get("review")
+        if review and review["source_key"] in choices:
+            key = review["source_key"]
+            choices.remove(key)
+            choices.insert(0,key)
+            if card.get("source_keys") != [key] or not concept_for(
+                    card["skill_name"], review["concept_id"], card["question"]):
+                # Keep question and citation together. Never reuse a question for the wrong method.
+                card.update(source_keys=[key], question=review_question(review,sources[key],english),
+                            raw_criteria=None, purpose=None, limitations=None, evidence_level=ev["evidence_level"])
         card["practice_keys"] = choices[:4]
+        if (key := _grounding_key(card, choices, sources, used, ev.get("context_keys", ()))) and not (review and review["source_key"] == key):
+            card["source_keys"] = [key]
+            if strong_keys([key], sources):
+                card["practice_keys"] = [key, *(k for k in choices if k != key)][:4]
+            used.append(card["question"])
+            continue
         cited = strong_keys(card["source_keys"], sources)
         if (len(card["source_keys"]) == 1 and cited and cited[0] in choices
                 and safe_reply(card["question"], "deep")
                 and grounded(card["question"],dict(phase="deep",source_keys=cited),
                              {cited[0]:dict(file=sources[cited[0]]["file_path"],code=sources[cited[0]]["snippet"])})):
             card["source_keys"] = [cited[0]]
+            if review and review["source_key"] == cited[0]:
+                card["review_concept"] = review["concept_id"]
+                card["purpose"] = "Review the previous topic" if english else review["reason"]
+                if review["repeated"]:
+                    card["purpose"] += " · new scenario on previous code" if english else " · luyện lại trên ví dụ cũ"
+            used.append(card["question"])
             continue
+        log.info("Practice card replaced: skill=%s cited=%s strong=%s safe=%s question=%s", card["skill_name"],
+                 card["source_keys"], choices, bool(safe_reply(card["question"], "deep")), card["question"][:300])
         # Replace the whole question, never move an existing citation to unrelated text.
         card.update(raw_criteria=None, purpose=None, limitations=None)
         if choices:
             key = choices[0]
             name = sources[key]["file_path"].split("/")[-1]
-            first = sources[key]["line_start"]
+            src = dict(file=sources[key]["file_path"], code=sources[key]["snippet"])
             card.update(source_keys=[key], evidence_level=ev["evidence_level"],
-                        question=(f"How does the code at line {first} in {name} process its input?" if english else
-                                  f"Trong {name}, đoạn mã từ dòng {first} xử lý dữ liệu đầu vào như thế nào?"))
+                        question=fallback(f'deep {card["skill_name"]} · luồng xử lý nghiệp vụ dựa trên {key} ({name}).',
+                                          english, src=src, used_questions=used))
+        elif not card["source_keys"] and _keeps_gap(card, english, used):
+            card["evidence_level"] = "none"
         else:
-            name = card["skill_name"]
-            card.update(source_keys=[], evidence_level="none",
-                        question=(f"How would you use {name} to validate input in this project?" if english else
-                                  f"Bạn sẽ dùng {name} để kiểm tra đầu vào cho một tính năng trong dự án như thế nào?"))
+            card.update(source_keys=[], evidence_level="none", question=gap_question(card["skill_name"], english))
+        used.append(card["question"])

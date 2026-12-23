@@ -84,6 +84,18 @@ CURATED_CORE_KNOWLEDGE: dict[str, dict[str, Any]] = {
         ],
         "clarify_prompt": "Nếu chưa kiểm tra trạng thái thu hồi ở phía server khi xác minh token, JWT còn hạn nhưng người dùng đã logout sẽ được xử lý ra sao?",
     },
+    "http.failure_modes": {
+        "concept_id": "http.failure_modes",
+        "title": "Phân biệt lỗi HTTP và lỗi kết nối",
+        "skill_hints": ("api", "http", "rest", "spring", "java", "webclient", "node", "python"),
+        "keywords": ("http", "onstatus", "connection", "timeout"),
+        "expected_core_points": [
+            "HTTP 500 là phản hồi từ máy chủ. Khi không kết nối được có thể chưa có phản hồi HTTP.",
+            "Đối chiếu đường xử lý từng trường hợp với mã nguồn được cung cấp.",
+        ],
+        "misconception_signals": ["cho rằng mất kết nối luôn trả về HTTP 500"],
+        "clarify_prompt": "Trong từng trường hợp, phía gọi đã nhận được phản hồi HTTP hay chưa?",
+    },
     "db.transaction_boundary": {
         "concept_id": "db.transaction_boundary",
         "title": "Biên giao dịch và tính toàn vẹn dữ liệu",
@@ -122,10 +134,14 @@ def is_experience_gap_only(answer_text: str) -> bool:
     return bool(txt) and any(p.search(txt) for p in _EXPERIENCE_ONLY_PATTERNS)
 
 
+HTTP_FAILURES = r"(?is)(?=.*(?:http|onstatus|statuscode|response\.status))(?=.*(?:connection|timeout|kết nối|requestexception|networkerror))"
+
+
 def match_curated_core(skill_name: str, question_text: str, snippet_text: str = "") -> dict[str, Any] | None:
     # A nearby symbol (e.g. signWith in an expiration question) is not a learning objective.
     question = question_text.casefold()
     anchors = {
+        "http.failure_modes": HTTP_FAILURES,
         "jwt.sign_vs_encrypt": r"\b(signwith|jws|chữ ký|ký token|mã hóa|encrypt|signature)\b",
         "spring.request_param_default": r"\b(defaultvalue|mặc định|thiếu name|không có name)\b",
         "jwt.expiration_revocation": r"\b(revoke|revoked|logout|thu hồi|đăng xuất|revocation)\b",
@@ -137,6 +153,8 @@ def match_curated_core(skill_name: str, question_text: str, snippet_text: str = 
         if not re.search(pattern, question):
             continue
         if not any(hint in context for hint in entry["skill_hints"]):
+            continue
+        if key == "http.failure_modes" and snippet_text and not re.search(HTTP_FAILURES, snippet_text):
             continue
         if key == "spring.request_param_default" and "defaultvalue" not in context + question:
             continue

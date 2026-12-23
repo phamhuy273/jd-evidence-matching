@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from "react";
 import {audioRoom} from "./nativeAudio.js";
 import {Evi3DStage} from "../shared/Evi3DStage.jsx";
+import {EviThinking} from "../shared/EviThinking.jsx";
 import {EvidenceViewer} from "../shared/EvidenceViewer.jsx";
 import {getStudentSource} from "../../api/evi.js";
 import "./mockInterview.css";
@@ -169,11 +170,36 @@ export function NativeInterview({url,session,card,voice,busy,offline,clock,error
     onBlur:()=>room.current?.hold(false)
   }:{onClick:()=>{room.current?.mute(!muted);setMuted(!muted);setNotice("");}};
   return <section className="mock-room native-room" aria-label="Phỏng vấn trực tiếp cùng Evi">
-    <header><strong>Evi <span> / {stages[phase]}</span></strong><time>{clock}</time>
+    <header><strong>Evi <span>{stages[phase]}</span></strong><time>{clock}</time>
       <button disabled={locked} onClick={()=>{stop();onManual();}}>Nhập chữ</button></header>
     <main>
-      <div className="mock-stage"><Evi3DStage size={330} state={state==="answering"?"listening":state} audioLevel={level}/></div>
-      <div className="mock-status" role="status">{muted && ready && !ending?"Micro đang tắt":labels[state]}</div>
+      <div className="room-evi">
+        <div className="mock-stage" data-state={state}><Evi3DStage size={330} state={state==="answering"?"listening":state} audioLevel={level}/></div>
+        <div className="mock-status" role="status">{muted && ready && !ending?"Micro đang tắt":labels[state]}</div>
+        {["thinking","researching"].includes(state) && <EviThinking/>}
+        {state==="preparing" && <EviThinking note="Đang mở micro và kết nối với Evi, tối đa 30 giây."/>}
+        {ending && <EviThinking note="Bản tổng kết sẽ tự mở khi hoàn tất."/>}
+        {!stopped && !ending && <>
+          {!["thinking","researching","preparing"].includes(state) && <div className="mock-meter" aria-hidden="true">{Array.from({length:19},(_,i)=>
+            <i key={i} style={{height:4+(muted?0:level)*(36-Math.abs(i-9)*3)*(i%2 ? .65 : 1)}}/>)}</div>}
+          <div className="native-dock" role="group" aria-label="Điều khiển phỏng vấn">
+            <button type="button" aria-expanded={source} onClick={()=>setSource(!source)}>
+              <VoiceIcon name="code"/>{source?"Ẩn mã":"Mã nguồn"}
+            </button>
+            <button className="native-mic" disabled={!ready||locked} data-muted={muted}
+              data-active={state==="answering"&&!muted} {...holdEvents}>
+              <span><VoiceIcon name={muted?"off":"mic"}/></span>{micLabel}
+            </button>
+            <button disabled={locked} onClick={stop}><VoiceIcon name="pause"/>Tạm dừng</button>
+          </div>
+          <div className="native-mode" role="group" aria-label="Chế độ micro">
+            {["Nói liên tục","Nhấn giữ để nói"].map((name,i)=>
+              <button key={name} disabled={!ready||locked||muted} aria-pressed={push===Boolean(i)}
+                onClick={()=>{if(push!==Boolean(i)){setNotice("");room.current?.push(Boolean(i));setPush(Boolean(i));}}}>{name}</button>)}
+          </div>
+        </>}
+      </div>
+      <div className="room-side">
       {stopped ? <div className="mock-consent">
         <h2>Phỏng vấn trực tiếp</h2>
         <p>Micro tự mở khi bắt đầu. Chạm vào biểu tượng micro để tắt hoặc bật lại bất cứ lúc nào.</p>
@@ -181,27 +207,13 @@ export function NativeInterview({url,session,card,voice,busy,offline,clock,error
           Tôi đồng ý truyền âm thanh, thông tin JD và trích đoạn mã nguồn tới Gemini. Hệ thống lưu bản chép lời hai chiều và nội dung cần ôn để tổng kết, cá nhân hóa buổi sau. Ứng dụng không lưu âm thanh gốc.</label>
         <button className="primary" disabled={!accepted||locked} onClick={begin}>{state==="paused"?"Tiếp tục phỏng vấn":"Bắt đầu phỏng vấn"}</button>
       </div> : ending ? <p className="native-ending">Evi đang tổng hợp câu trả lời của bạn.</p> : <>
-        <div className="mock-meter" aria-hidden="true">{Array.from({length:19},(_,i)=>
-          <i key={i} style={{height:4+(muted?0:level)*(36-Math.abs(i-9)*3)*(i%2 ? .65 : 1)}}/>)}</div>
-        <div className="native-lines">{lines.map((l,i)=><p className="mock-transcript" key={i}><strong>{l.role==="student"?"Bạn":"Evi"} · </strong>{l.text}</p>)}</div>
-        <div className="native-dock" role="group" aria-label="Điều khiển phỏng vấn">
-          <button type="button" aria-expanded={source} onClick={()=>setSource(!source)}>
-            <VoiceIcon name="code"/>{source?"Ẩn mã":"Mã nguồn"}
-          </button>
-          <button className="native-mic" disabled={!ready||locked} data-muted={muted}
-            data-active={state==="answering"&&!muted} {...holdEvents}>
-            <span><VoiceIcon name={muted?"off":"mic"}/></span>{micLabel}
-          </button>
-          <button disabled={locked} onClick={stop}><VoiceIcon name="pause"/>Tạm dừng</button>
-        </div>
-        <div className="native-mode" role="group" aria-label="Chế độ micro">
-          {["Nói liên tục","Nhấn giữ để nói"].map((name,i)=>
-            <button key={name} disabled={!ready||locked||muted} aria-pressed={push===Boolean(i)}
-              onClick={()=>{if(push!==Boolean(i)){setNotice("");room.current?.push(Boolean(i));setPush(Boolean(i));}}}>{name}</button>)}
-        </div>
-        {notice && <p role="status">{notice}</p>}
+        <div className="native-lines">{lines.length
+          ? lines.map((l,i)=><p className="mock-transcript" data-role={l.role} key={i}><strong>{l.role==="student"?"Bạn":"Evi"}</strong>{l.text}</p>)
+          : <p className="native-empty">Lời thoại của bạn và Evi sẽ hiện ở đây.</p>}</div>
+        {notice && <p className="room-notice" role="status">{notice}</p>}
       </>}
       {!ending && source && <EvidenceViewer sessionId={session.sessionId} sourceKeys={viewerKeys} preferredSourceKey={focusRef} fetchSource={getStudentSource} emptyText="Phiên này chưa có đoạn mã nguồn nào được lập chỉ mục để hiển thị."/>}
+      </div>
       {(problem||error||voice.voiceError||offline) && <p role="alert">{offline?"Mất kết nối mạng":problem||error||voice.voiceError}</p>}
     </main>
     {!ending && <footer>

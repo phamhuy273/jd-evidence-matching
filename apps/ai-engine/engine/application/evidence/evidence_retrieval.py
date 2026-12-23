@@ -25,6 +25,7 @@ def retrieve_skill_evidence(
     min_similarity=MIN_SIMILARITY,
     ranked_candidates_fn=None,
     select_evidence_fn=None,
+    used=None,
 ):
     """Retrieve read-only source evidence for a single skill within pinned repository snapshots."""
     candidate_fn = ranked_candidates_fn or postgres.ranked_source_candidates
@@ -55,6 +56,7 @@ def retrieve_skill_evidence(
         repo_lookup,
         min_similarity,
         context=skill.context,
+        **({"used": used} if used else {}),
     )
     return dict(
         skill_name=skill.name,
@@ -91,8 +93,10 @@ def retrieve_skills_evidence(
         if vectors is not None
         else (embed_fn or embed)([skill_query(skill.name, skill.category, skill.context) for skill in skills])
     )
-    details = [
-        retrieve_skill_evidence(
+    urls = {url: str(key) for key, (url, *_) in sources.items()}
+    used, details = set(), []
+    for skill, vector in zip(skills, resolved_vectors, strict=True):
+        item = retrieve_skill_evidence(
             cur,
             skill,
             skills,
@@ -101,9 +105,12 @@ def retrieve_skills_evidence(
             min_similarity=min_similarity,
             ranked_candidates_fn=ranked_candidates_fn,
             select_evidence_fn=select_evidence_fn,
+            used=used,
         )
-        for skill, vector in zip(skills, resolved_vectors, strict=True)
-    ]
+        details.append(item)
+        for hit in item["evidence"]:
+            repo = urls.get(hit.get("source_url", "").split("/blob/")[0])
+            used.add((repo, hit["file_path"], hit["start_line"]))
     for group in requirement_groups(details, "MANDATORY"):
         missing = not any(item["evidence"] for item in group)
         for item in group:

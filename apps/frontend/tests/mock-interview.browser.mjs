@@ -90,7 +90,7 @@ try {
   await page.evaluate(async ({native,noisy}) => {
     if(noisy){
       const schedule=window.setTimeout.bind(window);
-      window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===60000?400:ms===18000?500:ms,...args);
+      window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===60000?400:ms===26000?500:ms,...args);
     }
     document.body.innerHTML = '<div id="root"></div>';
     window.streams=[];

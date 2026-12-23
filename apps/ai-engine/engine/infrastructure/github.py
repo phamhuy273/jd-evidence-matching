@@ -156,6 +156,21 @@ def canonical_repo(url):
     return owner.lower(), repo
 
 
+def anonymous_head(owner, repo):
+    """Commit at HEAD if anyone can read the repository, else None.
+
+    Git's own endpoint needs one request without a token, so a private repository can never pass.
+    It says nothing about forks or history: only use it for snapshots that were admitted before.
+    """
+    url = f"https://github.com/{owner}/{repo}/info/refs?service=git-upload-pack"
+    try:
+        with urllib.request.urlopen(url, timeout=5) as response:
+            match = re.search(rb"([0-9a-f]{40}) HEAD\0", response.read(1024))
+    except (OSError, IncompleteRead):
+        return None
+    return match.group(1).decode() if match else None
+
+
 def public_snapshot(url: str, ref: str, strict=False, *, require_portfolio_history=True):
     owner, repo = canonical_repo(url)
     if not re.fullmatch(r"HEAD|[0-9a-fA-F]{7,40}", ref):

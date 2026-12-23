@@ -1,82 +1,91 @@
+/* Evi's room: a dark violet stage in both themes, Evi on one side and the conversation on the other. */
 .mock-room {
+  --ring: #ffffff;
   position: fixed; inset: 0; z-index: 1200; overflow: auto;
   display: flex; flex-direction: column; align-items: center;
-  background: radial-gradient(ellipse at 50% 30%, #d4e9ff 0, transparent 55%), #f6f9ff;
-  color: #102443; padding: 0 clamp(14px,4vw,64px); line-height: 1.55;
+  padding: 0 clamp(16px, 4vw, 64px);
+  background: #1d1450; color: #ffffff; line-height: 1.6;
 }
-body:has(.mock-room) { overflow: hidden }
-.mock-room :is(header,footer,.mock-actions) {
-  display:flex; align-items:center; flex-wrap:wrap; gap:10px; justify-content:center;
-}
-.mock-room :is(header,footer) { width:min(100%,1100px); padding:16px 0 }
-.mock-room header { border-bottom:1px solid #1535641a }
-.mock-room header strong { margin-right:auto; font-size:20px }
-.mock-room header span,.mock-room time { color:#455d80; font-size:15px; font-weight:500 }
-.mock-room time { font-variant-numeric:tabular-nums }
-.mock-room main { margin:auto; text-align:center; width:min(100%,800px); padding:22px 0 }
-.mock-room button {
-  cursor:pointer; color:#17335d; background:#ffffffde; font:inherit; font-weight:600;
-  border:1px solid #c7d7ee; border-radius:100px; padding:10px 18px;
-}
-.mock-room button.primary { background:#215ee4; color:white; border-color:transparent }
-.mock-room button:hover:not(:disabled) { box-shadow:0 4px 16px #21488225; border-color:#5085e5 }
-.mock-room button:disabled { opacity:.5; cursor:default }
-.mock-room button:focus-visible { outline:3px solid #4680ed; outline-offset:3px }
-.mock-stage { width:min(330px,40svh,75vw); margin:0 auto; filter:drop-shadow(0 14px 12px #14345e25) }
-.mock-room .mock-stage .evi-3d-wrap { width:100%; display:block }
-.mock-status { font-weight:650; color:#174dc2; margin:12px auto }
-.mock-room h2 { font-size:clamp(21px,2.2vw,30px); line-height:1.4; letter-spacing:-.025em; color:inherit; overflow-wrap:anywhere; margin:8px 0 }
-.mock-room small { color:#455d80; font-size:15px }
-.mock-consent { max-width:610px; margin:auto }
-.mock-consent label { display:block; background:#ffffffba; padding:18px; border-radius:16px; margin:20px 0; text-align:left }
-.mock-consent input { width:18px; height:18px; vertical-align:middle; margin-right:10px }
-.mock-meter { display:flex; gap:4px; height:42px; justify-content:center; align-items:center }
-.mock-meter i { width:4px; border-radius:4px; background:#3571f4 }
-.mock-room textarea,.mock-transcript { margin:0 auto 18px; white-space:pre-wrap; overflow-wrap:anywhere; max-height:135px; overflow:auto }
-.mock-room textarea { width:100%; min-height:95px; background:white; color:inherit; padding:12px; border:1px solid #a2b8d8; border-radius:12px }
-.mock-room [role=alert] { color:#962418 }
-.mock-room footer button { background:transparent; border-color:transparent; font-size:14px }
-.mock-room footer button:last-child { color:#a82c42 }
-@media(max-width:560px){ .mock-room header span {display:none} .mock-room button {padding:9px 12px;font-size:14px} }
+body:has(.mock-room) { overflow: hidden; }
+.mock-room :is(header, footer, .mock-actions) { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.mock-room :is(header, footer) { width: min(100%, 1240px); padding: 14px 0; }
+.mock-room header { border-bottom: 1px solid #3f3189; }
+.mock-room header strong { margin-right: auto; font: 700 1.35rem/1.3 var(--font-display); }
+.mock-room header span { margin-left: 10px; color: #cbc0fb; font: 500 1rem/1.3 var(--font-sans); }
+.mock-room time { margin-right: 8px; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.native-room.mock-room main {padding:12px 0}
-.native-room .mock-status {margin:4px auto;font-size:18px}
-.native-room .mock-meter {height:32px}
-.native-room .native-lines {margin:4px auto 18px;max-width:620px}
-.native-room .mock-transcript {margin:4px auto;color:#354a68}
-.native-room .mock-transcript strong {color:#164cae}
-.native-room .native-dock {
-  width:min(100%,380px);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);
-  align-items:center;padding:14px 4px 10px;border-radius:32px;
-  background:#ffffffed;border:1px solid #d8e5fa;box-shadow:0 12px 32px #163e7810;
+.mock-room button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 9px 18px; border: 1px solid #6a58c4; border-radius: 8px; background: transparent; color: #ffffff; font: 600 1rem/1.3 var(--font-sans); cursor: pointer; transition: background-color 140ms, border-color 140ms; }
+.mock-room button:hover:not(:disabled) { border-color: #ffffff; background: #2f2273; }
+.mock-room button.primary { border-color: #ffffff; background: #ffffff; color: #1d1450; }
+.mock-room button.primary:hover:not(:disabled) { background: #e4ddff; }
+.mock-room button:disabled { border-color: #4a3c97; background: transparent; color: #a99bdf; cursor: not-allowed; }
+.mock-room button.primary:disabled { background: #35287b; }
+
+.mock-room main { width: min(100%, 1240px); margin: auto; padding: 24px 0; display: grid; grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 5vw, 84px); align-items: center; }
+.room-evi { display: grid; justify-items: center; gap: 14px; min-width: 0; }
+.room-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.mock-room main > [role=alert] { grid-column: 1 / -1; }
+.mock-stage { width: min(330px, 40svh, 62vw); padding: 10px; border-radius: 50%; background: #2f2273; transition: box-shadow 240ms; }
+.mock-stage[data-state=speaking], .mock-stage[data-state=listening], .mock-stage[data-state=answering] { box-shadow: 0 0 0 4px #a996ff; }
+.mock-stage[data-state=answering] { box-shadow: 0 0 0 4px #ffffff; }
+.mock-room .mock-stage .evi-3d-wrap { width: 100%; display: block; }
+.mock-room .mock-stage .evi-3d-stage { width: 100%; }
+.mock-room .evi-3d-fallback-img { border-radius: 50%; }
+.mock-status { font: 700 1.5rem/1.35 var(--font-display); text-align: center; }
+.room-evi .evi-thinking { width: min(100%, 380px); color: #e3dcff; }
+.mock-room .evi-thinking-track { background: #3f3189; }
+.mock-room .evi-thinking-track i { background: #c5b8ff; }
+.mock-meter { display: flex; align-items: center; justify-content: center; gap: 4px; height: 38px; }
+.mock-meter i { width: 4px; border-radius: 2px; background: #c5b8ff; }
+
+.mock-room h2 { font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.mock-room small { font-size: 1rem; color: #cbc0fb; }
+.mock-consent { display: grid; gap: 18px; justify-items: start; }
+.mock-consent p { max-width: 58ch; font-size: 1.1rem; color: #e3dcff; }
+.mock-room .mock-consent label { font-weight: 400; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; max-width: 66ch; padding: 18px; border: 1px solid #6a58c4; border-radius: 12px; background: #281c66; font-size: 1rem; cursor: pointer; }
+.mock-consent label:has(input:checked) { border-color: #ffffff; }
+.mock-consent input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: #8c74ff; }
+.mock-consent .primary { min-height: 54px; padding-inline: 28px; font-size: 1.1rem; }
+
+.mock-room textarea { width: 100%; min-height: 130px; padding: 14px; border: 1px solid #a996ff; border-radius: 8px; background: #ffffff; color: #101a38; }
+.mock-transcript { max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.12rem; color: #e3dcff; }
+.mock-room [role=alert] { padding: 12px 16px; border-radius: 8px; background: #5b1735; color: #ffe1e8; font-weight: 500; }
+.room-notice { padding: 12px 16px; border-radius: 8px; background: #2f2273; color: #ffffff; }
+.mock-room footer { border-top: 1px solid #3f3189; justify-content: flex-end; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+.mock-room footer button:last-child { border-color: #f2a3b4; color: #ffd3dc; }
+.mock-room .evi-viewer { max-width: 100%; }
+.mock-room .ev-code-scroll { max-height: 46svh; }
+
+.native-lines { display: grid; gap: 20px; }
+.native-lines .mock-transcript { max-height: 34svh; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.55; color: #ffffff; }
+.native-lines .mock-transcript[data-role=student] { color: #d5ccff; }
+.native-lines .mock-transcript strong { display: block; margin-bottom: 2px; font: 600 1rem/1.4 var(--font-sans); color: #c5b8ff; }
+.native-empty { color: #cbc0fb; font-size: 1.1rem; }
+.native-dock { width: min(100%, 380px); display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; }
+.mock-room .native-dock button { flex-direction: column; gap: 8px; min-height: 92px; padding: 8px 2px; border: 0; color: #e3dcff; font-size: 0.95rem; font-weight: 500; }
+.mock-room .native-dock button[aria-expanded=true] { background: #2f2273; color: #ffffff; }
+.mock-room .native-dock .native-mic { touch-action: none; user-select: none; -webkit-touch-callout: none; padding-top: 0; color: #ffffff; font-weight: 600; }
+.mock-room .native-dock .native-mic:hover:not(:disabled) { background: none; }
+.native-mic span { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: #ffffff; color: #1d1450; }
+.native-mic svg { width: 30px; height: 30px; }
+.native-mic:disabled span { background: #35287b; color: #a99bdf; }
+.native-mic[data-muted=true] span { background: #cf2448; color: #ffffff; }
+.native-mic[data-active=true] span { box-shadow: 0 0 0 6px #a996ff; }
+.native-mode { display: inline-flex; padding: 4px; border-radius: 10px; background: #281c66; }
+.mock-room .native-mode button { min-height: 44px; padding: 6px 14px; border: 0; color: #d5ccff; font-size: 0.95rem; }
+.mock-room .native-mode button[aria-pressed=true] { background: #ffffff; color: #1d1450; }
+.native-ending { font-size: 1.2rem; color: #e3dcff; }
+
+@media (max-width: 860px) {
+  .mock-room main { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px 0; margin: 0 auto auto; }
+  .mock-stage { width: min(200px, 28svh); }
+  .mock-status { font-size: 1.25rem; }
+  .native-lines .mock-transcript { max-height: 24svh; }
+  .mock-consent .primary { width: 100%; }
 }
-.native-room.mock-room .native-dock button {
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
-  color:#354966;background:transparent;border:0;padding:8px 0;border-radius:18px;
-  font-size:13px;min-height:76px;transition:background .16s;
+@media (max-width: 560px) {
+  .mock-room > header:first-child { flex-wrap: nowrap; }
+  .mock-room header span { display: block; margin-left: 0; font-size: 0.92rem; }
+  .mock-room header button { min-height: 44px; padding-inline: 12px; white-space: nowrap; }
+  .mock-room footer button { flex: 1 1 auto; font-size: 0.95rem; padding-inline: 10px; }
 }
-.native-room.mock-room .native-dock button:is(:hover:not(:disabled),[aria-expanded=true]) {
-  color:#1545a4;background:#edf4ff;box-shadow:none;
-}
-.native-room.mock-room .native-dock .native-mic {
-  padding:0;touch-action:none;user-select:none;-webkit-touch-callout:none;color:#194ac1;background:transparent;
-}
-.native-mic span {
-  display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#245ee9;color:white;
-  box-shadow:0 0 0 5px #e6efff,0 7px 16px #215ee430;
-}
-.native-mic svg {width:30px;height:30px}
-.native-mic[data-muted=true] span {background:#b72f48;box-shadow:0 0 0 5px #ffe6ed}
-.native-mic[data-active=true] span {background:#04785e;box-shadow:0 0 0 6px #c9f6e7}
-@media(prefers-reduced-motion:no-preference){
-  .native-mic span {transition:transform .18s,background .2s,box-shadow .2s}
-  .native-mic:hover:not(:disabled) span {transform:scale(1.05)}
-  .native-mic:active:not(:disabled) span {transform:scale(.96)}
-}
-.native-room .native-mode {display:inline-flex;background:#e3ecfc;padding:3px;border-radius:28px;margin:16px auto 0}
-.native-room.mock-room .native-mode button {background:transparent;border:0;font-size:13px;min-height:44px;color:#405574;padding:6px 13px}
-.native-room.mock-room .native-mode button[aria-pressed=true] {color:#1749b5;background:white;box-shadow:0 2px 5px #14345e17}
-.mock-room.native-room footer {border-top:1px solid #dbe5f4;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
-.mock-room.native-room footer button {min-height:44px}
-.mock-room.native-room footer button:last-child {display:inline-flex;align-items:center;gap:7px;background:#fff0f2;border-color:#facdd5;color:#a1223a}
-.native-room .native-ending {color:#425978}

@@ -233,7 +233,7 @@ export function VoiceControls({
                     if (ok !== false) voice.clearDraft();
                   }}
                 >
-                  {isEmployer ? "Gửi ghi chú đã duyệt →" : "Xác nhận & gửi (Giọng nói) →"}
+                  {isEmployer ? "Gửi ghi chú đã duyệt" : "Xác nhận & gửi (Giọng nói)"}
                 </button>
                 <button type="button" className="btn-ghost btn-xs" disabled={busy} onClick={voice.startListening}>
                   Thu lại

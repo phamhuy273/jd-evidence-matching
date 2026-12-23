@@ -4,6 +4,7 @@ import { api, resetCsrf } from "../api/matching.js";
 import { Workspace } from "../matching/Workspace.jsx";
 import { StudentPortal } from "../student/StudentPortal.jsx";
 import { AuthScreen } from "./AuthScreen.jsx";
+import { WaitState } from "../ui/WaitState.jsx";
 
 export function RecruitmentApp() {
   const [account, setAccount] = useState();
@@ -48,7 +49,7 @@ export function RecruitmentApp() {
     }
   }
 
-  if (account === undefined) return <main className="portal-shell"><p role="status">Đang tải phiên…</p></main>;
+  if (account === undefined) return <main><WaitState page title="Đang mở không gian làm việc…">Đang kiểm tra phiên đăng nhập của bạn.</WaitState></main>;
   if (account) return <>
     {error && <p className="field-error" role="alert">{error}</p>}
     {account.role === "EMPLOYER"

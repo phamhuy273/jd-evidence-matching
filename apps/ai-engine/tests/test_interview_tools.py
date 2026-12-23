@@ -55,7 +55,7 @@ def _make_scope(*, mode="EMPLOYER", repos=None, skills=None, selected=None, eval
         skills_snapshot=tuple(default_skills),
         selected_skill_keys=tuple(selected or [s["skillKey"] for s in default_skills]),
         index_version="v1",
-        assessment_version="enterprise-evidence-v10.3",
+        assessment_version="enterprise-evidence-v10.5",
         status="PREPARING",
         version=1,
     )

@@ -1,0 +1,225 @@
+{
+ "measured_at": "2026-12-23T05:13:11.029010+00:00",
+ "status": {
+  "COMPLETED": 25,
+  "FAILED": 0
+ },
+ "submit_to_ready": {
+  "n": 25,
+  "min_ms": 1834.4,
+  "median_ms": 2310.9,
+  "p95_ms": 2996.7,
+  "max_ms": 3239.6
+ },
+ "worker": {
+  "n": 25,
+  "min_ms": 1585.8,
+  "median_ms": 1824.2,
+  "p95_ms": 2331.4,
+  "max_ms": 2449.6
+ },
+ "worker_under_1s": 0,
+ "submit_to_ready_under_1s": 0,
+ "rows": [
+  {
+   "url": "https://github.com/devdcores/BookStoreApp-Distributed-Application",
+   "task": "978f2c70-a20e-483e-8b2d-476faaec41cc",
+   "status": "COMPLETED",
+   "commit": "1a14fa38cd3827ccdf3e3e99d61d9254a40f3d8b",
+   "submit_to_ready_ms": 2775.5,
+   "worker_ms": 2331.4
+  },
+  {
+   "url": "https://github.com/hoangtien2k3/ecommerce-microservices",
+   "task": "21d8a2e4-e929-4898-9f60-ece9dfc69cce",
+   "status": "COMPLETED",
+   "commit": "2d687821f8246f426e536641cd0503cb15465275",
+   "submit_to_ready_ms": 3239.6,
+   "worker_ms": 2449.6
+  },
+  {
+   "url": "https://github.com/rene-kt/spring-restapi-ecommerce",
+   "task": "2b517ce4-05f3-4b04-8df2-8c52b1c472c8",
+   "status": "COMPLETED",
+   "commit": "c96605e2a6d718727e27c2616c272024e86c822a",
+   "submit_to_ready_ms": 2224.9,
+   "worker_ms": 1585.8
+  },
+  {
+   "url": "https://github.com/Snailclimb/spring-security-jwt-guide",
+   "task": "38d2a217-11f5-4bdd-8e8e-edcf6db51c92",
+   "status": "COMPLETED",
+   "commit": "7908502d650ae4aec81e7ce65172e0dd15825291",
+   "submit_to_ready_ms": 2107.2,
+   "worker_ms": 1591.1
+  },
+  {
+   "url": "https://github.com/osopromadze/Spring-Boot-Blog-REST-API",
+   "task": "326ae7d6-191a-4229-a4c2-94697db06d0c",
+   "status": "COMPLETED",
+   "commit": "29a2558f5dfe9d65cd4ac8f23184f27ce939d0aa",
+   "submit_to_ready_ms": 2090.0,
+   "worker_ms": 1602.0
+  },
+  {
+   "url": "https://github.com/SaiUpadhyayula/spring-reddit-clone",
+   "task": "e2ba3358-41bd-4e6d-bd23-a5fff1a6ae7e",
+   "status": "COMPLETED",
+   "commit": "a1ea13ae8c2390bd44f8b7a240406ccb5d47dc2f",
+   "submit_to_ready_ms": 2083.3,
+   "worker_ms": 1613.5
+  },
+  {
+   "url": "https://github.com/mewebstudio/java-spring-boot-boilerplate",
+   "task": "3697720f-6569-4cd7-9b5f-94c0d2cab724",
+   "status": "COMPLETED",
+   "commit": "875cf224b95594e07c4eed9df690a70e7ac3a906",
+   "submit_to_ready_ms": 2058.4,
+   "worker_ms": 1606.2
+  },
+  {
+   "url": "https://github.com/Instagram-Clone-Coding/Spring_instagram-clone",
+   "task": "679f47f7-79f5-4980-99f0-dabf71efa873",
+   "status": "COMPLETED",
+   "commit": "014a9e7d07ee613f462e85b290fb886024f06c08",
+   "submit_to_ready_ms": 2147.8,
+   "worker_ms": 1713.5
+  },
+  {
+   "url": "https://github.com/rimmelasghar/SpringBoot-boilerPlate",
+   "task": "fb9299db-cedf-407d-8c3c-e37cf858ceca",
+   "status": "COMPLETED",
+   "commit": "d561adadaf94215b05b6f95cd0ba54a29cf5d69f",
+   "submit_to_ready_ms": 2096.1,
+   "worker_ms": 1713.5
+  },
+  {
+   "url": "https://github.com/huseynovvusal/spring-blog-api",
+   "task": "6ff88af5-c478-4d39-9caf-571d9f30f661",
+   "status": "COMPLETED",
+   "commit": "840d997872d5eeb9e60f1904fac6f11da8032822",
+   "submit_to_ready_ms": 2341.3,
+   "worker_ms": 1998.8
+  },
+  {
+   "url": "https://github.com/Rapter1990/parkinglot",
+   "task": "78f90370-f280-4108-ad25-cb8a826942dc",
+   "status": "COMPLETED",
+   "commit": "4d49cf0b84d5eb70ac696bcc0974a58b147a63e2",
+   "submit_to_ready_ms": 2310.9,
+   "worker_ms": 2231.6
+  },
+  {
+   "url": "https://github.com/jhcode33/react-spring-blog-backend",
+   "task": "59ea81c3-1af4-4137-998a-d6f3a1f4e912",
+   "status": "COMPLETED",
+   "commit": "8d8b33c5ebab9a5160262d63f97060d05204a738",
+   "submit_to_ready_ms": 2833.3,
+   "worker_ms": 1966.0
+  },
+  {
+   "url": "https://github.com/Angel-Raa/spring-security-jwt-authentication-and-authorization",
+   "task": "f7161f44-e6c8-4849-9748-01e287af8908",
+   "status": "COMPLETED",
+   "commit": "f6670a91711b6852123fa9b98c6b81a0b3d6b7a7",
+   "submit_to_ready_ms": 2317.7,
+   "worker_ms": 2219.9
+  },
+  {
+   "url": "https://github.com/rocketbase-io/commons-auth",
+   "task": "f3bf2bd4-d10f-40df-8691-70fb489ff5fb",
+   "status": "COMPLETED",
+   "commit": "c86f5c1caba8c63f9f91fd4828395162f35f23bc",
+   "submit_to_ready_ms": 2731.0,
+   "worker_ms": 1824.2
+  },
+  {
+   "url": "https://github.com/sosow0212/community",
+   "task": "eea2802d-3c3a-43c0-a5aa-fad3aaec9872",
+   "status": "COMPLETED",
+   "commit": "cf65e1740195bca02a5528aecb835d1e15cc670d",
+   "submit_to_ready_ms": 2392.8,
+   "worker_ms": 2111.9
+  },
+  {
+   "url": "https://github.com/krkarma777/online-store",
+   "task": "3d58f26e-7fa0-4c83-b398-bca04ff517de",
+   "status": "COMPLETED",
+   "commit": "0d990cb8b1250b1b14ae8389df7df5c31d226bbe",
+   "submit_to_ready_ms": 2597.0,
+   "worker_ms": 1612.4
+  },
+  {
+   "url": "https://github.com/LuckyKuang/springboot-base-project",
+   "task": "8cfb73aa-c25a-4e93-bafd-48f8574764bf",
+   "status": "COMPLETED",
+   "commit": "255588ff72e04033b31c2772b2cf6b11e8feeb51",
+   "submit_to_ready_ms": 2038.0,
+   "worker_ms": 1603.5
+  },
+  {
+   "url": "https://github.com/Angel-Concha-Layme/Fake-Store-API",
+   "task": "01c5a263-243a-45a2-a189-002af4b273ad",
+   "status": "COMPLETED",
+   "commit": "6dac9e31aaf86dea2e9d3147b07911838bf8bcbd",
+   "submit_to_ready_ms": 2797.5,
+   "worker_ms": 2328.7
+  },
+  {
+   "url": "https://github.com/mdtalalwasim/blog-application-spring-boot-rest-api",
+   "task": "22d3a0a9-c5c6-4d92-aba6-0810b04ac121",
+   "status": "COMPLETED",
+   "commit": "b1cfdc35b0ccaaa37c86bf7e64cc7d0b6a0096a8",
+   "submit_to_ready_ms": 2996.7,
+   "worker_ms": 2236.0
+  },
+  {
+   "url": "https://github.com/f-lab-edu/fast-shoppers",
+   "task": "a4539531-8d0a-4ba3-b44b-03b4e8c7e497",
+   "status": "COMPLETED",
+   "commit": "3743042c4d416966b4f1da5a9f6e8f7671641f53",
+   "submit_to_ready_ms": 2901.7,
+   "worker_ms": 2050.7
+  },
+  {
+   "url": "https://github.com/BSSM-BSM/BSM-Backend-V2",
+   "task": "e2c77fa5-5217-476a-bb62-ea1d30388f26",
+   "status": "COMPLETED",
+   "commit": "dd6619ad1d56289a9d64cea9ea9e6cc5dd45c292",
+   "submit_to_ready_ms": 2883.9,
+   "worker_ms": 1839.1
+  },
+  {
+   "url": "https://github.com/Angel-Raa/API-Blog",
+   "task": "477f7ff2-0771-418e-b06f-3b5fd21735d6",
+   "status": "COMPLETED",
+   "commit": "be701a16c9a7618aac37ade3b12d275d8cde4fc5",
+   "submit_to_ready_ms": 2137.1,
+   "worker_ms": 1883.3
+  },
+  {
+   "url": "https://github.com/BogdanPryadko4853/microservice-store-main",
+   "task": "8f5a2f41-dc0a-40c0-8011-c4946d3466fa",
+   "status": "COMPLETED",
+   "commit": "ca671f8a3a2754d7da766ab05a9b7970a66fb218",
+   "submit_to_ready_ms": 1834.4,
+   "worker_ms": 1652.9
+  },
+  {
+   "url": "https://github.com/CleilsonAndrade/park-api",
+   "task": "57bb49b7-d33a-4787-82ab-8cd79411d7cf",
+   "status": "COMPLETED",
+   "commit": "283f5e299df79ccf67e08982a6cd6412e7b5ed55",
+   "submit_to_ready_ms": 1996.0,
+   "worker_ms": 1599.7
+  },
+  {
+   "url": "https://github.com/CleilsonAndrade/gestao-vagas-api",
+   "task": "4efa5096-93b9-4bf0-9244-609c94f000df",
+   "status": "COMPLETED",
+   "commit": "a6ad75ec79a5e55f56a32c68fd8f3520fd02d55c",
+   "submit_to_ready_ms": 2096.2,
+   "worker_ms": 1592.3
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "measured_at": "2026-12-23T05:12:03.295188+00:00",
+ "jobs": {
+  "java": {
+   "id": "bb2e8f94-8695-4de5-9bcf-6690b013ef4c",
+   "revision": 2,
+   "status": "APPROVED"
+  },
+  "react": {
+   "id": "4cfcd8b2-d32b-420b-9aa2-a7d65cebecc5",
+   "revision": 2,
+   "status": "APPROVED"
+  }
+ },
+ "intake_ms": [
+  60.2,
+  34.7,
+  34.2,
+  32.9,
+  33.6,
+  31.6,
+  31.1,
+  29.4,
+  32.0,
+  29.0,
+  31.0,
+  31.2,
+  30.8,
+  29.7,
+  33.5,
+  33.9,
+  34.3,
+  51.6,
+  43.1,
+  35.2,
+  33.8,
+  29.1,
+  31.9,
+  30.5,
+  32.1,
+  31.3,
+  28.6,
+  29.6,
+  30.4,
+  30.5,
+  33.5,
+  38.6,
+  32.0,
+  31.8,
+  36.2,
+  31.5,
+  29.4,
+  28.8,
+  28.6,
+  29.1,
+  28.9,
+  28.4,
+  27.8,
+  27.2,
+  30.9,
+  45.6,
+  30.7,
+  27.4,
+  29.9,
+  29.7
+ ],
+ "repositories": [
+  {
+   "candidate": "JAVA_25",
+   "id": "1739b206-22d0-4a30-a8f0-4c27422eaa91",
+   "url": "https://github.com/cleilsonandrade/gestao-vagas-api",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "a6ad75ec79a5e55f56a32c68fd8f3520fd02d55c"
+  },
+  {
+   "candidate": "JAVA_24",
+   "id": "aa8f63f4-dcaa-4706-90be-67eb5c392a66",
+   "url": "https://github.com/cleilsonandrade/park-api",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "283f5e299df79ccf67e08982a6cd6412e7b5ed55"
+  },
+  {
+   "candidate": "JAVA_23",
+   "id": "dd40f86f-253a-48a9-b2bc-eab7ee818b18",
+   "url": "https://github.com/bogdanpryadko4853/microservice-store-main",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "ca671f8a3a2754d7da766ab05a9b7970a66fb218"
+  },
+  {
+   "candidate": "JAVA_22",
+   "id": "4e6555b4-ef1f-4f44-8e57-2cf88f0a0647",
+   "url": "https://github.com/angel-raa/api-blog",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "be701a16c9a7618aac37ade3b12d275d8cde4fc5"
+  },
+  {
+   "candidate": "JAVA_21",
+   "id": "1ae5bbff-2c93-44a8-9113-53a9ffa03eb2",
+   "url": "https://github.com/bssm-bsm/bsm-backend-v2",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "dd6619ad1d56289a9d64cea9ea9e6cc5dd45c292"
+  },
+  {
+   "candidate": "JAVA_20",
+   "id": "bfdc6ff2-162f-4767-8573-4478c3526b47",
+   "url": "https://github.com/f-lab-edu/fast-shoppers",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "3743042c4d416966b4f1da5a9f6e8f7671641f53"
+  },
+  {
+   "candidate": "JAVA_19",
+   "id": "2f1786cc-1698-4256-983a-2846f714ee75",
+   "url": "https://github.com/mdtalalwasim/blog-application-spring-boot-rest-api",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "b1cfdc35b0ccaaa37c86bf7e64cc7d0b6a0096a8"
+  },
+  {
+   "candidate": "JAVA_18",
+   "id": "f4f79d53-e4a5-4b44-b603-41675a62873e",
+   "url": "https://github.com/angel-concha-layme/fake-store-api",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "6dac9e31aaf86dea2e9d3147b07911838bf8bcbd"
+  },
+  {
+   "candidate": "JAVA_17",
+   "id": "b2812861-5431-4b23-bb09-00e6de65f440",
+   "url": "https://github.com/luckykuang/springboot-base-project",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "255588ff72e04033b31c2772b2cf6b11e8feeb51"
+  },
+  {
+   "candidate": "JAVA_16",
+   "id": "5d55ed7b-fc4b-4a88-af4c-330610885a54",
+   "url": "https://github.com/krkarma777/online-store",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "0d990cb8b1250b1b14ae8389df7df5c31d226bbe"
+  },
+  {
+   "candidate": "JAVA_15",
+   "id": "a287f320-dd2f-485c-907d-4b67860d34d8",
+   "url": "https://github.com/sosow0212/community",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "cf65e1740195bca02a5528aecb835d1e15cc670d"
+  },
+  {
+   "candidate": "JAVA_14",
+   "id": "b94854ff-cd9f-41a9-bfca-ac372c4e2ceb",
+   "url": "https://github.com/rocketbase-io/commons-auth",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "c86f5c1caba8c63f9f91fd4828395162f35f23bc"
+  },
+  {
+   "candidate": "JAVA_13",
+   "id": "bdce4300-caf0-42ff-9b8a-c4eb24dbd0b5",
+   "url": "https://github.com/angel-raa/spring-security-jwt-authentication-and-authorization",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "f6670a91711b6852123fa9b98c6b81a0b3d6b7a7"
+  },
+  {
+   "candidate": "JAVA_12",
+   "id": "edc66c83-b9da-4b96-b7ec-d560c9758d38",
+   "url": "https://github.com/jhcode33/react-spring-blog-backend",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "8d8b33c5ebab9a5160262d63f97060d05204a738"
+  },
+  {
+   "candidate": "JAVA_11",
+   "id": "a9dc8d4c-6664-4ef9-9230-6715818024e2",
+   "url": "https://github.com/rapter1990/parkinglot",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "4d49cf0b84d5eb70ac696bcc0974a58b147a63e2"
+  },
+  {
+   "candidate": "JAVA_10",
+   "id": "ad77feda-0300-4268-8a09-144112954560",
+   "url": "https://github.com/huseynovvusal/spring-blog-api",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "840d997872d5eeb9e60f1904fac6f11da8032822"
+  },
+  {
+   "candidate": "JAVA_09",
+   "id": "9a8d2d05-60d5-43c4-a1ae-34dc3bdbb699",
+   "url": "https://github.com/rimmelasghar/springboot-boilerplate",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "d561adadaf94215b05b6f95cd0ba54a29cf5d69f"
+  },
+  {
+   "candidate": "JAVA_08",
+   "id": "2447eb32-bcc2-4204-a0eb-992050b9e24b",
+   "url": "https://github.com/instagram-clone-coding/spring_instagram-clone",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "014a9e7d07ee613f462e85b290fb886024f06c08"
+  },
+  {
+   "candidate": "JAVA_07",
+   "id": "abd3f37b-810f-46ab-8255-d5c88b6f3f6d",
+   "url": "https://github.com/mewebstudio/java-spring-boot-boilerplate",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "875cf224b95594e07c4eed9df690a70e7ac3a906"
+  },
+  {
+   "candidate": "JAVA_06",
+   "id": "0f4f060a-477b-44a7-a39f-526fcceec62b",
+   "url": "https://github.com/saiupadhyayula/spring-reddit-clone",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "a1ea13ae8c2390bd44f8b7a240406ccb5d47dc2f"
+  },
+  {
+   "candidate": "JAVA_05",
+   "id": "7558f3d5-48b0-4e23-8bdf-75f1019c9135",
+   "url": "https://github.com/osopromadze/spring-boot-blog-rest-api",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "29a2558f5dfe9d65cd4ac8f23184f27ce939d0aa"
+  },
+  {
+   "candidate": "JAVA_04",
+   "id": "70a910b9-abbf-4e46-807d-55778de51dda",
+   "url": "https://github.com/snailclimb/spring-security-jwt-guide",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "7908502d650ae4aec81e7ce65172e0dd15825291"
+  },
+  {
+   "candidate": "JAVA_03",
+   "id": "acc745f9-cc60-4a31-9615-75b27c411afd",
+   "url": "https://github.com/rene-kt/spring-restapi-ecommerce",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "c96605e2a6d718727e27c2616c272024e86c822a"
+  },
+  {
+   "candidate": "JAVA_02",
+   "id": "45a9a814-7d2e-4543-a037-cac0d79ce151",
+   "url": "https://github.com/hoangtien2k3/ecommerce-microservices",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "2d687821f8246f426e536641cd0503cb15465275"
+  },
+  {
+   "candidate": "JAVA_01",
+   "id": "3a867dec-4e80-4ea1-b2aa-6d125e07f0d8",
+   "url": "https://github.com/devdcores/bookstoreapp-distributed-application",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "1a14fa38cd3827ccdf3e3e99d61d9254a40f3d8b"
+  },
+  {
+   "candidate": "REACT_25",
+   "id": "43803bf5-b577-46e5-9178-171a41b54dec",
+   "url": "https://github.com/rmanguinho/clean-react",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "580d398b38483c569ba57b39b0b5c477deeb97a4"
+  },
+  {
+   "candidate": "REACT_24",
+   "id": "f81d1de4-10d2-4a1d-ba2c-3c76907d338d",
+   "url": "https://github.com/apicgg/vite-mern-template",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "39907a489682af753b1f6eb7c9c4e2fc0382a713"
+  },
+  {
+   "candidate": "REACT_23",
+   "id": "3e214f79-1221-4589-86ff-b75b90a1731b",
+   "url": "https://github.com/yaroslavchuiko/webster",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "7abcfb4475f1259279e42f530552dbdfab79ad12"
+  },
+  {
+   "candidate": "REACT_22",
+   "id": "e1d0891e-cab4-44eb-95d3-fbcc587907b8",
+   "url": "https://github.com/gregrickaby/local-weather",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "d968385433c122420733d50d949822946ccf4fd2"
+  },
+  {
+   "candidate": "REACT_21",
+   "id": "477fb497-52b5-40a7-9507-dadb95f75956",
+   "url": "https://github.com/falinsky/tmdb-viewer",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "5f4c02b62c82f968f93fc8de5b22e38584c7dce8"
+  },
+  {
+   "candidate": "REACT_20",
+   "id": "536dfa4e-d843-4f8f-a0c7-3290cbfd5dd5",
+   "url": "https://github.com/sudeepmahato16/movie-app",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "0a79fa70c85a0a069a3bef34bc5570bf3f2e52d8"
+  },
+  {
+   "candidate": "REACT_19",
+   "id": "2cc908a8-e7a0-49a1-af47-13941b56a713",
+   "url": "https://github.com/adrianhajdin/social_media_app",
+   "status": "FAILED",
+   "error": "Snapshot cần tối thiểu 10 commit trong lịch sử.",
+   "commit_hash": null
+  },
+  {
+   "candidate": "REACT_18",
+   "id": "0264ee59-2b9c-42f3-b6c3-a01866342946",
+   "url": "https://github.com/snouzy/workout-cool",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "960055dc09a25385f44f997374b2cfe43ac5261a"
+  },
+  {
+   "candidate": "REACT_17",
+   "id": "c09be068-2419-435f-90f9-c5924eee9054",
+   "url": "https://github.com/al1abb/invoify",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "3859b3cbae28ca4ec559db5ef87e41b798740340"
+  },
+  {
+   "candidate": "REACT_16",
+   "id": "ceb5489d-5790-49e0-bc2c-5781051e7f34",
+   "url": "https://github.com/jordanknott/taskcafe",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "998db2a5da497a7902198a728ddc040fcacbacd6"
+  },
+  {
+   "candidate": "REACT_15",
+   "id": "4f98ae3f-5476-40ef-ac16-eb8eb237e66a",
+   "url": "https://github.com/kevinshen56714/skyoffice",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "3f66b8bffad889ee9fc2340f9bcad28146299f47"
+  },
+  {
+   "candidate": "REACT_14",
+   "id": "eeca0569-fa59-4b5a-8837-389c170328fd",
+   "url": "https://github.com/devlinrocha/banter",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "e736ee218f0562eeea628a0a197514c1b8f2f638"
+  },
+  {
+   "candidate": "REACT_13",
+   "id": "e0280743-98c8-45fe-99ae-2d16ebc1c288",
+   "url": "https://github.com/rishibakshii/mern-chat-app",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "0eb77e2140528fe881ec2e956fb0d8f4d8565a55"
+  },
+  {
+   "candidate": "REACT_12",
+   "id": "793fc7da-dc5a-4b51-87bf-4dc2dce97c58",
+   "url": "https://github.com/blazity/next-enterprise",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "877af0f3b427ed402b8019578088e19e744ca8dd"
+  },
+  {
+   "candidate": "REACT_11",
+   "id": "2b695911-fb22-44cd-8ca3-4ed4e13317cd",
+   "url": "https://github.com/boxyhq/saas-starter-kit",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "abc9b686823cbfb4973c79bc36fea37a3244be6c"
+  },
+  {
+   "candidate": "REACT_10",
+   "id": "adf093b1-51b2-4463-b5f5-b4bea38e1a88",
+   "url": "https://github.com/ixartz/saas-boilerplate",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "e3952a7ed5b0ef172ac4363c4644b8c334d1094b"
+  },
+  {
+   "candidate": "REACT_09",
+   "id": "57466255-707f-40a2-9213-07c6a5462bc9",
+   "url": "https://github.com/w3labkr/nextjs14-supabase-blog",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "31713fc805180f3abbc460fc455638f2285db254"
+  },
+  {
+   "candidate": "REACT_08",
+   "id": "e99800f1-d557-4f01-b103-536056ad156d",
+   "url": "https://github.com/robbins23/admin-dashboard-nextjs-typescript-daisyui-template",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "27dbbb86e1fc343e3b86e768b8e64c2b51b46d88"
+  },
+  {
+   "candidate": "REACT_07",
+   "id": "37e7b69d-b049-4024-a2ae-2142e6338f3b",
+   "url": "https://github.com/devias-io/material-kit-react",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "6423e1a2f092c50d7e1e22f3e43344df02af41de"
+  },
+  {
+   "candidate": "REACT_06",
+   "id": "f42fc11a-4373-42dd-885c-76335afdb3d1",
+   "url": "https://github.com/halseyspicy/hooks-admin",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "0f0735266b71ca70d619d6ccb47e9a988d992034"
+  },
+  {
+   "candidate": "REACT_05",
+   "id": "592b140b-1128-42f1-ae79-f62ad2daec1a",
+   "url": "https://github.com/no2ehi/full-amazon-clone",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "bdb2b83a0e6650903ccb8a437981e2c9d07d054c"
+  },
+  {
+   "candidate": "REACT_04",
+   "id": "86e9a393-11b2-4f82-acdc-12fdf0d51508",
+   "url": "https://github.com/sylvaincodes/youtube_ecommerce",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "1232c78afab5db02e44d84fb5b07b110e4a236c0"
+  },
+  {
+   "candidate": "REACT_03",
+   "id": "e39ff4ad-23b2-44ad-aecb-e3d1d32e3934",
+   "url": "https://github.com/alim1496/simple-react-ecommerce",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "971db13cb0503d036e2a8b37453d459167008fe5"
+  },
+  {
+   "candidate": "REACT_02",
+   "id": "3137e5e6-ec0b-4088-ad5b-abb4bf20d040",
+   "url": "https://github.com/zahramirzaei/online-shop",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "d1133090b03b1c3b2733b1b3a28b9bcf6a66d6e0"
+  },
+  {
+   "candidate": "REACT_01",
+   "id": "734abb51-0fb2-495e-b444-ecec74480724",
+   "url": "https://github.com/vercel/commerce",
+   "status": "COMPLETED",
+   "error": null,
+   "commit_hash": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21"
+  }
+ ],
+ "intake_summary": {
+  "n": 50,
+  "min_ms": 27.2,
+  "median_ms": 31.1,
+  "p95_ms": 45.6,
+  "max_ms": 60.2
+ },
+ "index_seconds": 1026
+}

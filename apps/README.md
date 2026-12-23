@@ -45,7 +45,7 @@ Hệ thống giúp nhà tuyển dụng trả lời câu hỏi: **“Trong các k
 |---|---|
 | Đã tìm thấy những công nghệ nào? | Số yêu cầu có bằng chứng trên tổng số yêu cầu có thể kiểm chứng, tách nhóm bắt buộc và ưu tiên; phân biệt rõ “chưa tìm thấy”, “ngoài phạm vi” và repo đang xử lý. |
 | Có thể kiểm tra bằng chứng ở đâu? | Tối đa 5 đoạn mã hoặc cấu hình cho mỗi kỹ năng kèm đường dẫn tệp, khoảng dòng, loại nguồn (`application`, `config`, `test`) và liên kết thẳng tới đúng commit SHA trên GitHub. |
-| Nên xem hồ sơ nào trước? | Xếp hạng theo độ phủ yêu cầu đã có bằng chứng (nhóm bắt buộc 70%, ưu tiên 30%; yêu cầu dạng “A hoặc B” tính một tiêu chí). Các hồ sơ có cùng độ phủ chia sẻ cùng thứ hạng. |
+| Nên xem hồ sơ nào trước? | Xếp hạng theo độ phủ yêu cầu đã có bằng chứng (nhóm bắt buộc 70%, ưu tiên 30%; yêu cầu dạng “A hoặc B” tính một tiêu chí). Hồ sơ không có bằng chứng cho bất kỳ yêu cầu bắt buộc nào bị giảm 50% điểm và có cảnh báo. Các hồ sơ có cùng điểm chia sẻ cùng thứ hạng. |
 
 ---
 
@@ -53,7 +53,7 @@ Hệ thống giúp nhà tuyển dụng trả lời câu hỏi: **“Trong các k
 
 1. **Tạo và chuẩn hóa JD**: Người tuyển dụng nhập văn bản hoặc tải tệp `TXT`, `Markdown`, `PDF`, `DOCX`. Spring Boot lưu JD nháp trong PostgreSQL.
 2. **Trích xuất và duyệt kỹ năng**: Spring Boot kiểm tra bộ nhớ đệm gợi ý theo nội dung JD và phiên bản bộ trích xuất. Nếu chưa có, **Gemini API** đề xuất kỹ năng; AI Engine đối chiếu với danh mục hỗ trợ, câu gốc, phủ định, mức ưu tiên và các nhóm lựa chọn “hoặc”. Người tuyển dụng kiểm tra và xác nhận danh sách yêu cầu ([SkillSuggestionService.java](backend-service/src/main/java/com/matching/application/service/SkillSuggestionService.java), [jd_skills.py](ai-engine/engine/application/jd/jd_skills.py)).
-3. **Nạp và lập chỉ mục kho GitHub**: Với từng kho GitHub của ứng viên, **Celery Worker** kiểm định repo công khai, không phải fork và có lịch sử tối thiểu 10 commit, chốt commit SHA và kiểm tra cache (`URL + SHA + phiên bản chỉ mục`). Worker lọc tệp hợp lệ (bỏ nhị phân/thư mục sinh tự động, tối đa 2 MiB), phân đoạn bằng **Tree-sitter AST** (Java, Kotlin, JS/JSX, TS/TSX, Python) và cửa sổ dòng cho cấu hình/SQL/YAML/Properties/Dockerfile, gắn nhãn công nghệ & vai trò thực thi (`enterprise-ast-bge-m3-v7.3`).
+3. **Nạp và lập chỉ mục kho GitHub**: Với từng kho GitHub của ứng viên, **Celery Worker** kiểm định repo công khai, không phải fork và có lịch sử tối thiểu 10 commit, chốt commit SHA và kiểm tra cache (`URL + SHA + phiên bản chỉ mục`). Khi commit hiện tại đã được kiểm định và lập chỉ mục trước đó, worker chỉ đọc HEAD công khai qua giao thức Git rồi dùng lại kết quả, không gọi lại GitHub API. Worker lọc tệp hợp lệ (bỏ nhị phân/thư mục sinh tự động, tối đa 2 MiB), phân đoạn bằng **Tree-sitter AST** (Java, Kotlin, JS/JSX, TS/TSX, Python) và cửa sổ dòng cho cấu hình/SQL/YAML/Properties/Dockerfile, gắn nhãn công nghệ & vai trò thực thi (`enterprise-ast-bge-m3-v7.3`).
 4. **Nhúng vector trên GPU**: **Ollama `bge-m3`** (mặc định chạy trên **NVIDIA GPU**, ngữ cảnh 2.048 token) mã hóa từng đoạn mã kèm header thành vector 1.024 chiều và lưu vào **PostgreSQL 16 + `pgvector`**. Các đoạn giữ nguyên đầu vào giữa các commit được tái sử dụng vector đã lưu.
 5. **Truy xuất lai, lọc bằng chứng và tính điểm (`enterprise-evidence-v10.3`)**:
    - Với mỗi kỹ năng đã duyệt, engine tạo truy vấn từ tên kỹ năng, danh mục và câu trích gốc trong JD rồi nhúng qua `bge-m3`.

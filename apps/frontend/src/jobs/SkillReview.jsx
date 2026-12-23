@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { jobs } from "../api/recruiting.js";
 import { TechIcon } from "../ui/TechIcon.jsx";
 import { ExcludedSkills } from "./ExcludedSkills.jsx";
+import { WaitState } from "../ui/WaitState.jsx";
 import { groupRequirements } from "./requirements.js";
 
 const newSkill = () => ({ skill_name: "", category: "OTHER", importance: "MANDATORY", original_context: "" });
@@ -188,7 +189,7 @@ export function SkillReview({ job, onChange, disabled, dirty, onDirtyChange }) {
         <div>
           <h2 id="skills-heading" className="sr-title">Duyệt kỹ năng</h2>
           <p className="sr-summary-line">
-            {skills.length > 0 ? summaryParts.join(" · ") : "Chưa trích xuất kỹ năng từ mô tả công việc."}
+            {skills.length > 0 ? summaryParts.join(", ") : "Chưa trích xuất kỹ năng từ mô tả công việc."}
           </p>
         </div>
 
@@ -216,7 +217,7 @@ export function SkillReview({ job, onChange, disabled, dirty, onDirtyChange }) {
         )}
 
         <fieldset disabled={busy || disabled} className="sr-list-pane">
-          {busy && <p role="status" className="status-banner status-banner--busy">Đang xử lý kỹ năng…</p>}
+          {busy && <WaitState title="Đang xử lý kỹ năng…">Hệ thống đang đọc JD và đối chiếu danh mục công nghệ. Bước này có thể mất vài chục giây.</WaitState>}
 
           {job.status === "MANUAL_REVIEW_REQUIRED" && (
             <p role="status" className="status-banner status-banner--warn">
@@ -437,7 +438,7 @@ export function SkillReview({ job, onChange, disabled, dirty, onDirtyChange }) {
               disabled={!activeSkills.length || activeSkills.some((s) => !s.skill_name)}
               onClick={() => run(() => jobs.approve(job.id, job.revision, activeSkills))}
             >
-              Xác nhận kỹ năng →
+              Xác nhận kỹ năng
             </button>
           </div>
         </fieldset>

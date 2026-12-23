@@ -19,6 +19,16 @@ _MANDATORY = re.compile(r"\b(?:bắt buộc|yêu cầu|cần (?:biết|có|thàn
                         r"must(?:[- ]have)?|requirements?|essential)\b", re.I)
 _HISTORICAL = re.compile(r"\b(?:trước đây|trước kia|từng dùng|đã từng sử dụng|"
                          r"formerly used|previously used|used to use|previous stack)\b", re.I)
+# "Work with the Frontend team (ReactJS)" names another team's technology.
+_OTHER_TEAM = re.compile(r"\b(?:phối hợp|hợp tác|trao đổi|làm việc (?:chặt chẽ )?(?:với|cùng)|collaborat\w*|"
+                         r"work(?:ing)? (?:closely )?(?:with|alongside)|partner(?:ing)? with)\b[^,;.]*?"
+                         r"\b(?:đội ngũ|đội|nhóm|team|bộ phận|phòng|developers?|engineers?)\b[^,;.]*?"
+                         r"\b(?:front[- ]?end|back[- ]?end|mobile|devops|data|qa|qc|tester|design(?:er)?|thiết kế|AI)\b"
+                         r"(?:[- ](?:team|developers?|engineers?))?\s*(?:\(|dùng|sử dụng|using)?\s*$|"
+                         r"\b(?:phối hợp|hợp tác|collaborat\w*|work(?:ing)? (?:closely )?(?:with|alongside))\b[^,;.]*?"
+                         r"\b(?:front[- ]?end|back[- ]?end|mobile|devops|data|qa|qc|design)\s+"
+                         r"(?:team|developers?|engineers?)\s*(?:\(|using)?\s*$", re.I)
+NOT_REQUIRED = frozenset({"NEGATED", "HISTORICAL", "OTHER_TEAM"})
 _SEPARATOR = re.compile(r"[,;]|\b(?:and|but|while|whereas|và|nhưng|còn)\b", re.I)
 _CONTRAST = re.compile(r"\b(?:but|while|whereas|nhưng|còn)\b", re.I)
 _CHOICE = r"(?:and/or|và/hoặc|hoặc(?: là)?|hay(?: là)?|or)"
@@ -27,12 +37,14 @@ _LIST_LINK = re.compile(r"\s*(?:v?\d+(?:\.\d+)*(?:\+)?\s*)?(,?\s*(?:" + _CHOICE 
 _ONE_OF = re.compile(r"\b(?:(?:one|1|any)\s+of|(?:một|1)\s+trong(?:\s+số)?|"
                      r"ít nhất\s+(?:một|1)(?=\s+(?:hệ quản trị|cơ sở dữ liệu|ngôn ngữ|công nghệ|"
                      r"công cụ|thư viện|framework|database|CSDL)\b))\b", re.I)
+# A project normally runs on one relational engine, so a slash between them means either.
+_INTERCHANGEABLE = frozenset({"MySQL", "PostgreSQL", "MariaDB", "Oracle", "SQL Server"})
 _KNOWN = frozenset(retrievable_skill_names())
 # Collect the names on either side of commas/choice words even when Gemini
 # omitted an unsupported option. These extra spans can mark a group for review;
 # they can never create a scorable skill.
 _CONNECTORS = re.compile(r",|\b" + _CHOICE + r"\b", re.I)
-_PRODUCT = r"(?:SQL\s+Server|[\w][\w#+/-]*(?:\.[\w-]+)*)"
+_PRODUCT = r"(?:SQL\s+Server|Redux\s+Toolkit|React\s+Query|[\w][\w#+/-]*(?:\.[\w-]+)*)"
 _PRECEDING_PRODUCT = re.compile(r"(?<![\w.])(" + _PRODUCT + r")\s*$", re.I)
 _FOLLOWING_PRODUCT = re.compile(r"\s*(" + _PRODUCT + r")", re.I)
 _NON_PRODUCTS = frozenset("and or hoặc hay và với with require required cần ưu know "
@@ -148,6 +160,17 @@ def _alternative_sets(names, links, one_of):
         # The heading gives "one of Java, Python and JavaScript" its choice semantics.
         return dict.fromkeys(range(len(names)), tuple(dict.fromkeys(names)))
     start = 0
+    if not any(_OR.search(link) for link in links):
+        # "relational database MySQL/PostgreSQL" asks for one engine, unlike "HTML/CSS".
+        while start < len(names):
+            end = start
+            while end < len(links) and links[end] == "/" and {names[end], names[end + 1]} <= _INTERCHANGEABLE:
+                end += 1
+            group = tuple(dict.fromkeys(names[start:end + 1]))
+            if len(group) > 1:
+                groups.update(dict.fromkeys(range(start, end + 1), group))
+            start = end + 1
+        return groups
     while start < len(names):
         end = start
         # Leading commas can enumerate choices ("A, B or C"). A comma following
@@ -155,7 +178,8 @@ def _alternative_sets(names, links, one_of):
         while end < len(links) and links[end] in (",", "/"):
             end += 1
         first_choice = end
-        while end < len(links) and _OR.search(links[end]):
+        # "A or B/C" is one choice of three; the slash joins the last option's equivalents.
+        while end < len(links) and (_OR.search(links[end]) or end > first_choice and links[end] == "/"):
             end += 1
         if end > first_choice:
             group = tuple(dict.fromkeys(names[start:end + 1]))
@@ -196,6 +220,8 @@ def _sentence_mentions(offset, sentence, spans, heading, source):
         if (re.search(r"\bno\s+(?:(?:prior|previous)\s*)?(?:(?:experience|knowledge)\s+(?:in|of|with)\s*)?$", prefix, re.I)
                 and re.match(r"\s*(?:(?:experience|knowledge)\s+)?(?:is\s+)?(?:required|needed)\b", suffix, re.I)):
             priority = "NEGATED"
+        if not initial and not final and _OTHER_TEAM.search(prefix):
+            priority = "OTHER_TEAM"
         # An unsupported branch cannot silently turn the other branch into a must-have.
         left_unknown = re.search(r"\b" + _CHOICE + r"\s*$", prefix, re.I)
         right_unknown = re.match(r"\s*(?:v?\d+(?:\.\d+)*\+?\s*)?" + _CHOICE + r"\b", suffix, re.I)

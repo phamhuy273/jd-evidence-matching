@@ -58,7 +58,7 @@ import java.util.UUID;
 public class InterviewSessionService {
 
     private static final long MAX_AUDIO_BYTES = 8L * 1024L * 1024L;
-    private static final String EXPECTED_ASSESSMENT_VERSION = "enterprise-evidence-v10.3";
+    private static final String EXPECTED_ASSESSMENT_VERSION = "enterprise-evidence-v10.5";
     private static final Set<Integer> ALLOWED_DURATIONS = Set.of(5, 10, 15);
     private static final Set<String> ALLOWED_LANGUAGES = Set.of("vi", "en");
     private static final Set<String> ALLOWED_CONSENT_SCOPES = Set.of("MIC_TRANSCRIPTION", "TTS_PLAYBACK", "NOTE_STORAGE");
@@ -741,7 +741,8 @@ public class InterviewSessionService {
         if (completedIds.isEmpty()) {
             throw new AppException(ErrorCode.CONFLICT, "Chưa có kho mã nguồn sẵn sàng.");
         }
-        List<UUID> sortedIds = completedIds.stream().sorted().toList();
+        // Keep the database order: UUID.compareTo is signed, so Java would order the same ids differently.
+        List<UUID> sortedIds = List.copyOf(completedIds);
         String combinedVersion = indexVersions.isEmpty() ? "unknown" : String.join(",", indexVersions.stream().sorted().toList());
         return new RepoState(sortedIds, combinedVersion);
     }

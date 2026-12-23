@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { jobs } from "../api/recruiting.js";
+import { MIN_JD_WORDS, countWords } from "./jdLength.js";
 
 const blank = { title: "", content: "", level: "INTERN", deadline: "", location: "", workMode: "" };
-const countWords = (text) => text.trim().split(/\s+/u).filter(Boolean).length;
 
 export function JobForm({ job, onChange, disabled, onDirtyChange }) {
   const [form, setForm] = useState(blank);
@@ -41,7 +41,7 @@ export function JobForm({ job, onChange, disabled, onDirtyChange }) {
 
   const locked = job && job.publicationStatus !== "DRAFT";
   const words = countWords(form.content);
-  const wordReady = words >= 100;
+  const wordReady = words >= MIN_JD_WORDS;
 
   return <section aria-labelledby="job-heading" className="recruit-section">
     <div className="section-row">
@@ -137,7 +137,7 @@ export function JobForm({ job, onChange, disabled, onDirtyChange }) {
           <span className="label-row">
             <span>Nội dung JD</span>
             <span className={"word-meter" + (wordReady ? " is-ready" : words > 0 ? " is-short" : "")}>
-              {wordReady ? `✓ ${words} từ · Đủ độ dài phân tích` : `${words} / 100 từ tối thiểu`}
+              {wordReady ? `✓ ${words} từ · Đủ độ dài phân tích` : `${words} / ${MIN_JD_WORDS} từ tối thiểu`}
             </span>
           </span>
           <textarea required value={form.content} onChange={(e) => update("content", e.target.value)} rows={7}
@@ -149,7 +149,7 @@ export function JobForm({ job, onChange, disabled, onDirtyChange }) {
           {error?.code === "DUPLICATE_JOB_TITLE" && (
             <button type="button" className="btn-ghost" onClick={() => save(true)}>Lưu với tiêu đề trùng</button>
           )}
-          <button type="submit" className="btn-submit">{busy ? "Đang xử lý…" : job?.id ? "Cập nhật JD" : "Lưu JD"}</button>
+          <button type="submit" className="btn-submit">{busy ? "Đang xử lý…" : !wordReady ? "Lưu bản nháp" : job?.id ? "Cập nhật JD" : "Lưu JD"}</button>
         </div>
       </fieldset>
     </form>

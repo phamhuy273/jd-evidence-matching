@@ -29,6 +29,8 @@ def build_practice_summary(
         if status == "UNAVAILABLE":
             unavailable_count += 1
             continue
+        if status != "READY":
+            continue
         review_json = row.get("review_json") or row
         turn_id = str(row.get("answer_turn_id") or review_json.get("answerTurnId") or "")
         card_id = str(row.get("answered_card_id") or review_json.get("answeredCardId") or "")
@@ -37,6 +39,8 @@ def build_practice_summary(
             continue
         card_sources = valid_sources.intersection(card.get("source_keys") or [])
         for concept in review_json.get("concepts") or []:
+            if concept.get("skillName") and concept["skillName"] != card.get("skill_name"):
+                continue
             cid = str(concept.get("conceptId") or "").strip()
             if not cid:
                 continue
@@ -51,8 +55,9 @@ def build_practice_summary(
                     "correctPart": concept.get("correctPart") or "",
                     "missingPart": concept.get("missingPart") or "",
                     "contradiction": concept.get("contradiction"),
+                    "possibleContradiction": concept.get("possibleContradiction"),
                     "sourceKeys": [k for k in (concept.get("sourceKeys") or []) if k in card_sources],
-                    "support": concept.get("support") or "INDEPENDENT",
+                    "support": concept.get("support") or "UNKNOWN",
                     "evidenceLevel": concept.get("evidenceLevel") or card.get("evidence_level") or "none",
                     "level": concept.get("level") or "INSUFFICIENT",
                     "reasonCode": concept.get("reasonCode"),
@@ -108,7 +113,15 @@ def build_practice_summary(
         elif reason_code == "SELF_REPORTED_UNKNOWN":
             display_label = f"Cần học từ đầu về {latest['title']}"
 
+        # An answer that conflicts with the code stays visible unless a later answer corrected it.
+        possible = None
+        if final_level != "UNDERSTOOD" and not latest["contradiction"]:
+            possible = next((s["possibleContradiction"] for s in reversed(steps) if s["possibleContradiction"]), None)
+        if possible:
+            display_label = "Có điểm cần xem lại"
+
         journey_labels = [LEVEL_LABELS.get(s["level"], s["level"]) for s in steps]
+        journey_labels = [x for i, x in enumerate(journey_labels) if i == 0 or x != journey_labels[i - 1]]
         journey_text = " → ".join(journey_labels)
         if self_corrected:
             journey_text += " (tự sửa sau câu làm rõ)"
@@ -124,7 +137,7 @@ def build_practice_summary(
                 "level": final_level,
                 "displayLabel": display_label,
                 "support": support,
-                "supportLabel": SUPPORT_LABELS.get(support, SUPPORT_LABELS["INDEPENDENT"]),
+                "supportLabel": SUPPORT_LABELS.get(support, "Chưa rõ mức hỗ trợ"),
                 "evidenceLevel": latest["evidenceLevel"],
                 "reasonCode": reason_code,
                 "selfCorrected": self_corrected,
@@ -137,6 +150,7 @@ def build_practice_summary(
                 "correctPart": latest["correctPart"],
                 "missingPart": latest["missingPart"],
                 "contradiction": latest["contradiction"],
+                "possibleContradiction": possible,
                 "sourceKeys": latest["sourceKeys"],
                 "nextQuestion": latest["nextQuestion"],
             }
@@ -149,9 +163,10 @@ def build_practice_summary(
         for c in concepts_out
         if c["level"] in ("MISCONCEPTION", "PARTIAL")
         or (c["level"] == "INSUFFICIENT" and c.get("reasonCode") == "CONFLICTING_SIGNALS")
+        or c.get("possibleContradiction")
         or c.get("needsIndependentRetry")
     ]
-    candidates.sort(key=lambda c: (priority_rank.get(c["level"], 4), c["skillName"], c["conceptId"]))
+    candidates.sort(key=lambda c: (not c.get("possibleContradiction"), priority_rank.get(c["level"], 4), c["skillName"], c["conceptId"]))
     next_practice = [
         {
             "conceptId": c["conceptId"],
@@ -171,8 +186,9 @@ def build_practice_summary(
         {
             "skill_name": c["skillName"],
             "status_label": c["displayLabel"],
-            "takeaway": c["correctPart"] or c["contradiction"] or c["journey"],
-            "next_step": c["missingPart"] or c["nextQuestion"] or c["journey"],
+            "takeaway": c["contradiction"] or c["possibleContradiction"] or c["correctPart"]
+                        or "Câu trả lời chưa đủ chi tiết để nhận xét.",
+            "next_step": c["missingPart"] or c["nextQuestion"] or f"Thử trả lời lại ý {c['title']} bằng một ví dụ cụ thể.",
             "source_keys": c["sourceKeys"],
         }
         for c in concepts_out
@@ -181,7 +197,7 @@ def build_practice_summary(
     unverified_notes = []
     for c in concepts_out:
         if c["evidenceLevel"] == "none" or c["level"] == "INSUFFICIENT":
-            note = f"{c['title']}: {c['missingPart'] or c['displayLabel']}"
+            note = f"{c['title']}: {c['possibleContradiction'] or c['missingPart'] or c['displayLabel']}"
             if note not in unverified_notes:
                 unverified_notes.append(note)
     if unavailable_count > 0:

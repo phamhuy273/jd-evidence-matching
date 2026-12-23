@@ -26,9 +26,10 @@ class TurnBudget:
         if normalized == "PREPARE":
             tool_cap = max(6, int(skill_count) + 3)
             return cls(
-                max_model_calls=4,
+                # Room for a tool round and one repair of the cards that are still missing.
+                max_model_calls=5,
                 max_tool_calls=tool_cap,
-                max_input_tokens=12000,
+                max_input_tokens=48000,
                 max_seconds=float(os.getenv("EVI_PREPARE_TIMEOUT_SECONDS", "90")),
             )
         if normalized == "FINISH":
@@ -41,7 +42,7 @@ class TurnBudget:
         return cls(
             max_model_calls=4,
             max_tool_calls=2,
-            max_input_tokens=12000,
+            max_input_tokens=24000,
             max_seconds=float(os.getenv("EVI_TURN_TIMEOUT_SECONDS", "45")),
         )
 

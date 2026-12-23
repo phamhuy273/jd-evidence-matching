@@ -85,7 +85,7 @@ def test_bad_audio_never_sent(monkeypatch,available):
     r._held_audio.extend(b"private")
     r._held_text="Bạn làm gì? Tại sao?"
     asyncio.run(r._release_reply())
-    assert r.buffers["evi"].count("?")==1
+    assert "Tại sao" not in r.buffers["evi"] and safe_reply(r.buffers["evi"],CUE)
     voice.assert_called_once_with(r.buffers["evi"],"vi")
     if available:
         r.client.send_bytes.assert_awaited_once_with(b"safe")
@@ -205,3 +205,23 @@ def test_single_source_moves_on_after_two_questions():
             for n in ("Java","Spring")]
     history=[("phase","deep")]+[("source","Java"),("evi","Bạn làm gì?"),("student","Em gọi hàm lưu đơn hàng")]*2
     assert coaching("deep",history,skills).startswith("deep Spring ")
+
+
+def test_rejected_reply_uses_the_question_already_read_aloud(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY","unit")
+    monkeypatch.setenv("EVI_LIVE_API_KEY","unit")
+    replacement=MagicMock()
+    monkeypatch.setattr(live_checks,"replacement",replacement)
+    async def read(_):
+        return b"ready"
+    monkeypatch.setattr(live_checks,"steady_readback",read)
+    r=room()
+    r._held_text="Bạn làm gì? Tại sao?"
+    r._held_audio.extend(b"bad")
+    async def turn():
+        r._record_reserve(CUE)
+        await r._release_reply()
+    asyncio.run(turn())
+    r.client.send_bytes.assert_awaited_once_with(b"ready")
+    assert safe_reply(r.buffers["evi"],CUE)
+    replacement.assert_not_called()

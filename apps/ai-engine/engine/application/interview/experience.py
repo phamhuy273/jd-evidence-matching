@@ -6,6 +6,8 @@ import psycopg
 import requests
 
 from engine.infrastructure import ollama
+from .experience_catalog import CATALOG
+from .experience_operations import operation_for
 
 log = logging.getLogger(__name__)
 PATTERNS = {
@@ -38,10 +40,10 @@ def tag_for(name):
 def stack_for(src):
     path, code = src["file"].lower(), src["code"]
     if path.endswith((".java",".kt")) and re.search(
-            r"org\.springframework\.|@(?:SpringBootApplication|RestController|Service|(?:Get|Post|Put|Delete|Patch|Request)Mapping)\b",code):
+            r"org\.springframework\.|@(?:SpringBootApplication|RestController|Service|Bean|Transactional|(?:Get|Post|Put|Delete|Patch|Request)Mapping)\b",code):
         return "java-spring"
     if path.endswith((".ts",".js",".mjs",".cjs")):
-        nest = bool(re.search(r"@nestjs/|@Controller\s*\(|@Injectable\s*\(",code))
+        nest = bool(re.search(r"@nestjs/|@(?:Controller|Injectable|Get|Post|Put|Patch|Delete)\s*\(",code))
         express = bool(re.search(r"""(?:from\s*|require\(\s*)['"]express['"]""",code))
         if nest and express:
             return "agnostic"
@@ -73,6 +75,25 @@ def compatible(tag,pattern):
     return tag in TAGS and pattern in PATTERNS
 
 
+def question_for(tag,stack,operation,pattern):
+    entry = CATALOG.get(pattern)
+    if entry:
+        if (entry["tag"],entry["stack"],entry["operation"]) == (tag,stack,operation):
+            return entry["question"]
+        return None
+    key = pattern.removeprefix(operation + ":")
+    return PATTERNS[key] if compatible(tag,key) else None
+
+
+def fits_source(question,source):
+    # A DELETE on metadata does not imply deleting a file from storage.
+    if "tệp" in question.lower():
+        if re.search(r"metadata",source["code"],re.I):
+            return False
+        return bool(re.search(r"file|upload|download|storage",source["code"],re.I))
+    return True
+
+
 def retrieve(cur,sid,skills,sources):
     best = {}
     for skill in skills:
@@ -80,36 +101,46 @@ def retrieve(cur,sid,skills,sources):
         keys = references(skill,sources)
         if not tag or not keys:
             continue
-        stack = stack_of(keys,sources)
-        # The source keys come exclusively from the session's pinned snapshot.
+        stacks = [stack_for(sources[k]) for k in keys]
+        operations = [operation_for(sources[k]) for k in keys]
+        # Compare each anchor independently. A client and a controller must never
+        # share an averaged vector or inherit each other's stack / operation.
         cur.execute("""
-            WITH eligible AS MATERIALIZED (
-                SELECT pattern_id,embedding FROM evi_examples
-                WHERE approved AND skill_tag=%s AND stack IN (%s,'agnostic')
-                  AND (reviewed_by_lead OR quality_score BETWEEN 4 AND 5)
-            ), focus AS (
-                SELECT avg(c.embedding) AS v FROM interview_sources s
+            WITH focus AS (
+                SELECT s.source_key,c.embedding AS v,f.stack,f.op
+                FROM unnest(%s::text[],%s::text[],%s::text[]) f(key,stack,op)
+                JOIN interview_sources s ON s.source_key=f.key AND s.session_id=%s
                 JOIN code_chunks c ON c.id=s.chunk_id AND c.repo_id=s.repo_id
-                WHERE s.session_id=%s AND s.source_key=ANY(%s)
+                WHERE c.embedding IS NOT NULL
+            ), eligible AS MATERIALIZED (
+                SELECT f.source_key,f.v,e.pattern_id,e.stack,e.operation,e.embedding
+                FROM focus f JOIN evi_examples e
+                  ON e.stack IN (f.stack,'agnostic')
+                 AND e.operation=CASE WHEN f.op='unknown' THEN 'general' ELSE f.op END
+                WHERE e.approved AND e.skill_tag=%s
+                  AND (e.reviewed_by_lead OR e.quality_score BETWEEN 4 AND 5)
             ), ranked AS (
-                SELECT pattern_id,1-(embedding <=> v) AS score FROM eligible,focus
-                WHERE v IS NOT NULL
+                SELECT source_key,pattern_id,stack,operation,1-(embedding <=> v) AS score
+                FROM eligible
             )
-            SELECT pattern_id,max(score) FROM ranked WHERE score BETWEEN 0.70 AND 1.0
-            GROUP BY pattern_id ORDER BY max(score) DESC,pattern_id LIMIT 2
-        """,(tag,stack,sid,keys))
-        for pattern,score in cur.fetchall():
-            if compatible(tag,pattern) and (pattern not in best or score>best[pattern][0]):
-                best[pattern]=(score,tag)
-    return [dict(skill=TAGS[tag],question=PATTERNS[p]) for p,(_,tag) in
-            sorted(best.items(),key=lambda row:-row[1][0])[:2]]
+            SELECT source_key,pattern_id,stack,operation,score FROM ranked
+            WHERE score BETWEEN 0.70 AND 1.0 ORDER BY score DESC,pattern_id,source_key
+        """,(keys,stacks,operations,sid,tag))
+        for key,pattern,stack,op,score in cur.fetchall():
+            question = question_for(tag,stack,op,pattern)
+            if question and fits_source(question,sources[key]) and (question not in best or score>best[question][0]):
+                best[question] = (score,tag,key,op)
+    return [dict(skill=TAGS[tag],source_key=key,operation=op,question=q)
+            for q,(_,tag,key,op) in sorted(best.items(),key=lambda row:-row[1][0])[:2]]
 
 
-def publish(cur,tag,stack,pattern,*,lead=False,score=None):
+def publish(cur,tag,stack,pattern,*,lead=False,score=None,operation="general"):
     if stack not in STACKS or not compatible(tag,pattern):
         raise ValueError("Unknown or incompatible experience")
     if not lead and (type(score) is not int or not 4<=score<=5):
         raise ValueError("Review required")
+    if operation == "unknown":
+        operation = "general"
     question=PATTERNS[pattern]
     # Bound optional work on FINISH. Never send transcript, identifiers or raw snippets.
     response=requests.post(ollama._base_url()+"/api/embed",
@@ -117,14 +148,14 @@ def publish(cur,tag,stack,pattern,*,lead=False,score=None):
     response.raise_for_status()
     vector=response.json()["embeddings"][0]
     cur.execute("""INSERT INTO evi_examples(skill,skill_tag,stack,pattern_id,question,embedding,
-                    approved,reviewed_by_lead,quality_score)
-        VALUES (%s,%s,%s,%s,%s,%s::vector,true,%s,%s)
+                    approved,reviewed_by_lead,quality_score,operation)
+        VALUES (%s,%s,%s,%s,%s,%s::vector,true,%s,%s,%s)
         ON CONFLICT(skill_tag,stack,pattern_id) DO UPDATE SET
             approved=true, reviewed_by_lead=evi_examples.reviewed_by_lead OR excluded.reviewed_by_lead,
             quality_score=greatest(evi_examples.quality_score,excluded.quality_score),
             question=excluded.question, embedding=excluded.embedding
         WHERE evi_examples.approved OR excluded.reviewed_by_lead""",
-        (TAGS[tag],tag,stack,pattern,question,str(vector),lead,score))
+        (TAGS[tag],tag,stack,operation+":"+pattern,question,str(vector),lead,score,operation))
 
 
 def learn(cur,proposal,summary,skills,sources,dialogue):
@@ -150,6 +181,7 @@ def learn(cur,proposal,summary,skills,sources,dialogue):
         return
     try:
         with cur.connection.transaction():
-            publish(cur,tag,stack_for(sources[key]),pattern,score=score)
+            publish(cur,tag,stack_for(sources[key]),pattern,score=score,
+                    operation=operation_for(sources[key]))
     except (psycopg.Error,requests.RequestException,ValueError,KeyError,TypeError,IndexError) as exc:
         log.warning("Skipped optional experience publication (%s)",type(exc).__name__)

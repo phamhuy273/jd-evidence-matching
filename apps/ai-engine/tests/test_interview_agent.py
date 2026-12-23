@@ -51,7 +51,7 @@ def _scope(mode="EMPLOYER", practice_mode="INTERVIEW"):
         skills_snapshot=skills,
         selected_skill_keys=("rev-3-0", "rev-3-1"),
         index_version="v1",
-        assessment_version="enterprise-evidence-v10.3",
+        assessment_version="enterprise-evidence-v10.5",
         status="PREPARING",
         version=1,
         duration_minutes=10,
@@ -242,7 +242,9 @@ def test_agent_loop_observation_drives_followup_and_clamps_unverified_fields(mon
 
     outcome = agent.run_turn(AgentCursor(), _scope(mode="EMPLOYER"), "turn-1", "PREPARE", {}, llm_fn=fake_llm)
     assert outcome["session_status"] == "PARTIAL"
-    assert len(prompts_seen) == 2
+    # The first answer lacks a card for one skill, so exactly one repair is requested.
+    assert len(prompts_seen) == 3
+    assert "INCOMPLETE_CARDS" in prompts_seen[-1]
     assert "src-2" in prompts_seen[1]
     assert [e["tool"] for e in events_log] == ["read_evidence", "read_evidence", "find_symbol"]
     # Verify fabricated source_key removed and JWT clamped to 'none'

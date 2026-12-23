@@ -32,6 +32,20 @@ def test_equal_technology_evidence_shares_rank_despite_different_cosines_or_chun
             results[2]["preferred_covered"], results[2]["preferred_total"]) == (0, 1, 1, 1)
 
 
+def test_missing_every_mandatory_requirement_halves_the_ranking_score_and_raises_the_flag():
+    none = [skill("Java", "MANDATORY"), skill("JWT", "MANDATORY"), skill("Docker", "PREFERRED", 0.9)]
+    one_of_four = [skill("Java", "MANDATORY", 0.6), *(skill(name, "MANDATORY") for name in ("JWT", "MySQL", "Redis")),
+                   skill("Docker", "PREFERRED")]
+    results = rank_portfolios([candidate("An", none), candidate("Bo", one_of_four)])
+    assert [(r["candidate_name"], r["rank"], r["coverage_score"], r["ranking_score"], r["mandatory_missing"])
+            for r in results] == [("Bo", 1, 17.5, 17.5, False), ("An", 2, 30, 15, True)]
+
+
+def test_jd_without_mandatory_requirements_is_not_penalized():
+    coverage = technology_coverage([skill("Docker", "PREFERRED", 0.9), skill("Redis", "PREFERRED")])
+    assert (coverage["ranking_score"], coverage["mandatory_missing"]) == (50, False)
+
+
 @pytest.mark.parametrize("importance", ["MANDATORY", "PREFERRED"])
 def test_single_priority_group_receives_full_weight(importance):
     coverage = technology_coverage([skill("Java", importance, 0.4), skill("Docker", importance)])

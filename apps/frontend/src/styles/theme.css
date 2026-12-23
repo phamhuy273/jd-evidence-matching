@@ -1,117 +1,130 @@
-/* Code Evidence Design System — Official Brand Identity (#FFFFFF / Frost #E8F9FF / Blue #2563EB / Violet #7C5CFF + Dark IDE Code) */
+@import "./fonts.css";
+
+/*
+  Code Evidence visual language
+  Blue   = something you can act on.
+  Green  = proven by a line of code. Used for evidence only.
+  Violet = Evi, wherever the assistant speaks or works.
+  Navy   = the frame around the work: navigation and the code reader.
+*/
 :root {
   color-scheme: light;
 
-  /* Crisp Pure-White & Icy Frost Surfaces (Zero dull gray, zero beige/cream/yellow) */
   --background: #ffffff;
-  --background-subtle: #fafcff;
-  --background-muted: #f1f6ff;
+  --background-subtle: #f7f9fd;
+  --background-muted: #edf1f9;
   --surface: #ffffff;
-  --surface-blue: #edf4ff;
+  --surface-blue: #e9f0ff;
   --frost-light: #e8f9ff;
-  --canvas: #e9f0fb;
+  --canvas: #f2f5fb;
 
-  /* Legacy aliases synced cleanly */
   --bg: var(--background-subtle);
   --bg-page: var(--background);
   --bg-band: var(--background-subtle);
   --surface-subtle: var(--background-subtle);
   --surface-head: var(--background-subtle);
   --surface-muted: var(--background-muted);
-  --surface-glass: rgb(255 255 255 / 92%);
+  --surface-glass: rgb(255 255 255 / 96%);
 
-  /* Brand Cool Blue, Cyan & Subtle Logo Violet */
-  --primary: #2563eb;
-  --primary-hi: #1d4ed8;
-  --primary-hover: #1d4ed8;
-  --primary-light: #60a5fa;
+  --shell: #0f1b42;
+  --shell-raised: #1a2857;
+  --shell-line: #2a3a70;
+  --shell-ink: #ffffff;
+  --shell-muted: #b9c5e6;
+
+  --primary: #1f57e7;
+  --primary-hi: #1846c4;
+  --primary-hover: #1846c4;
+  --primary-light: #5f93ff;
   --primary-soft-tint: #c4d9ff;
   --accent-cyan: #0ea5e9;
-  --accent-violet: #7c5cff;
+  --accent-violet: #6746e5;
   --accent-violet-soft: #c5baff;
   --on-primary: #ffffff;
-  --primary-rgb: 37 99 235;
+  --primary-rgb: 31 87 231;
   --cyan-rgb: 14 165 233;
-  --primary-tint: #edf4ff;
-  --primary-border: #bfdbfe;
+  --primary-tint: var(--surface-blue);
+  --primary-border: #b7ccfb;
 
-  /* High-Legibility Deep Navy Ink (Strong contrast, never pale/washed-out) */
-  --text-primary: #0b1220;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --link: #1f57e7;
+
+  --evi: #6242e0;
+  --evi-hover: #4f31c4;
+  --evi-text: #5534cf;
+  --evi-soft: #f0edff;
+  --evi-border: #cfc5fb;
+
+  --text-primary: #101a38;
+  --text-secondary: #3b4766;
+  --text-muted: #546083;
   --ink: var(--text-primary);
-  --ink-secondary: #1e293b;
+  --ink-secondary: #26314f;
   --muted: var(--text-secondary);
   --subtle: var(--text-muted);
 
-  /* Crisp Cool Hairline Borders & Dividers */
-  --border: #d3deee;
-  --divider: #e6edf7;
+  --border: #d5dceb;
+  --divider: #e5eaf4;
   --border-subtle: var(--divider);
-  --border-strong: #b9cadf;
+  --border-strong: #8b98b8;
 
-  /* Semantic Status (Crisp, unmistakable, high legibility) */
-  --success: #059669;
-  --success-text: #047857;
-  --success-soft: #ecfdf5;
+  --success: #078a63;
+  --success-text: #04694b;
+  --success-soft: #e2f7ee;
   --success-tint: var(--success-soft);
-  --success-border: #a7f3d0;
+  --success-border: #9adfc4;
 
-  --partial: #2563eb;
-  --partial-text: #1d4ed8;
-  --partial-soft: #edf4ff;
-  --partial-border: #bfdbfe;
+  --partial: #1f57e7;
+  --partial-text: #1846c4;
+  --partial-soft: #e9f0ff;
+  --partial-border: #b7ccfb;
 
-  --missing: #475569;
-  --missing-soft: #f1f5fb;
-  --missing-border: #dce5f2;
+  --missing: #596584;
+  --missing-soft: #edf1f8;
+  --missing-border: #d5dceb;
 
   --warn: #0284c7;
-  --warn-text: #0369a1;
-  --warn-tint: #f0f9ff;
-  --warn-border: #bae6fd;
+  --warn-text: #075985;
+  --warn-tint: #e6f5fe;
+  --warn-border: #a9dcf8;
 
-  --error: #dc2626;
+  --error: #cf2438;
   --danger: var(--error);
-  --danger-text: #b91c1c;
-  --danger-tint: #fef2f2;
-  --danger-border: #fecaca;
+  --danger-text: #ae1a2d;
+  --danger-tint: #fdeef0;
+  --danger-border: #f3bcc4;
 
-  /* Cool Natural Shadows */
-  --shadow-xs: 0 1px 2px rgb(11 18 32 / 5%);
-  --shadow-sm: 0 2px 8px -2px rgb(11 18 32 / 7%), 0 1px 2px rgb(11 18 32 / 4%);
-  --shadow-md: 0 16px 36px -14px rgb(15 23 42 / 14%), 0 4px 12px -4px rgb(37 99 235 / 8%);
-  --shadow-lg: 0 26px 60px -18px rgb(15 23 42 / 18%), 0 8px 22px -8px rgb(37 99 235 / 12%);
-  --shadow-panel: 0 1px 2px rgb(15 35 80 / 7%), 0 12px 30px -12px rgb(37 80 190 / 22%);
-  --shadow-card-hover: 0 2px 4px rgb(15 35 80 / 8%), 0 18px 38px -14px rgb(37 80 190 / 30%);
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px rgb(16 26 56 / 8%);
+  --shadow-md: 0 10px 28px -12px rgb(16 26 56 / 26%);
+  --shadow-lg: 0 28px 64px -24px rgb(16 26 56 / 38%);
+  --shadow-panel: none;
+  --shadow-card-hover: 0 12px 28px -16px rgb(16 26 56 / 34%);
 
-  /* High-Contrast Dark IDE Code Viewer (Always dark slate for crisp developer focus) */
-  --code-bg: #0b1220;
-  --code-head: #111b2e;
-  --code-toolbar: #111b2e;
-  --code-border: #1e2d47;
-  --code-divider: #1a2740;
-  --code-hl: rgb(56 189 248 / 15%);
-  --code-hl-border: #38bdf8;
-  --code-ink: #e2e8f0;
-  --code-muted: #94a3b8;
-  --code-btn-bg: #162238;
-  --code-btn-hover: #1e2f4d;
-  --code-btn-border: #2a3d5e;
-  --tok-kw: #7dd3fc;
-  --tok-ann: #60a5fa;
-  --tok-str: #6ee7b7;
-  --tok-num: #93c5fd;
-  --tok-cmt: #64748b;
-  --tok-ln: #475569;
+  --code-bg: #0d1636;
+  --code-head: #142048;
+  --code-toolbar: #142048;
+  --code-border: #0d1636;
+  --code-divider: #263466;
+  --code-hl: rgb(52 211 153 / 13%);
+  --code-hl-border: #34d399;
+  --code-ink: #e8edfb;
+  --code-muted: #a9b6db;
+  --code-btn-bg: #1d2b5c;
+  --code-btn-hover: #2a3b76;
+  --code-btn-border: #35478a;
+  --tok-kw: #8cc8ff;
+  --tok-ann: #b9a8ff;
+  --tok-str: #7ff0c0;
+  --tok-num: #a9c4ff;
+  --tok-cmt: #8d9bc4;
+  --tok-ln: #8e9cc9;
 
-  /* Spacing & Radii */
-  --radius-control: 9px;
-  --radius-surface: 16px;
+  --radius-control: 8px;
+  --radius-surface: 12px;
   --ring: var(--primary);
 
-  /* Typography */
-  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, "Segoe UI", sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -120,92 +133,88 @@ html[data-theme="dark"],
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #090e1a;
-  --background-subtle: #0d1526;
-  --background-muted: #142038;
-  --surface: #10192d;
-  --surface-blue: #162647;
-  --frost-light: #13233f;
-  --canvas: #060a14;
+  --background: #0b1127;
+  --background-subtle: #131b38;
+  --background-muted: #1b2547;
+  --surface: #111936;
+  --surface-blue: #1a2b5e;
+  --frost-light: #162450;
+  --canvas: #0a0f22;
 
   --bg: var(--background);
   --bg-page: var(--background);
   --bg-band: var(--background-subtle);
-  --surface-subtle: #142038;
-  --surface-head: #121d33;
-  --surface-muted: #182644;
-  --surface-glass: rgb(9 14 26 / 90%);
+  --surface-subtle: #151e3e;
+  --surface-head: #151e3e;
+  --surface-muted: #1b2547;
+  --surface-glass: rgb(13 19 42 / 96%);
 
-  --primary: #3b82f6;
-  --primary-hi: #60a5fa;
-  --primary-hover: #2563eb;
-  --primary-light: #93c5fd;
+  --shell: #080d1f;
+  --shell-raised: #17214a;
+  --shell-line: #222d58;
+
+  --primary: #3565e6;
+  --primary-hi: #9dbcff;
+  --primary-hover: #2f61e0;
+  --primary-light: #9dbcff;
   --accent-cyan: #38bdf8;
-  --accent-violet: #a78bfa;
-  --on-primary: #ffffff;
-  --primary-rgb: 59 130 246;
+  --accent-violet: #a996ff;
+  --primary-rgb: 90 138 255;
   --cyan-rgb: 56 189 248;
-  --primary-tint: #162647;
-  --primary-border: #2a4678;
+  --primary-border: #34509a;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --ink: var(--text-primary);
-  --ink-secondary: #e2e8f0;
-  --muted: var(--text-secondary);
-  --subtle: var(--text-muted);
+  --link: #9dbcff;
 
-  --border: #25385a;
-  --divider: #17233a;
-  --border-subtle: var(--divider);
-  --border-strong: #35507d;
+  --evi: #6f51ea;
+  --evi-hover: #5e40d8;
+  --evi-text: #bdb0ff;
+  --evi-soft: #221d4e;
+  --evi-border: #4a3f92;
 
-  --success: #10b981;
-  --success-text: #34d399;
-  --success-soft: #0e2a24;
-  --success-tint: var(--success-soft);
-  --success-border: #195948;
+  --text-primary: #f3f6ff;
+  --text-secondary: #c4cee9;
+  --text-muted: #a0adcf;
+  --ink-secondary: #dde4f7;
 
-  --partial: #60a5fa;
-  --partial-text: #93c5fd;
-  --partial-soft: #162647;
-  --partial-border: #2a4678;
+  --border: #2b3761;
+  --divider: #202b50;
+  --border-strong: #6877a8;
 
-  --missing: #94a3b8;
-  --missing-soft: #172238;
-  --missing-border: #253452;
+  --success: #2fc894;
+  --success-text: #5fe0b3;
+  --success-soft: #0f3430;
+  --success-border: #1f6a57;
+
+  --partial: #7ea6ff;
+  --partial-text: #a8c3ff;
+  --partial-soft: #1a2b5e;
+  --partial-border: #34509a;
+
+  --missing: #94a1c4;
+  --missing-soft: #1b2547;
+  --missing-border: #2b3761;
 
   --warn: #38bdf8;
-  --warn-text: #7dd3fc;
-  --warn-tint: #11273f;
+  --warn-text: #8ad6fb;
+  --warn-tint: #112c4a;
   --warn-border: #1f4c75;
 
-  --error: #f87171;
-  --danger: var(--error);
-  --danger-text: #fca5a5;
-  --danger-tint: #311722;
-  --danger-border: #63283b;
+  --error: #ff8593;
+  --danger-text: #ffa9b3;
+  --danger-tint: #3a1a2c;
+  --danger-border: #74324a;
 
-  --shadow-xs: 0 1px 2px rgb(0 0 0 / 34%);
-  --shadow-sm: 0 2px 8px rgb(0 0 0 / 40%);
-  --shadow-md: 0 18px 40px -14px rgb(0 0 0 / 64%);
-  --shadow-lg: 0 26px 60px -16px rgb(0 0 0 / 74%);
-  --shadow-panel: 0 1px 2px rgb(0 0 0 / 50%), 0 14px 30px -12px rgb(0 0 0 / 70%);
-  --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 55%), 0 20px 40px -14px rgb(0 0 0 / 78%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 14px 32px -14px rgb(0 0 0 / 70%);
+  --shadow-lg: 0 28px 64px -20px rgb(0 0 0 / 80%);
+  --shadow-card-hover: 0 14px 30px -14px rgb(0 0 0 / 80%);
 
-  --code-bg: #070c17;
-  --code-head: #0d1526;
-  --code-toolbar: #0d1526;
-  --code-border: #223250;
-  --code-divider: #1a2740;
-  --code-hl: rgb(56 189 248 / 16%);
-  --code-hl-border: #38bdf8;
-  --code-ink: #e2e8f0;
-  --code-muted: #94a3b8;
-  --code-btn-bg: #152138;
-  --code-btn-hover: #1e2f4f;
-  --code-btn-border: #2c4066;
+  --code-bg: #070c1f;
+  --code-head: #0f1836;
+  --code-toolbar: #0f1836;
+  --code-border: #2b3761;
+  --code-divider: #202b50;
+  --ring: #9dbcff;
 }
 
 /* Official Code Evidence Logo Mark & Two-Tone Brand Wordmark */
@@ -229,7 +238,7 @@ html[data-theme="dark"],
 }
 
 .brand-word-evidence {
-  background: linear-gradient(100deg, #2563eb 0%, #5b5fef 55%, #8b5cf6 100%);
+  background: linear-gradient(100deg, #1f57e7 0%, #4b4fe6 55%, #6746e5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

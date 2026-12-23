@@ -12,6 +12,7 @@ import {
   transcribeStudentAudio,
 } from "../../api/evi.js";
 import { EviAvatar, resolveAvatarState } from "../shared/EviAvatar.jsx";
+import { EviThinking } from "../shared/EviThinking.jsx";
 import { EvidenceViewer } from "../shared/EvidenceViewer.jsx";
 import { ToolTimeline } from "../shared/ToolTimeline.jsx";
 import { useEviSession, nextDraftIdempotencyKey } from "../shared/useEviSession.js";
@@ -19,6 +20,7 @@ import { useHandsFreeVoice } from "../shared/useHandsFreeVoice.js";
 import { useLiveTranscription } from "../shared/useLiveTranscription.js";
 import { useVoiceTurn } from "../shared/useVoiceTurn.js";
 import { QuestionHost, PracticeAnswer } from "./PracticeAnswer.jsx";
+import { WaitState } from "../../ui/WaitState.jsx";
 import { PracticeSummary } from "./PracticeSummary.jsx";
 import { NativeInterview } from "./NativeInterview.jsx";
 import { MockInterview } from "./MockInterview.jsx";
@@ -61,7 +63,7 @@ export function PracticeRoom({
   const hooked = useEviSession({
     storageKey: initialSession ? null : `evi:sv:${applicationId}`,
     fetchSession: getStudentPracticeSession,
-    initialSessionId: sessionId || initialSession?.sessionId || null,
+    initialSessionId: initialSession ? null : sessionId,
   });
 
   const session = initialSession || hooked.session;
@@ -287,10 +289,15 @@ export function PracticeRoom({
 
   if (loading && !session) {
     return (
-      <div className="panel evi-loading-box" role="status">
-        Đang tải phòng luyện phỏng vấn Evi…
-      </div>
+      <WaitState tone="evi" title="Đang tải phòng luyện phỏng vấn Evi…" />
     );
+  }
+
+  if (session?.status === "COMPLETED") {
+    return <PracticeSummary key={session.sessionId} summary={session.summary}
+      sessionId={session.sessionId} events={session.events} error={error}
+      busy={actionBusy || sessionBusy} onRestart={onRestart}
+      onBack={onBack} onDelete={handleDelete} />;
   }
 
   const badge = levelBadges[activeCard?.evidenceLevel] || levelBadges.none;
@@ -387,19 +394,12 @@ export function PracticeRoom({
       {error && <p className="field-error" role="alert">{error}</p>}
       {actionMessage && <p className="evi-status-banner" role="status">{actionMessage}</p>}
 
-      {session?.status === "COMPLETED" && session?.summary ? (
-        <PracticeSummary
-          summary={session.summary}
-          busy={actionBusy}
-          onSelectSource={(key) => {
-            setExtraSourceKey(key);
-            setMobilePane("source");
-          }}
-          onRestart={onRestart}
-          onDelete={handleDelete}
-          onBack={onBack}
-        />
-      ) : null}
+      {sessionBusy && !isFinished && (
+        <div className="evi-waiting-card">
+          <strong>{activeCard ? "Evi đang xem câu trả lời…" : "Evi đang đọc mã nguồn để đặt câu hỏi đầu tiên…"}</strong>
+          <EviThinking {...(activeCard ? {} : { note: "Câu hỏi sẽ hiện ngay tại đây khi sẵn sàng." })} />
+        </div>
+      )}
 
       <div className="evi-mobile-tabs" role="tablist" aria-label="Chuyển vùng xem luyện tập">
         <button
@@ -476,7 +476,7 @@ export function PracticeRoom({
                         className="btn-next"
                         disabled={sessionBusy || actionBusy || !answerDraft.trim()}
                       >
-                        {sessionBusy ? "Evi đang xử lý…" : "Gửi câu trả lời →"}
+                        {sessionBusy ? "Evi đang xử lý…" : "Gửi câu trả lời"}
                       </button>
                     </div>
                   </form>
@@ -520,7 +520,7 @@ export function PracticeRoom({
             </article>
           ) : (
             <div className="panel evi-empty-box">
-              <p>{sessionBusy ? "Evi đang đọc mã nguồn để đặt câu hỏi đầu tiên…" : "Chưa có câu hỏi hoạt động."}</p>
+              <p>{sessionBusy ? "Câu hỏi đầu tiên đang được chuẩn bị." : "Chưa có câu hỏi hoạt động."}</p>
             </div>
           )}
 

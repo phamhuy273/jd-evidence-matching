@@ -27,6 +27,18 @@ def lock_snapshot(cur, repo_url, sha, version):
     return cur.fetchone()[0], None
 
 
+def admitted_snapshot(cur, repo_url, sha, version, history_checked):
+    """A complete index of this commit, optionally one whose submission passed the fork and history checks."""
+    cur.execute("""SELECT r.id FROM repositories r
+                   WHERE r.repo_url=%s AND r.commit_hash=%s AND r.pipeline_version=%s
+                     AND r.indexed_file_count IS NOT NULL
+                     AND (NOT %s OR EXISTS (SELECT 1 FROM candidate_repositories cr
+                              WHERE cr.repo_id=r.id AND cr.status='COMPLETED' AND cr.resolved_at IS NULL))
+                   ORDER BY r.indexed_file_count DESC LIMIT 1""", (repo_url, sha, version, history_checked))
+    row = cur.fetchone()
+    return row[0] if row else None
+
+
 def indexed_paths(cur, repo_id):
     cur.execute("SELECT DISTINCT file_path FROM code_chunks WHERE repo_id=%s", (repo_id,))
     return {path for (path,) in cur.fetchall()}

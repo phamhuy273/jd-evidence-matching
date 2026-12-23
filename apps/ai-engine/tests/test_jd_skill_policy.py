@@ -299,3 +299,20 @@ def test_choices_in_ordinary_prose_do_not_create_excluded_technical_requirements
     result = filter_rows(text, [proposal("Java", "Use Java.")])
     assert [skill["skill_name"] for skill in result["skills"]] == ["Java"]
     assert not result["review_warnings"] and not result["excluded_skills"]
+
+
+def test_every_named_technology_is_listed_but_at_most_twenty_are_scored(monkeypatch):
+    names = list(gemini.retrievable_skill_names())[:25]
+    others = [f"Library{number}" for number in range(10)]
+    content = ". ".join(names + others)
+    captured = {}
+
+    def answer(prompt, validate, schema):
+        captured["prompt"] = prompt
+        return validate([proposal(name, name) for name in names + others])
+
+    monkeypatch.setattr(gemini, "generate_json", answer)
+    result = gemini.extract_skill_scope_from_jd("Fullstack", content)
+    assert len(result.skills) <= gemini.MAX_SCORED_SKILLS
+    assert {skill.skill_name for skill in result.excluded_skills} >= set(others)
+    assert "liệt kê đủ mọi công nghệ" in captured["prompt"]

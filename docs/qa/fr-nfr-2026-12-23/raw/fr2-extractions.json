@@ -1,0 +1,3253 @@
+{
+ "measured_at": "2026-12-23T05:02:27Z",
+ "models": [
+  "gemini-3.1-flash-lite",
+  "gemini-3.5-flash-lite"
+ ],
+ "results": [
+  {
+   "run": 1,
+   "jd": "java_01",
+   "words": 399,
+   "http": [
+    200
+   ],
+   "seconds": 2.241,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "React",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring MVC",
+     "Chưa tìm thấy tên công nghệ hoặc tên tương đương trong phần JD được trích."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_02",
+   "words": 355,
+   "http": [
+    200
+   ],
+   "seconds": 1.8,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring MVC",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Mockito",
+     "PREFERRED",
+     null
+    ],
+    [
+     "SQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL. Vui lòng xem lại."
+    ]
+   ],
+   "warnings": [
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL. Vui lòng xem lại."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_03",
+   "words": 335,
+   "http": [
+    200
+   ],
+   "seconds": 1.659,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "Spring Data",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_04",
+   "words": 315,
+   "http": [
+    200
+   ],
+   "seconds": 2.507,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Docker",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring Cloud OpenFeign",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Apache Kafka",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "RabbitMQ",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Spring Cloud Gateway",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Eureka Server",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "OpenFeign",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Config Server",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_05",
+   "words": 305,
+   "http": [
+    200
+   ],
+   "seconds": 1.275,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "JWT hoặc OAuth2",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: OAuth2."
+    ]
+   ],
+   "warnings": [
+    [
+     "JWT",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: OAuth2. Các lựa chọn: JWT hoặc OAuth2"
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_06",
+   "words": 318,
+   "http": [
+    200
+   ],
+   "seconds": 1.497,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_07",
+   "words": 286,
+   "http": [
+    200
+   ],
+   "seconds": 4.088,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Data",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring WebSocket",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "STOMP",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Server-Sent Events (SSE)",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "PostgreSQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ],
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "REST API",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "PostgreSQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ],
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_08",
+   "words": 308,
+   "http": [
+    200
+   ],
+   "seconds": 2.21,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring Web",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Flyway",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Liquibase",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "REST API",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_09",
+   "words": 318,
+   "http": [
+    200
+   ],
+   "seconds": 1.711,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "PREFERRED",
+     null
+    ],
+    [
+     "JWT",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": []
+  },
+  {
+   "run": 1,
+   "jd": "java_10",
+   "words": 295,
+   "http": [
+    200
+   ],
+   "seconds": 3.17,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": [
+    [
+     "SQL",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_11",
+   "words": 324,
+   "http": [
+    200
+   ],
+   "seconds": 40.966,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ],
+    [
+     "React",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "QueryDSL hoặc JPA/Hibernate",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: QueryDSL."
+    ],
+    [
+     "Spring Web",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "JPA Specification",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "JPA/Hibernate",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: QueryDSL. Các lựa chọn: QueryDSL hoặc JPA/Hibernate"
+    ],
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_12",
+   "words": 303,
+   "http": [
+    200
+   ],
+   "seconds": 3.558,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Mockito",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Liquibase",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Flyway",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 1,
+   "jd": "java_13",
+   "words": 296,
+   "http": [
+    200
+   ],
+   "seconds": 2.245,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "RabbitMQ",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Kafka",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "WebSocket",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_14",
+   "words": 302,
+   "http": [
+    200
+   ],
+   "seconds": 3.177,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_15",
+   "words": 315,
+   "http": [
+    200
+   ],
+   "seconds": 1.946,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Apache POI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "JasperReports",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Spring Web",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Maven",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_01",
+   "words": 349,
+   "http": [
+    200
+   ],
+   "seconds": 1.763,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "HTML",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "RTK Query",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Router v6",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 1,
+   "jd": "react_02",
+   "words": 328,
+   "http": [
+    200
+   ],
+   "seconds": 12.364,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "HTML",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JavaScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Axios",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Fetch API",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 1,
+   "jd": "react_03",
+   "words": 305,
+   "http": [
+    200
+   ],
+   "seconds": 5.966,
+   "skills": [
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JavaScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Node.js",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Prisma",
+     "PREFERRED",
+     "any-0e19e861482d11f9"
+    ],
+    [
+     "TypeORM",
+     "PREFERRED",
+     "any-0e19e861482d11f9"
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "- Xây dựng các RESTful API xử lý nghiệp vụ và thao tác dữ liệu với cơ sở dữ liệu MongoDB (qua Mongoose) hoặc PostgreSQL (qua Prisma / TypeORM).",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ."
+    ],
+    [
+     "MongoDB hoặc PostgreSQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: MongoDB."
+    ]
+   ],
+   "warnings": [
+    [
+     "PostgreSQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Các lựa chọn: - Xây dựng các RESTful API xử lý nghiệp vụ và thao tác dữ liệu với cơ sở dữ liệu MongoDB (qua Mongoose) hoặc PostgreSQL (qua Prisma / TypeORM)."
+    ],
+    [
+     "PostgreSQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: MongoDB. Các lựa chọn: MongoDB hoặc PostgreSQL"
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_04",
+   "words": 304,
+   "http": [
+    200
+   ],
+   "seconds": 2.304,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "TanStack Query",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Recharts",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Chart.js",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Tailwind CSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Shadcn UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Radix UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "TanStack Table",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "JavaScript",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_05",
+   "words": 293,
+   "http": [
+    200
+   ],
+   "seconds": 1.845,
+   "skills": [
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "React",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "- Xây dựng các API Routes / Server Actions xử lý nghiệp vụ trung gian và tích hợp xác thực người dùng an toàn qua NextAuth.js (Auth.js) hoặc JWT.",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ."
+    ],
+    [
+     "REST API hoặc GraphQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: GraphQL."
+    ],
+    [
+     "Vercel hoặc Docker",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Vercel."
+    ],
+    [
+     "Next.js",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "JWT",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Các lựa chọn: - Xây dựng các API Routes / Server Actions xử lý nghiệp vụ trung gian và tích hợp xác thực người dùng an toàn qua NextAuth.js (Auth.js) hoặc JWT."
+    ],
+    [
+     "REST API",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: GraphQL. Các lựa chọn: REST API hoặc GraphQL"
+    ],
+    [
+     "Docker",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Vercel. Các lựa chọn: Vercel hoặc Docker"
+    ],
+    [
+     "JavaScript",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_06",
+   "words": 306,
+   "http": [
+    200
+   ],
+   "seconds": 1.994,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "dnd-kit hoặc React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: dnd-kit."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Hook Form",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zod",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Yup",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: dnd-kit. Các lựa chọn: dnd-kit hoặc React"
+    ],
+    [
+     "JavaScript",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_07",
+   "words": 307,
+   "http": [
+    200
+   ],
+   "seconds": 1.834,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Toolkit hoặc React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Toolkit."
+    ],
+    [
+     "WebSocket",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Socket.io-client",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Context API",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Tailwind CSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "SCSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Web Notification API",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Toolkit. Các lựa chọn: Toolkit hoặc React"
+    ]
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_08",
+   "words": 315,
+   "http": [
+    200
+   ],
+   "seconds": 2.271,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Material UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Ant Design",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Shadcn UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Hook Form",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zod",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Yup",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Tailwind CSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Vitest",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Jest",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Testing Library",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 1,
+   "jd": "react_09",
+   "words": 310,
+   "http": [
+    200
+   ],
+   "seconds": 1.371,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "React Router v6",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "TanStack React Query",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Tailwind CSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Testing Library",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 1,
+   "jd": "react_10",
+   "words": 308,
+   "http": [
+    200
+   ],
+   "seconds": 1.791,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Prisma",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeORM",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Node.js hoặc Express hoặc NestJS",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Express."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Node.js",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Express. Các lựa chọn: Node.js hoặc Express hoặc NestJS"
+    ],
+    [
+     "Node.js",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "NestJS",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_01",
+   "words": 399,
+   "http": [
+    200
+   ],
+   "seconds": 2.379,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "React",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring MVC",
+     "Chưa tìm thấy tên công nghệ hoặc tên tương đương trong phần JD được trích."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_02",
+   "words": 355,
+   "http": [
+    200
+   ],
+   "seconds": 2.568,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring MVC",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Mockito",
+     "PREFERRED",
+     null
+    ],
+    [
+     "SQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL. Vui lòng xem lại."
+    ]
+   ],
+   "warnings": [
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL. Vui lòng xem lại."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_03",
+   "words": 335,
+   "http": [
+    200
+   ],
+   "seconds": 1.791,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "Spring Data",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_04",
+   "words": 315,
+   "http": [
+    200
+   ],
+   "seconds": 2.734,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Docker",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring Cloud OpenFeign",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Apache Kafka",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "RabbitMQ",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Spring Cloud Gateway",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Eureka Server",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "OpenFeign",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Config Server",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_05",
+   "words": 305,
+   "http": [
+    200
+   ],
+   "seconds": 1.495,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "JWT hoặc OAuth2",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: OAuth2."
+    ]
+   ],
+   "warnings": [
+    [
+     "JWT",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: OAuth2. Các lựa chọn: JWT hoặc OAuth2"
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_06",
+   "words": 318,
+   "http": [
+    200
+   ],
+   "seconds": 2.613,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_07",
+   "words": 286,
+   "http": [
+    200
+   ],
+   "seconds": 2.459,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Data",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring WebSocket",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "STOMP",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Server-Sent Events (SSE)",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "PostgreSQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ],
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "REST API",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "PostgreSQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ],
+    [
+     "MySQL",
+     "Thiếu thành viên của nhóm lựa chọn: PostgreSQL hoặc MySQL hoặc Spring Data. Vui lòng xem lại."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_08",
+   "words": 308,
+   "http": [
+    200
+   ],
+   "seconds": 4.544,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Flyway",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Liquibase",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "REST API",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_09",
+   "words": 318,
+   "http": [
+    200
+   ],
+   "seconds": 1.597,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "PREFERRED",
+     null
+    ],
+    [
+     "JWT",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": []
+  },
+  {
+   "run": 2,
+   "jd": "java_10",
+   "words": 295,
+   "http": [
+    200
+   ],
+   "seconds": 2.198,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": [
+    [
+     "SQL",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_11",
+   "words": 324,
+   "http": [
+    200
+   ],
+   "seconds": 2.053,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ],
+    [
+     "React",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "QueryDSL hoặc JPA/Hibernate",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: QueryDSL."
+    ]
+   ],
+   "warnings": [
+    [
+     "JPA/Hibernate",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: QueryDSL. Các lựa chọn: QueryDSL hoặc JPA/Hibernate"
+    ],
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_12",
+   "words": 303,
+   "http": [
+    200
+   ],
+   "seconds": 1.997,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Mockito",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Liquibase",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Flyway",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 2,
+   "jd": "java_13",
+   "words": 296,
+   "http": [
+    200
+   ],
+   "seconds": 2.205,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "RabbitMQ",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Kafka",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_14",
+   "words": 302,
+   "http": [
+    200
+   ],
+   "seconds": 1.59,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     "any-8d4c6779da1526dd"
+    ],
+    [
+     "Redis",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Java Core (Java 11/17)",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_15",
+   "words": 315,
+   "http": [
+    200
+   ],
+   "seconds": 2.501,
+   "skills": [
+    [
+     "Java",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Boot",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JPA/Hibernate",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Spring Security",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JUnit",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Spring Web",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Apache POI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "JasperReports",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Maven",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "OpenPDF",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Spring",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_01",
+   "words": 349,
+   "http": [
+    200
+   ],
+   "seconds": 2.882,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "HTML",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "RTK Query",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Router v6",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 2,
+   "jd": "react_02",
+   "words": 328,
+   "http": [
+    200
+   ],
+   "seconds": 1.569,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "HTML",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JavaScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [],
+   "warnings": []
+  },
+  {
+   "run": 2,
+   "jd": "react_03",
+   "words": 305,
+   "http": [
+    200
+   ],
+   "seconds": 2.181,
+   "skills": [
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Node.js",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "MySQL",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Prisma",
+     "PREFERRED",
+     "any-0e19e861482d11f9"
+    ],
+    [
+     "TypeORM",
+     "PREFERRED",
+     "any-0e19e861482d11f9"
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "- Xây dựng các RESTful API xử lý nghiệp vụ và thao tác dữ liệu với cơ sở dữ liệu MongoDB (qua Mongoose) hoặc PostgreSQL (qua Prisma / TypeORM).",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ."
+    ],
+    [
+     "MongoDB hoặc PostgreSQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: MongoDB."
+    ]
+   ],
+   "warnings": [
+    [
+     "PostgreSQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Các lựa chọn: - Xây dựng các RESTful API xử lý nghiệp vụ và thao tác dữ liệu với cơ sở dữ liệu MongoDB (qua Mongoose) hoặc PostgreSQL (qua Prisma / TypeORM)."
+    ],
+    [
+     "PostgreSQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: MongoDB. Các lựa chọn: MongoDB hoặc PostgreSQL"
+    ],
+    [
+     "JavaScript",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_04",
+   "words": 304,
+   "http": [
+    200
+   ],
+   "seconds": 2.326,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "TanStack Query",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Recharts",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Chart.js",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Tailwind CSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Shadcn UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Radix UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "TanStack Table",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "JavaScript",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_05",
+   "words": 293,
+   "http": [
+    200
+   ],
+   "seconds": 1.539,
+   "skills": [
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "React",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "- Xây dựng các API Routes / Server Actions xử lý nghiệp vụ trung gian và tích hợp xác thực người dùng an toàn qua NextAuth.js (Auth.js) hoặc JWT.",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ."
+    ],
+    [
+     "REST API hoặc GraphQL",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: GraphQL."
+    ],
+    [
+     "Vercel hoặc Docker",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Vercel."
+    ],
+    [
+     "Next.js",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "JWT",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Các lựa chọn: - Xây dựng các API Routes / Server Actions xử lý nghiệp vụ trung gian và tích hợp xác thực người dùng an toàn qua NextAuth.js (Auth.js) hoặc JWT."
+    ],
+    [
+     "REST API",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: GraphQL. Các lựa chọn: REST API hoặc GraphQL"
+    ],
+    [
+     "Docker",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Vercel. Các lựa chọn: Vercel hoặc Docker"
+    ],
+    [
+     "JavaScript",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_06",
+   "words": 306,
+   "http": [
+    200,
+    200
+   ],
+   "seconds": 5.565,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "dnd-kit hoặc React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: dnd-kit."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Hook Form",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zod",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Yup",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: dnd-kit. Các lựa chọn: dnd-kit hoặc React"
+    ],
+    [
+     "JavaScript",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_07",
+   "words": 307,
+   "http": [
+    200
+   ],
+   "seconds": 2.349,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Toolkit hoặc React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Toolkit."
+    ],
+    [
+     "WebSocket",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Socket.io-client",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Context API",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Tailwind CSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "SCSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Web Notification API",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "React",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Toolkit. Các lựa chọn: Toolkit hoặc React"
+    ]
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_08",
+   "words": 315,
+   "http": [
+    200
+   ],
+   "seconds": 1.771,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Material UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Ant Design",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Shadcn UI",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 2,
+   "jd": "react_09",
+   "words": 310,
+   "http": [
+    200
+   ],
+   "seconds": 1.587,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "React Router v6",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "TanStack React Query",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Tailwind CSS",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "React Testing Library",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": []
+  },
+  {
+   "run": 2,
+   "jd": "react_10",
+   "words": 308,
+   "http": [
+    200
+   ],
+   "seconds": 1.93,
+   "skills": [
+    [
+     "React",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeScript",
+     "MANDATORY",
+     null
+    ],
+    [
+     "REST API",
+     "MANDATORY",
+     null
+    ],
+    [
+     "JWT",
+     "MANDATORY",
+     null
+    ],
+    [
+     "Prisma",
+     "MANDATORY",
+     null
+    ],
+    [
+     "TypeORM",
+     "MANDATORY",
+     null
+    ],
+    [
+     "PostgreSQL",
+     "PREFERRED",
+     null
+    ],
+    [
+     "MySQL",
+     "PREFERRED",
+     null
+    ],
+    [
+     "Docker",
+     "PREFERRED",
+     null
+    ]
+   ],
+   "excluded": [
+    [
+     "Node.js hoặc Express hoặc NestJS",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Express."
+    ],
+    [
+     "Redux Toolkit",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ],
+    [
+     "Zustand",
+     "Hệ thống chưa có bộ nhận diện cho yêu cầu này."
+    ]
+   ],
+   "warnings": [
+    [
+     "Node.js",
+     "Nhóm lựa chọn cần xem xét thủ công, chưa tính vào độ phủ. Chưa hỗ trợ: Express. Các lựa chọn: Node.js hoặc Express hoặc NestJS"
+    ],
+    [
+     "Node.js",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ],
+    [
+     "NestJS",
+     "Công nghệ xuất hiện trong JD nhưng chưa có trong danh sách. Hãy kiểm tra câu nguồn trước khi duyệt."
+    ]
+   ]
+  }
+ ]
+}

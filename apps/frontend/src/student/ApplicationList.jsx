@@ -3,6 +3,7 @@ import { PortalHeading, Icon } from "./PortalUI.jsx";
 import { useEffect, useState } from "react";
 import { getEviCapabilities } from "../api/evi.js";
 import { api } from "../api/matching.js";
+import { WaitState } from "../ui/WaitState.jsx";
 
 const statusLabels = {
   SUBMITTED: "Đã nộp", REVIEWING: "Đang xem xét", SHORTLISTED: "Vào vòng tiếp theo",
@@ -64,8 +65,8 @@ export function ApplicationList({ onBrowse, onPractice }) {
   return <section>
     <PortalHeading title="Đơn đã nộp">Theo dõi trạng thái ứng tuyển và kiểm tra lại hồ sơ bạn đã gửi.</PortalHeading>
     {error && <p role="alert" className="field-error">{error}</p>}
-    {!items && !error && <p role="status">Đang tải hồ sơ…</p>}
-    {items?.length === 0 && <div className="panel student-empty"><Icon name="applications" size={32}/><h2>Bạn chưa nộp đơn nào</h2><button className="student-link" onClick={onBrowse}>Khám phá việc làm <Icon name="arrow"/></button></div>}
+    {!items && !error && <WaitState title="Đang tải đơn đã nộp…" />}
+    {items?.length === 0 && <div className="panel student-empty"><Icon name="applications" size={32}/><h2>Bạn chưa nộp đơn nào</h2><p>Chọn một tin tuyển dụng và nộp bằng dự án GitHub của bạn.</p><button className="btn-next" onClick={onBrowse}>Khám phá việc làm</button></div>}
     {items?.map((application) => <article className="panel portal-application" key={application.applicationId}>
       <div className="student-row"><h2>{application.title}</h2><span className="student-state" data-state={application.status}>{statusLabels[application.status]}</span></div>
       <p>{application.company}</p>
@@ -82,7 +83,7 @@ export function ApplicationList({ onBrowse, onPractice }) {
       </details>
       <div className="portal-actions">
         {eviCaps.enabled && eviCaps.studentEnabled && onPractice && application.status !== "WITHDRAWN" && (
-          <button type="button" className="btn-next" onClick={() => onPractice(application)}>
+          <button type="button" className="btn-next btn-evi" onClick={() => onPractice(application)}>
             Luyện phỏng vấn với Evi
           </button>
         )}
@@ -94,8 +95,8 @@ export function ApplicationList({ onBrowse, onPractice }) {
       </div>
     </article>)}
     {(page > 0 || items?.length === 20) && <nav className="portal-actions" aria-label="Phân trang hồ sơ">
-      <button disabled={page === 0} onClick={() => setPage(page - 1)}>Trang trước</button>
-      <button disabled={items?.length !== 20} onClick={() => setPage(page + 1)}>Trang sau</button>
+      <button className="btn-ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>Trang trước</button>
+      <button className="btn-ghost" disabled={items?.length !== 20} onClick={() => setPage(page + 1)}>Trang sau</button>
     </nav>}
   </section>;
 }

@@ -209,6 +209,8 @@ def evaluate_turn_answer(
             continue
 
         reason_code: str | None = None
+        # An unconfirmed conflict is reported as a point to review, never as a verdict.
+        possible = contradiction if answer_ev else None
         next_action = "NEXT_TOPIC"
         next_question = ""
 
@@ -220,7 +222,7 @@ def evaluate_turn_answer(
                 reason_code = "MISSING_EVIDENCE"
                 contradiction = None
                 next_action = "CLARIFY"
-                next_question = spec.get("clarifyPrompt") or ""
+                next_question = str(obs.get("clarify_question") or "").strip()[:260] or spec.get("clarifyPrompt") or ""
             elif int(prior_clarify_count) < 1:
                 # Neutral clarify-once rule before concluding misconception.
                 level = "INSUFFICIENT"
@@ -245,7 +247,8 @@ def evaluate_turn_answer(
                     and re.fullmatch(r"[\w.-]+[.!?]?", clean_ans.strip(" '\"‘’“”`"))):
                 missing_part = missing_part or "Câu hỏi còn yêu cầu giải thích lý do."
             if missing_part or not correct_part:
-                level = "PARTIAL" if correct_part else "INSUFFICIENT"
+                # A judged-correct answer with a verified quote is not "no data" when only the note is absent.
+                level = "PARTIAL" if correct_part or not missing_part else "INSUFFICIENT"
                 missing_part = missing_part or "Cần giải thích rõ thêm cơ chế liên quan đến mã nguồn."
                 next_action = "CLARIFY"
             else:
@@ -272,6 +275,7 @@ def evaluate_turn_answer(
                 "correctPart": correct_part,
                 "missingPart": missing_part,
                 "contradiction": contradiction,
+                "possibleContradiction": possible if level != "MISCONCEPTION" else None,
                 "sourceKeys": raw_skeys,
                 "support": support_level,
                 "supportLabel": SUPPORT_LABELS.get(support_level, SUPPORT_LABELS["INDEPENDENT"]),

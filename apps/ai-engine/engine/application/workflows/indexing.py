@@ -2,21 +2,38 @@
 
 import hashlib
 import logging
+import re
 from uuid import uuid4
 
 from engine.chunking.core.enterprise import enterprise_chunks
 from engine.infrastructure import ollama, postgres
-from engine.infrastructure.github import fetch_repo_files
+from engine.infrastructure.github import anonymous_head, canonical_repo, fetch_repo_files
 from engine.infrastructure.ollama import embed
 
 logger = logging.getLogger("ai-engine.indexing")
-ENTERPRISE_INDEX_VERSION = "enterprise-ast-bge-m3-v7.3"
+ENTERPRISE_INDEX_VERSION = "enterprise-ast-bge-m3-v7.5"
 
 
 def enterprise_index_version(fingerprint):
     # With an unknown digest we can still process this request, but cannot safely
     # reuse it for a later request (even if the model tag or the SHA is the same).
     return ENTERPRISE_INDEX_VERSION + ":" + (fingerprint or "unverified-" + uuid4().hex)
+
+
+def reuse_snapshot(url, ref, history_checked):
+    """Return (sha, repository id) of an index that can be reused, or None to run the full GitHub checks."""
+    if ref != "HEAD" and not re.fullmatch(r"[0-9a-f]{40}", ref):
+        return None
+    owner, repo = canonical_repo(url)
+    fingerprint = ollama.embedding_fingerprint()
+    head = anonymous_head(owner, repo) if fingerprint else None
+    if not head:
+        return None
+    sha = head if ref == "HEAD" else ref
+    with postgres.connect() as conn, conn.cursor() as cur:
+        repo_id = postgres.admitted_snapshot(cur, f"https://github.com/{owner}/{repo}", sha,
+                                             enterprise_index_version(fingerprint), history_checked)
+    return (sha, repo_id) if repo_id else None
 
 
 def index_snapshot(cur, owner, repo, sha, repo_url, enterprise=True, *, expected_fingerprint=None):

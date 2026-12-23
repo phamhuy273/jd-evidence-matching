@@ -1,0 +1,130 @@
+.practice-report {
+  width: min(100%, 980px);
+  margin: clamp(16px,4vw,48px) auto 60px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 18px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.report-nav, .report-nav button, .report-restart, .report-counts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.report-nav { justify-content: space-between; flex-wrap: wrap; }
+.report-nav button {
+  border: 0;
+  background: none;
+  min-height: 42px;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.report-nav button:hover { color: var(--link); }
+.practice-report .report-delete:hover, .report-confirm .report-delete { color: var(--danger-text); }
+.report-intro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 30%;
+  align-items: center;
+  padding: clamp(24px,4.5vw,54px);
+  background: var(--evi-soft);
+  border: 1px solid var(--evi-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.report-message { position: relative; z-index: 1; }
+.practice-report .report-kicker { color: var(--evi-text); font-size: 1rem; font-weight: 600; }
+.practice-report .report-message h2 {
+  display: block;
+  margin: 14px 0;
+  font-size: clamp(1.8rem,3.4vw,2.7rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.report-message p, .report-confirm p { max-width: 52ch; color: var(--text-muted); line-height: 1.7; }
+.report-restart {
+  margin-top: 24px;
+  padding: 13px 21px;
+  border: none;
+  border-radius: 8px;
+  background: var(--evi);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  font-size: .95rem;
+  cursor: pointer;
+}
+.report-restart:hover { background: var(--evi-hover); }
+.report-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+.report-art img {
+  width: min(88%, 222px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--surface);
+}
+.practice-report h3 { font-size: 1.15rem; margin: 12px 0 0; }
+.report-counts { flex-wrap: wrap; }
+.report-counts b { font-variant-numeric: tabular-nums; }
+.practice-report [data-level] {
+  padding: 5px 11px;
+  border-radius: 10px;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--background-muted);
+}
+.practice-report [data-level="Đã hiểu"] { color: var(--success-text); background: var(--success-soft); }
+.practice-report [data-level="Cần hiểu thêm"] { color: var(--partial-text); background: var(--partial-soft); }
+.practice-report [data-level="Đang hiểu sai"] { color: var(--danger-text); background: var(--danger-tint); }
+.practice-report .evi-summary-items { grid-template-columns: minmax(0,1fr); gap: 14px; }
+.practice-report .evi-summary-item, .report-history {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: clamp(16px,3vw,26px);
+  background: var(--surface);
+  gap: 12px;
+  font-size: .96rem;
+  line-height: 1.6;
+}
+.practice-report .evi-summary-item-head { font-size: 1.1rem; color: inherit; align-items: center; flex-wrap: wrap; }
+.practice-report .report-task {
+  background: var(--surface-blue);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.report-task strong, .report-history strong { display: block; color: var(--link); font-size: .87rem; }
+.practice-report summary { cursor: pointer; font-weight: 600; }
+.practice-report blockquote, .report-history p { margin: 12px 0 0; padding-left: 16px; border-left: 3px solid var(--border); }
+.report-dialog {
+  width: min(920px,94vw);
+  margin: auto;
+  max-height: 86dvh;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 20px;
+}
+.report-dialog::backdrop { background: rgb(6 16 39 / 55%); }
+.report-dialog > button { display: block; margin: 0 0 12px auto; }
+.report-confirm { max-width: 420px; }
+.report-confirm p { margin: 14px 0 24px; }
+@media (max-width: 670px) {
+  .report-intro { grid-template-columns: minmax(0,1fr); text-align: center; }
+  .report-art { grid-row: 1; width: 128px; margin: 0 auto 22px; }
+  .report-counts, .report-restart { justify-content: center; }
+  .report-restart { width: 100%; }
+  .report-nav button { font-size: .82rem; padding: 0; }
+  .report-message p { margin-inline: auto; }
+}

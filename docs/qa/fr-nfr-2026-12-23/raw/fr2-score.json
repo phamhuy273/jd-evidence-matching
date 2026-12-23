@@ -1,0 +1,1113 @@
+{
+ "measured_at": "2026-12-23T05:08:22.256215+00:00",
+ "totals": {
+  "1": {
+   "catalog_required": 166,
+   "catalog_found": 153,
+   "accepted": 164,
+   "wrong": 1,
+   "level_right": 153,
+   "all_required": 295,
+   "all_recognised": 230,
+   "errors": 0,
+   "catalog_recall": 0.9217,
+   "accepted_precision": 0.9939,
+   "level_accuracy": 1.0,
+   "all_explicit_recall": 0.7797
+  },
+  "2": {
+   "catalog_required": 166,
+   "catalog_found": 152,
+   "accepted": 163,
+   "wrong": 1,
+   "level_right": 152,
+   "all_required": 295,
+   "all_recognised": 217,
+   "errors": 0,
+   "catalog_recall": 0.9157,
+   "accepted_precision": 0.9939,
+   "level_accuracy": 1.0,
+   "all_explicit_recall": 0.7356
+  }
+ },
+ "rows": [
+  {
+   "run": 1,
+   "jd": "java_01",
+   "error": null,
+   "catalog_required": 11,
+   "catalog_found": 10,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "spring mvc"
+   ],
+   "accepted": 11,
+   "accepted_not_in_jd_key": [],
+   "level_right": 10,
+   "level_wrong": [],
+   "all_required": 14,
+   "all_recognised": 11,
+   "all_missed": [
+    "git",
+    "rabbitmq",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_02",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 7,
+   "catalog_missed": [
+    "mysql"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "mysql"
+   ],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 7,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 8,
+   "all_missed": [
+    "flyway",
+    "liquibase",
+    "maven"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_03",
+   "error": null,
+   "catalog_required": 9,
+   "catalog_found": 9,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 9,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 9,
+   "all_missed": [
+    "paypal",
+    "stripe",
+    "vnpay"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_04",
+   "error": null,
+   "catalog_required": 6,
+   "catalog_found": 6,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 7,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 11,
+   "all_missed": [
+    "resilience4j"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_05",
+   "error": null,
+   "catalog_required": 6,
+   "catalog_found": 6,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 6,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 7,
+   "all_missed": [
+    "aws s",
+    "cloudinary",
+    "minio",
+    "spring mail",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_06",
+   "error": null,
+   "catalog_required": 6,
+   "catalog_found": 6,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 6,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 9,
+   "all_recognised": 6,
+   "all_missed": [
+    "mapstruct",
+    "modelmapper",
+    "spring mail"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_07",
+   "error": null,
+   "catalog_required": 10,
+   "catalog_found": 8,
+   "catalog_missed": [
+    "mysql",
+    "postgresql"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "mysql",
+    "postgresql"
+   ],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 13,
+   "all_recognised": 11,
+   "all_missed": [
+    "mongodb",
+    "postman"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_08",
+   "error": null,
+   "catalog_required": 7,
+   "catalog_found": 6,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "spring mvc"
+   ],
+   "accepted": 6,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 9,
+   "all_missed": [
+    "bean validation",
+    "mapstruct",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_09",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 8,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 8,
+   "all_missed": [
+    "lombok",
+    "maven",
+    "postman",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_10",
+   "error": null,
+   "catalog_required": 10,
+   "catalog_found": 9,
+   "catalog_missed": [
+    "sql"
+   ],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 9,
+   "level_wrong": [],
+   "all_required": 10,
+   "all_recognised": 9,
+   "all_missed": [
+    "sql"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_11",
+   "error": null,
+   "catalog_required": 10,
+   "catalog_found": 9,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "spring mvc"
+   ],
+   "accepted": 10,
+   "accepted_not_in_jd_key": [
+    "react"
+   ],
+   "level_right": 9,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 11,
+   "all_missed": [
+    "git"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_12",
+   "error": null,
+   "catalog_required": 7,
+   "catalog_found": 7,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 7,
+   "accepted_not_in_jd_key": [],
+   "level_right": 7,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 9,
+   "all_missed": [
+    "github actions",
+    "testcontainers"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_13",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 8,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 11,
+   "all_missed": [
+    "maven"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_14",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 8,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 9,
+   "all_recognised": 8,
+   "all_missed": [
+    "spring mail"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "java_15",
+   "error": null,
+   "catalog_required": 9,
+   "catalog_found": 8,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "spring mvc"
+   ],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 12,
+   "all_missed": []
+  },
+  {
+   "run": 1,
+   "jd": "react_01",
+   "error": null,
+   "catalog_required": 4,
+   "catalog_found": 4,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 4,
+   "accepted_not_in_jd_key": [],
+   "level_right": 4,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 6,
+   "all_missed": [
+    "css",
+    "eslint",
+    "git",
+    "prettier",
+    "tailwind css",
+    "vite"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_02",
+   "error": null,
+   "catalog_required": 4,
+   "catalog_found": 4,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 5,
+   "accepted_not_in_jd_key": [],
+   "level_right": 4,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 6,
+   "all_missed": [
+    "css",
+    "css modules",
+    "react router",
+    "styled components",
+    "tailwind css"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_03",
+   "error": null,
+   "catalog_required": 11,
+   "catalog_found": 10,
+   "catalog_missed": [
+    "postgresql"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "postgresql"
+   ],
+   "accepted": 10,
+   "accepted_not_in_jd_key": [],
+   "level_right": 10,
+   "level_wrong": [],
+   "all_required": 15,
+   "all_recognised": 12,
+   "all_missed": [
+    "express",
+    "redux toolkit",
+    "zustand"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_04",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 2,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 14,
+   "all_recognised": 11,
+   "all_missed": [
+    "npm",
+    "pnpm",
+    "yarn"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_05",
+   "error": null,
+   "catalog_required": 4,
+   "catalog_found": 2,
+   "catalog_missed": [
+    "docker",
+    "rest api"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "docker",
+    "rest api"
+   ],
+   "accepted": 2,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 7,
+   "all_missed": [
+    "nextauth",
+    "oauth",
+    "tailwind css",
+    "zod"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_06",
+   "error": null,
+   "catalog_required": 3,
+   "catalog_found": 3,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 3,
+   "accepted_not_in_jd_key": [],
+   "level_right": 3,
+   "level_wrong": [],
+   "all_required": 13,
+   "all_recognised": 9,
+   "all_missed": [
+    "css",
+    "graphql",
+    "react-beautiful-dnd",
+    "tailwind css"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_07",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 4,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 9,
+   "all_recognised": 9,
+   "all_missed": []
+  },
+  {
+   "run": 1,
+   "jd": "react_08",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 3,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 13,
+   "all_recognised": 12,
+   "all_missed": [
+    "axios"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_09",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 2,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 7,
+   "all_recognised": 6,
+   "all_missed": [
+    "axios"
+   ]
+  },
+  {
+   "run": 1,
+   "jd": "react_10",
+   "error": null,
+   "catalog_required": 9,
+   "catalog_found": 7,
+   "catalog_missed": [
+    "nestjs",
+    "node.js"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "nestjs",
+    "node.js"
+   ],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 7,
+   "level_wrong": [],
+   "all_required": 17,
+   "all_recognised": 12,
+   "all_missed": [
+    "git",
+    "mongoose",
+    "oauth",
+    "shadcn ui",
+    "tailwind css"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_01",
+   "error": null,
+   "catalog_required": 11,
+   "catalog_found": 10,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "spring mvc"
+   ],
+   "accepted": 11,
+   "accepted_not_in_jd_key": [],
+   "level_right": 10,
+   "level_wrong": [],
+   "all_required": 14,
+   "all_recognised": 11,
+   "all_missed": [
+    "git",
+    "rabbitmq",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_02",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 7,
+   "catalog_missed": [
+    "mysql"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "mysql"
+   ],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 7,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 8,
+   "all_missed": [
+    "flyway",
+    "liquibase",
+    "maven"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_03",
+   "error": null,
+   "catalog_required": 9,
+   "catalog_found": 9,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 9,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 9,
+   "all_missed": [
+    "paypal",
+    "stripe",
+    "vnpay"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_04",
+   "error": null,
+   "catalog_required": 6,
+   "catalog_found": 6,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 7,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 11,
+   "all_missed": [
+    "resilience4j"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_05",
+   "error": null,
+   "catalog_required": 6,
+   "catalog_found": 6,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 6,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 7,
+   "all_missed": [
+    "aws s",
+    "cloudinary",
+    "minio",
+    "spring mail",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_06",
+   "error": null,
+   "catalog_required": 6,
+   "catalog_found": 6,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 6,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 9,
+   "all_recognised": 6,
+   "all_missed": [
+    "mapstruct",
+    "modelmapper",
+    "spring mail"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_07",
+   "error": null,
+   "catalog_required": 10,
+   "catalog_found": 8,
+   "catalog_missed": [
+    "mysql",
+    "postgresql"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "mysql",
+    "postgresql"
+   ],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 13,
+   "all_recognised": 11,
+   "all_missed": [
+    "mongodb",
+    "postman"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_08",
+   "error": null,
+   "catalog_required": 7,
+   "catalog_found": 6,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 6,
+   "accepted_not_in_jd_key": [],
+   "level_right": 6,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 8,
+   "all_missed": [
+    "bean validation",
+    "mapstruct",
+    "spring mvc",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_09",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 8,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 8,
+   "all_missed": [
+    "lombok",
+    "maven",
+    "postman",
+    "swagger/openapi"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_10",
+   "error": null,
+   "catalog_required": 10,
+   "catalog_found": 9,
+   "catalog_missed": [
+    "sql"
+   ],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 9,
+   "level_wrong": [],
+   "all_required": 10,
+   "all_recognised": 9,
+   "all_missed": [
+    "sql"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_11",
+   "error": null,
+   "catalog_required": 10,
+   "catalog_found": 9,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 10,
+   "accepted_not_in_jd_key": [
+    "react"
+   ],
+   "level_right": 9,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 10,
+   "all_missed": [
+    "git",
+    "spring mvc"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_12",
+   "error": null,
+   "catalog_required": 7,
+   "catalog_found": 7,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 7,
+   "accepted_not_in_jd_key": [],
+   "level_right": 7,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 9,
+   "all_missed": [
+    "github actions",
+    "testcontainers"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_13",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 8,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 10,
+   "all_missed": [
+    "maven",
+    "websocket"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_14",
+   "error": null,
+   "catalog_required": 8,
+   "catalog_found": 8,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 8,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 9,
+   "all_recognised": 8,
+   "all_missed": [
+    "spring mail"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "java_15",
+   "error": null,
+   "catalog_required": 9,
+   "catalog_found": 8,
+   "catalog_missed": [
+    "spring mvc"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "spring mvc"
+   ],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 8,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 12,
+   "all_missed": []
+  },
+  {
+   "run": 2,
+   "jd": "react_01",
+   "error": null,
+   "catalog_required": 4,
+   "catalog_found": 4,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 4,
+   "accepted_not_in_jd_key": [],
+   "level_right": 4,
+   "level_wrong": [],
+   "all_required": 12,
+   "all_recognised": 6,
+   "all_missed": [
+    "css",
+    "eslint",
+    "git",
+    "prettier",
+    "tailwind css",
+    "vite"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_02",
+   "error": null,
+   "catalog_required": 4,
+   "catalog_found": 4,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 5,
+   "accepted_not_in_jd_key": [],
+   "level_right": 4,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 4,
+   "all_missed": [
+    "axios",
+    "css",
+    "css modules",
+    "fetch api",
+    "react router",
+    "styled components",
+    "tailwind css"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_03",
+   "error": null,
+   "catalog_required": 11,
+   "catalog_found": 9,
+   "catalog_missed": [
+    "javascript",
+    "postgresql"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "postgresql"
+   ],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 9,
+   "level_wrong": [],
+   "all_required": 15,
+   "all_recognised": 11,
+   "all_missed": [
+    "express",
+    "javascript",
+    "redux toolkit",
+    "zustand"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_04",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 2,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 14,
+   "all_recognised": 11,
+   "all_missed": [
+    "npm",
+    "pnpm",
+    "yarn"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_05",
+   "error": null,
+   "catalog_required": 4,
+   "catalog_found": 2,
+   "catalog_missed": [
+    "docker",
+    "rest api"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "docker",
+    "rest api"
+   ],
+   "accepted": 2,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 11,
+   "all_recognised": 7,
+   "all_missed": [
+    "nextauth",
+    "oauth",
+    "tailwind css",
+    "zod"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_06",
+   "error": null,
+   "catalog_required": 3,
+   "catalog_found": 3,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 3,
+   "accepted_not_in_jd_key": [],
+   "level_right": 3,
+   "level_wrong": [],
+   "all_required": 13,
+   "all_recognised": 9,
+   "all_missed": [
+    "css",
+    "graphql",
+    "react-beautiful-dnd",
+    "tailwind css"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_07",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 4,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 9,
+   "all_recognised": 9,
+   "all_missed": []
+  },
+  {
+   "run": 2,
+   "jd": "react_08",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 3,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 13,
+   "all_recognised": 5,
+   "all_missed": [
+    "axios",
+    "jest",
+    "react hook form",
+    "react testing library",
+    "tailwind css",
+    "vitest",
+    "yup",
+    "zod"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_09",
+   "error": null,
+   "catalog_required": 2,
+   "catalog_found": 2,
+   "catalog_missed": [],
+   "catalog_missed_but_listed_for_review": [],
+   "accepted": 2,
+   "accepted_not_in_jd_key": [],
+   "level_right": 2,
+   "level_wrong": [],
+   "all_required": 7,
+   "all_recognised": 6,
+   "all_missed": [
+    "axios"
+   ]
+  },
+  {
+   "run": 2,
+   "jd": "react_10",
+   "error": null,
+   "catalog_required": 9,
+   "catalog_found": 7,
+   "catalog_missed": [
+    "nestjs",
+    "node.js"
+   ],
+   "catalog_missed_but_listed_for_review": [
+    "nestjs",
+    "node.js"
+   ],
+   "accepted": 9,
+   "accepted_not_in_jd_key": [],
+   "level_right": 7,
+   "level_wrong": [],
+   "all_required": 17,
+   "all_recognised": 12,
+   "all_missed": [
+    "git",
+    "mongoose",
+    "oauth",
+    "shadcn ui",
+    "tailwind css"
+   ]
+  }
+ ]
+}

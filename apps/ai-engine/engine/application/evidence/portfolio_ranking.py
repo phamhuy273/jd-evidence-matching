@@ -3,6 +3,10 @@
 from engine.application.evidence.scoring import requirement_groups
 
 
+# FR4: a portfolio with evidence for none of the mandatory requirements keeps half its score.
+MISSING_MANDATORY_FACTOR = 0.5
+
+
 def technology_coverage(skills):
     mandatory = requirement_groups(skills, "MANDATORY")
     preferred = requirement_groups(skills, "PREFERRED")
@@ -15,7 +19,10 @@ def technology_coverage(skills):
         percentage = 100 * (mandatory_covered + preferred_covered) / (len(mandatory) + len(preferred))
     else:
         percentage = 0.0
-    return dict(coverage_score=round(percentage, 2),
+    mandatory_missing = bool(mandatory) and mandatory_covered == 0
+    factor = MISSING_MANDATORY_FACTOR if mandatory_missing else 1
+    return dict(coverage_score=round(percentage, 2), ranking_score=round(percentage * factor, 2),
+                mandatory_missing=mandatory_missing,
                 mandatory_covered=mandatory_covered, mandatory_total=len(mandatory),
                 preferred_covered=preferred_covered, preferred_total=len(preferred))
 
@@ -33,12 +40,12 @@ def rank_portfolios(results):
     def display_order(item):
         return item["candidate_name"].casefold(), item["candidate_id"]
 
-    comparable.sort(key=lambda item: (-item["coverage_score"], *display_order(item)))
+    comparable.sort(key=lambda item: (-item["ranking_score"], *display_order(item)))
     incomplete.sort(key=display_order)
     previous = None
     for position, result in enumerate(comparable, 1):
-        if result["coverage_score"] != previous:
+        if result["ranking_score"] != previous:
             rank = position
-            previous = result["coverage_score"]
+            previous = result["ranking_score"]
         result["rank"] = rank
     return comparable + incomplete

@@ -2,6 +2,9 @@ import { groupRequirements } from "../jobs/requirements.js";
 
 export const hitsFor = (skill) => skill.evidence ?? (skill.evidence_code_chunk ? [skill.evidence_code_chunk] : []);
 
+// Coverage after the 50% cut for portfolios that miss every mandatory skill.
+export const rankingScore = (candidate) => candidate.ranking_score ?? candidate.coverage_score;
+
 const requestsAction = (skill) => Boolean(skill.query_intent && skill.query_intent !== "technology");
 
 export function evidenceCoverage({ skills_assessment: skills = [] }) {

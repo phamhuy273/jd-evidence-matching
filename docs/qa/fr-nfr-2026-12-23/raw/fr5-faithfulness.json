@@ -1,0 +1,1445 @@
+{
+ "measured_at": "2026-12-23T05:26:34Z",
+ "judge": "gemini-3.5-flash-lite",
+ "explanations": 51,
+ "errors": 0,
+ "mean_faithfulness": 0.9477124183006534,
+ "statements": 171,
+ "unsupported": 7,
+ "rows": [
+  {
+   "job": "java",
+   "candidate": "JAVA_01",
+   "skill": "Docker",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc sử dụng Docker Compose để định nghĩa và quản lý nhiều dịch vụ bao gồm cấu hình build từ Dockerfile, thiết lập cổng, biến môi trường, volume và mạng nội bộ.",
+     "supported": true,
+     "reason": "Đoạn mã docker-compose định nghĩa các dịch vụ với các thuộc tính build, ports, environment, volumes và networks."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã thể hiện việc đóng gói ứng dụng Java vào Docker image thông qua Dockerfile bằng cách sử dụng các lệnh FROM, COPY, ARG và ENTRYPOINT.",
+     "supported": true,
+     "reason": "Dockerfile chứa đầy đủ các lệnh FROM, ARG, COPY và ENTRYPOINT đúng như phát biểu."
+    },
+    {
+     "claim": 3,
+     "statement": "Đoạn mã thể hiện việc tùy chỉnh Docker image cho Grafana bằng cách sử dụng Dockerfile để thêm các tệp cấu hình và dashboard vào image.",
+     "supported": true,
+     "reason": "Dockerfile sử dụng lệnh FROM grafana/grafana và các lệnh ADD để đưa các tệp cấu hình và dashboard vào image."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_01",
+   "skill": "Java",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để thao tác với danh sách (List).",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng List và ArrayList để lưu trữ và xử lý danh sách các đối tượng CreateOrderResponse."
+    },
+    {
+     "claim": 1,
+     "statement": "Sử dụng khối try-catch để xử lý ngoại lệ trong Java.",
+     "supported": true,
+     "reason": "Mã nguồn chứa các khối try-catch để bắt ngoại lệ khi gọi dịch vụ thanh toán."
+    },
+    {
+     "claim": 1,
+     "statement": "Sử dụng thư viện Lombok (@Builder) để xây dựng đối tượng.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng pattern .builder().build() để khởi tạo các đối tượng CreateOrderResponse và OAuthClient."
+    },
+    {
+     "claim": 2,
+     "statement": "Định nghĩa các phương thức trong lớp dịch vụ để xử lý dữ liệu.",
+     "supported": true,
+     "reason": "Mã nguồn cung cấp các phương thức như getCreateOrderResponses, createOAuthClient và getOrderById để xử lý nghiệp vụ."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_01",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PostMapping để định nghĩa endpoint",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện các annotation @PostMapping(\"/role\"), @PostMapping(\"/user\"), v.v."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @RequestBody để nhận dữ liệu đầu vào",
+     "supported": true,
+     "reason": "Mã nguồn có sử dụng @RequestBody kết hợp với các đối tượng request."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng ResponseEntity để trả về kết quả phản hồi HTTP",
+     "supported": true,
+     "reason": "Các phương thức trong mã nguồn đều có kiểu trả về là ResponseEntity."
+    },
+    {
+     "claim": 2,
+     "statement": "Sử dụng ServletUriComponentsBuilder để tạo URI cho tài nguyên mới được tạo",
+     "supported": true,
+     "reason": "Mã nguồn trực tiếp gọi ServletUriComponentsBuilder để xây dựng URI location."
+    },
+    {
+     "claim": 2,
+     "statement": "Tuân thủ tiêu chuẩn RESTful trong việc trả về mã trạng thái 201 Created cùng với header Location",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng ResponseEntity.created(location) trả về mã 201 kèm theo header Location chứa URI."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_01",
+   "skill": "Spring Boot",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @PostMapping để định nghĩa các endpoint xử lý yêu cầu HTTP POST.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện các annotation @PostMapping(\"/role\"), @PostMapping(\"/signup\"), @PostMapping(\"/user\"), @PostMapping(\"/client\"), và @PostMapping(\"/paymentMethod\")."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @RequestBody để liên kết dữ liệu yêu cầu HTTP với đối tượng yêu cầu.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng @RequestBody kết hợp với các đối tượng như CreateRoleRequest, SignUpRequest, CreateUserRequest, CreateOAuthClientRequest, và CreatePaymentMethodRequest."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng ResponseEntity để trả về phản hồi HTTP.",
+     "supported": true,
+     "reason": "Mã nguồn trả về các đối tượng kiểu ResponseEntity<?> và ResponseEntity<CreateOAuthClientResponse> với HttpStatus.CREATED hoặc location URI."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_01",
+   "skill": "Spring Security",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc cấu hình Spring Security thông qua lớp GlobalSecurityConfig kế thừa WebSecurityConfigurerAdapter",
+     "supported": true,
+     "reason": "Mã nguồn khai báo lớp GlobalSecurityConfig extends WebSecurityConfigurerAdapter với các annotation @Configuration, @EnableWebSecurity và @EnableGlobalMethodSecurity."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thiết lập chính sách session là STATELESS",
+     "supported": true,
+     "reason": "Mã nguồn gọi phương thức sessionCreationPolicy(SessionCreationPolicy.STATELESS)."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã vô hiệu hóa CSRF",
+     "supported": true,
+     "reason": "Mã nguồn gọi phương thức .csrf().disable()."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã nguồn chưa thể hiện việc triển khai cụ thể cơ chế xác thực/ phân quyền bằng JWT",
+     "supported": true,
+     "reason": "Trong đoạn mã được cung cấp hoàn toàn không chứa bất kỳ cấu hình hay logic xử lý nào liên quan đến JWT."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_02",
+   "skill": "Docker",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng Docker Compose để định nghĩa và quản lý cấu hình cho nhiều dịch vụ trong hệ thống thương mại điện tử.",
+     "supported": true,
+     "reason": "Đoạn mã được trích dẫn chứa file cấu hình Docker Compose (docker-compose.yml) định nghĩa nhiều dịch vụ microservices, database, message broker và proxy."
+    },
+    {
+     "claim": 2,
+     "statement": "Sử dụng Dockerfile để đóng gói ứng dụng Java (Spring Boot) bằng cách copy file JAR và thiết lập entrypoint.",
+     "supported": true,
+     "reason": "Đoạn mã Dockerfile sử dụng base image Java (eclipse-temurin:21-jre-alpine), copy file JAR vào container và thiết lập ENTRYPOINT để chạy ứng dụng."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_02",
+   "skill": "Java",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng Java để triển khai các khía cạnh (Aspects) trong lập trình hướng khía cạnh (AOP) thông qua các annotation và ProceedingJoinPoint.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng Java với các annotation @Around và đối tượng ProceedingJoinPoint để triển khai các phương thức xử lý AOP."
+    },
+    {
+     "claim": 2,
+     "statement": "Sử dụng Java để xử lý logic nghiệp vụ, bao gồm việc truy vấn dữ liệu, xử lý ngoại lệ và chuyển đổi đối tượng.",
+     "supported": true,
+     "reason": "Đoạn mã Java thực hiện truy vấn bằng promotionRepository.findById, ném ngoại lệ NotFoundException và gọi hàm chuyển đổi toPromotionDetail."
+    },
+    {
+     "claim": 3,
+     "statement": "Sử dụng Java để thao tác với các thành phần HTTP như header và URI.",
+     "supported": true,
+     "reason": "Đoạn mã Java khởi tạo HttpHeaders, thêm header Content-Type và thiết lập URI bằng đối tượng URI và HttpServletRequest."
+    },
+    {
+     "claim": 4,
+     "statement": "Sử dụng Java để xử lý xác thực bảo mật thông qua việc kiểm tra các đối tượng Authentication và JWT.",
+     "supported": true,
+     "reason": "Đoạn mã Java kiểm tra các loại đối tượng Authentication như AnonymousAuthenticationToken, JwtAuthenticationToken và Jwt để lấy ra token JWT hiện tại."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_02",
+   "skill": "Redis",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã cấu hình dịch vụ Redis phiên bản 7.4-alpine thông qua Docker Compose.",
+     "supported": true,
+     "reason": "Mã chứa dòng image: redis:7.4-alpine trực tiếp thể hiện việc sử dụng hình ảnh Redis phiên bản 7.4-alpine."
+    },
+    {
+     "claim": 1,
+     "statement": "Việc cấu hình này cho thấy việc triển khai hạ tầng bộ nhớ đệm trong môi trường ứng dụng.",
+     "supported": false,
+     "reason": "Mã chỉ cung cấp tên hình ảnh Docker, việc suy diễn đây là triển khai hạ tầng bộ nhớ đệm trong môi trường ứng dụng là suy luận thêm."
+    }
+   ],
+   "faithfulness": 0.5
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_02",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @GetMapping để xử lý yêu cầu HTTP và trả về ResponseEntity.",
+     "supported": true,
+     "reason": "Đoạn mã có chứa các phương thức sử dụng @GetMapping và trả về ResponseEntity<Void>."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @PostMapping để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã chứa các phương thức được đánh dấu bằng annotation @PostMapping."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @RequestBody để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã chứa tham số phương thức được chú thích bằng @RequestBody."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @RequestParam để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã chứa các tham số phương thức được chú thích bằng @RequestParam."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @ModelAttribute để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã có phương thức create sử dụng @ModelAttribute @Valid MediaPostVm mediaPostVm."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_02",
+   "skill": "Spring Boot",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @GetMapping và @RequestParam.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện các annotation @GetMapping và @RequestParam."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PostMapping và @RequestBody.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện các annotation @PostMapping và @RequestBody."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @ModelAttribute.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện annotation @ModelAttribute."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã trả về kết quả dưới dạng ResponseEntity.",
+     "supported": true,
+     "reason": "Các phương thức trong mã nguồn đều có kiểu trả về là ResponseEntity."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_02",
+   "skill": "Spring Security",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thiết lập chính sách session là stateless.",
+     "supported": true,
+     "reason": "Đoạn mã có gọi sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã vô hiệu hóa CSRF.",
+     "supported": true,
+     "reason": "Đoạn mã có gọi .csrf(AbstractHttpConfigurer::disable)."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã cấu hình Spring Security xác thực dựa trên JWT thông qua OAuth2 Resource Server.",
+     "supported": true,
+     "reason": "Đoạn mã có gọi .oauth2ResourceServer(oauth2 -> oauth2.jwt(...))."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã sử dụng annotation @PreAuthorize để phân quyền truy cập.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng @PreAuthorize(\"isAuthenticated() and hasAuthority('USER')\") trên phương thức changePassword."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_03",
+   "skill": "Java",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để xử lý đối tượng Optional.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng trực tiếp Optional<Order> và Optional<Product> cùng với phương thức obj.get()."
+    },
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để quản lý ngoại lệ (exception handling).",
+     "supported": true,
+     "reason": "Đoạn mã có sử dụng các khối try-catch để bắt ngoại lệ như ClassCastException, NoSuchElementException và ném ra các ngoại lệ tùy chỉnh."
+    },
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để thao tác với các thành phần trong kiến trúc ứng dụng (như repository, service, filter).",
+     "supported": true,
+     "reason": "Đoạn mã triển khai các phương thức gọi repository (orderRepo, productRepo), filter (doFilterInternal) và xác thực."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_03",
+   "skill": "JWT",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc cài đặt chức năng tạo JWT bằng cách sử dụng thư viện Jwts với thuật toán HS512.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng Jwts.builder() để tạo token và phương thức signWith với thuật toán SignatureAlgorithm.HS512."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã thể hiện việc cài đặt chức năng giải mã và xác thực JWT thông qua việc phân tích Claims từ token.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng Jwts.parser() với khóa ký và phương thức parseClaimsJws(token) để lấy phần thân chứa Claims."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_03",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @PostMapping để định nghĩa endpoint.",
+     "supported": true,
+     "reason": "Các hàm sendNewPassowrd, maskProductAsWished, insert đều được gắn annotation @PostMapping."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @GetMapping để định nghĩa endpoint.",
+     "supported": true,
+     "reason": "Hàm find được gắn annotation @GetMapping."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã xử lý dữ liệu đầu vào qua @RequestBody.",
+     "supported": true,
+     "reason": "Các tham số trong hàm sendNewPassowrd và insert sử dụng annotation @RequestBody."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã xử lý dữ liệu đầu vào qua @PathVariable.",
+     "supported": true,
+     "reason": "Tham số trong hàm maskProductAsWished sử dụng annotation @PathVariable."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã trả về phản hồi chuẩn ResponseEntity.",
+     "supported": true,
+     "reason": "Các phương thức trong đoạn mã đều trả về kiểu dữ liệu ResponseEntity."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_03",
+   "skill": "Spring Boot",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PostMapping để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã chứa các annotation @PostMapping trên các phương thức maskProductAsWished, insert, sendNewPassowrd."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @GetMapping để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã chứa annotation @GetMapping trên phương thức find."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PathVariable để xử lý tham số.",
+     "supported": true,
+     "reason": "Đoạn mã chứa annotation @PathVariable trên tham số productId của phương thức maskProductAsWished."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @RequestBody để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã chứa annotation @RequestBody trên các tham số trong phương thức insert và sendNewPassowrd."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã trả về đối tượng ResponseEntity.",
+     "supported": true,
+     "reason": "Các phương thức trong đoạn mã đều khai báo kiểu trả về là ResponseEntity."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_03",
+   "skill": "Spring Security",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc cấu hình Spring Security thông qua lớp SecurityConfig kế thừa WebSecurityConfigurerAdapter.",
+     "supported": true,
+     "reason": "Lớp SecurityConfig được khai báo kế thừa WebSecurityConfigurerAdapter với các annotation @Configuration và @EnableWebSecurity."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã bao gồm thiết lập xác thực, phân quyền, vô hiệu hóa CSRF.",
+     "supported": true,
+     "reason": "Phương thức configure cấu hình http.cors().and().csrf().disable() và http.authorizeRequests().antMatchers(PUBLIC_MATCHER).permitAll().anyRequest().authenticated()."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã tích hợp các bộ lọc JWT tùy chỉnh.",
+     "supported": true,
+     "reason": "Phương thức configure thêm các bộ lọc JWT thông qua http.addFilter(new JWTAuthenticationFilter(...)) và http.addFilter(new JWTAuthorizationFilter(...))."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_04",
+   "skill": "Java",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để xây dựng các thành phần backend như controller, service và filter.",
+     "supported": true,
+     "reason": "Đoạn mã cung cấp các thành phần được viết bằng Java gồm RestController, Service và OncePerRequestFilter chứng minh cho việc xây dựng controller, service và filter."
+    },
+    {
+     "claim": 1,
+     "statement": "Thể hiện khả năng áp dụng lập trình hướng đối tượng thông qua việc quản lý đối tượng người dùng, vai trò và xử lý logic nghiệp vụ.",
+     "supported": true,
+     "reason": "Các đoạn mã service và filter thực hiện việc quản lý đối tượng User, Role và xử lý logic nghiệp vụ như đăng ký, đăng nhập và xác thực."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_04",
+   "skill": "JWT",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc tạo JWT với thông tin username.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng .subject(username) để đưa username vào token."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc tạo JWT với thông tin vai trò (roles).",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng .claim(SecurityConstants.ROLE_CLAIMS, String.join(\",\", roles)) để đưa roles vào token."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc tạo JWT với thời gian hết hạn.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng .expiration(expirationDate) để đặt thời gian hết hạn."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc tạo JWT với chữ ký số.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng .signWith(SECRET_KEY) để ký số cho token."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã thể hiện việc xác thực và giải mã JWT để lấy các thông tin (claims) từ token.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng Jwts.parser().verifyWith(SECRET_KEY)...parseSignedClaims(token).getPayload() để xác thực và lấy claims."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_04",
+   "skill": "Redis",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc lưu trữ token vào Redis khi đăng nhập.",
+     "supported": true,
+     "reason": "Hàm createToken thực hiện lưu token vào Redis bằng stringRedisTemplate.opsForValue().set."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc kiểm tra tính hợp lệ của token trong bộ lọc bảo mật dựa trên Redis.",
+     "supported": true,
+     "reason": "Hàm doFilterInternal kiểm tra token có tồn tại trong Redis hay không bằng stringRedisTemplate.opsForValue().get."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc xóa token khỏi Redis khi người dùng đăng xuất.",
+     "supported": true,
+     "reason": "Hàm removeToken thực hiện xóa token khỏi Redis bằng stringRedisTemplate.delete."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_04",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng các annotation như @GetMapping, @PostMapping, @PutMapping để định nghĩa các endpoint và xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Các annotation @PutMapping, @PostMapping, và @GetMapping xuất hiện trực tiếp trong đoạn mã nguồn được cung cấp."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_04",
+   "skill": "Spring Boot",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PostMapping, @PutMapping, @GetMapping để định nghĩa các endpoint và xử lý yêu cầu từ client.",
+     "supported": true,
+     "reason": "Các phương thức trong đoạn mã được đánh dấu bằng các annotation @PostMapping, @PutMapping và @GetMapping để ánh xạ và xử lý các yêu cầu HTTP từ client."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_04",
+   "skill": "Spring Security",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thiết lập SecurityFilterChain cấu hình Spring Security.",
+     "supported": true,
+     "reason": "Mã nguồn chứa phương thức securityFilterChain trả về SecurityFilterChain được cấu hình bằng HttpSecurity."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã vô hiệu hóa CSRF.",
+     "supported": true,
+     "reason": "Mã nguồn gọi .csrf(AbstractHttpConfigurer::disable)."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng chính sách session STATELESS.",
+     "supported": true,
+     "reason": "Mã nguồn cấu hình .sessionManagement thông qua SessionCreationPolicy.STATELESS."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã tích hợp JwtAuthorizationFilter tùy chỉnh.",
+     "supported": true,
+     "reason": "Mã nguồn gọi .addFilterBefore với JwtAuthorizationFilter."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã sử dụng chú thích @PreAuthorize để thực hiện phân quyền dựa trên vai trò ROLE_ADMIN tại tầng controller.",
+     "supported": true,
+     "reason": "Mã nguồn hiển thị chú thích @PreAuthorize(\"hasAnyRole('ROLE_ADMIN')\") trên phương thức update của controller."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_05",
+   "skill": "Docker",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã cấu hình Docker Compose thiết lập cơ sở dữ liệu MySQL.",
+     "supported": true,
+     "reason": "Đoạn mã có dịch vụ db sử dụng image mysql."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã cấu hình Docker Compose thiết lập mạng nội bộ.",
+     "supported": true,
+     "reason": "Đoạn mã có khai báo networks blogapi-network với driver bridge."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã cấu hình Docker Compose thiết lập biến môi trường.",
+     "supported": true,
+     "reason": "Đoạn mã có phần environment với các biến MYSQL_DATABASE, MYSQL_PASSWORD và MYSQL_ROOT_PASSWORD."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã cấu hình Docker Compose kiểm tra trạng thái dịch vụ.",
+     "supported": true,
+     "reason": "Đoạn mã có sử dụng healthcheck với lệnh test cụ thể."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã viết Dockerfile đóng gói ứng dụng Java sử dụng image cơ sở.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng lệnh FROM adoptopenjdk/openjdk11:alpine-jre."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã viết Dockerfile sao chép file JAR.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng lệnh COPY ${JAR_FILE} app.jar."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã viết Dockerfile thiết lập lệnh khởi chạy ứng dụng.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng lệnh ENTRYPOINT [\"java\",\"-jar\",\"/app.jar\"]."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_05",
+   "skill": "Java",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để xây dựng các API endpoint",
+     "supported": true,
+     "reason": "Mã nguồn chứa các annotation như @PostMapping(\"/signin\") và @PostMapping(\"/signup\") thể hiện việc xây dựng API endpoint bằng Java."
+    },
+    {
+     "claim": 1,
+     "statement": "Xử lý xác thực người dùng thông qua JWT",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng jwtTokenProvider.generateToken và tokenProvider.validateToken để xử lý JWT."
+    },
+    {
+     "claim": 1,
+     "statement": "Quản lý luồng bảo mật",
+     "supported": true,
+     "reason": "Mã nguồn thao tác với SecurityContextHolder để thiết lập xác thực và sử dụng doFilterInternal cho bộ lọc bảo mật."
+    },
+    {
+     "claim": 1,
+     "statement": "Thao tác với các đối tượng dữ liệu",
+     "supported": true,
+     "reason": "Mã nguồn thực hiện các thao tác lưu trữ, kiểm tra tồn tại qua userRepository và xử lý các đối tượng User, Comment, List."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_05",
+   "skill": "JWT",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc tạo token (generateToken).",
+     "supported": true,
+     "reason": "Đoạn mã có phương thức public String generateToken(Authentication authentication) thực hiện việc tạo token."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc xác thực token (validateToken).",
+     "supported": true,
+     "reason": "Đoạn mã có phương thức public boolean validateToken(String authToken) thực hiện việc xác thực token."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc trích xuất thông tin người dùng từ token (getUserIdFromJWT).",
+     "supported": true,
+     "reason": "Đoạn mã có phương thức public Long getUserIdFromJWT(String token) thực hiện việc trích xuất ID người dùng từ token."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_05",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PostMapping để định nghĩa endpoint.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện các annotation @PostMapping(\"/signup\") và @PostMapping(\"/signin\")."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @GetMapping để định nghĩa endpoint.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện các annotation @GetMapping(\"/{username}/profile\") và @GetMapping(\"/{id}\")."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PutMapping để định nghĩa endpoint.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện annotation @PutMapping(\"/setOrUpdateInfo\")."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @RequestBody để nhận dữ liệu đầu vào.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện annotation @RequestBody trên các tham số như @RequestBody SignUpRequest signUpRequest, @RequestBody LoginRequest loginRequest và @RequestBody InfoRequest infoRequest."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PathVariable để trích xuất tham số từ URL.",
+     "supported": true,
+     "reason": "Mã nguồn xuất hiện annotation @PathVariable(value = \"username\") và @PathVariable(name = \"id\")."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng ResponseEntity để cấu hình phản hồi HTTP.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng ResponseEntity<ApiResponse>, ResponseEntity<UserProfile>, ResponseEntity<JwtAuthenticationResponse> và ResponseEntity<Tag> cho kiểu trả về của các phương thức."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_05",
+   "skill": "Spring Boot",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng các annotation như @PostMapping, @GetMapping, @RequestBody, @PathVariable và ResponseEntity để xử lý yêu cầu và phản hồi HTTP.",
+     "supported": true,
+     "reason": "Các annotation @PostMapping, @GetMapping, @RequestBody, @PathVariable và kiểu ResponseEntity xuất hiện trực tiếp trong các phương thức của mã được trích dẫn."
+    },
+    {
+     "claim": 2,
+     "statement": "Đoạn mã sử dụng @ExceptionHandler để xử lý ngoại lệ tập trung trong ứng dụng Spring Boot.",
+     "supported": true,
+     "reason": "Đoạn mã trích dẫn chứa annotation @ExceptionHandler trên phương thức resolveException để xử lý ngoại lệ HttpMessageNotReadableException."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_05",
+   "skill": "Spring Security",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc cấu hình Spring Security thông qua WebSecurityConfigurerAdapter.",
+     "supported": true,
+     "reason": "Mã nguồn chứa lớp kế thừa WebSecurityConfigurerAdapter với các annotation @Configuration và @EnableWebSecurity."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã bao gồm thiết lập chính sách session là STATELESS và vô hiệu hóa CSRF.",
+     "supported": true,
+     "reason": "Mã nguồn gọi trực tiếp các phương thức csrf().disable() và sessionCreationPolicy(SessionCreationPolicy.STATELESS)."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã cấu hình các endpoint cho phép truy cập công khai và yêu cầu xác thực cho các request còn lại.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng antMatchers().permitAll() cho các đường dẫn cụ thể và anyRequest().authenticated() cho các request còn lại."
+    },
+    {
+     "claim": 2,
+     "statement": "Mã nguồn cho thấy việc tích hợp bộ lọc tùy chỉnh jwtAuthenticationFilter vào chuỗi bảo mật để xử lý xác thực.",
+     "supported": true,
+     "reason": "Mã nguồn có lệnh http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)."
+    },
+    {
+     "claim": 2,
+     "statement": "Logic chi tiết bên trong bộ lọc JWT này chưa được cung cấp để xác nhận việc triển khai cụ thể.",
+     "supported": true,
+     "reason": "Đoạn mã được cung cấp chỉ thể hiện việc đăng ký filter chứ không chứa nội dung định nghĩa lớp của jwtAuthenticationFilter."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_06",
+   "skill": "Java",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để triển khai đăng ký tài khoản",
+     "supported": true,
+     "reason": "Đoạn mã có phương thức signup triển khai logic đăng ký tài khoản."
+    },
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để xác thực người dùng",
+     "supported": true,
+     "reason": "Đoạn mã có phương thức login và loadUserByUsername thực hiện xác thực người dùng."
+    },
+    {
+     "claim": 1,
+     "statement": "Sử dụng ngôn ngữ Java để truy xuất dữ liệu từ cơ sở dữ liệu thông qua các lớp Service",
+     "supported": true,
+     "reason": "Đoạn mã có các phương thức truy xuất dữ liệu như getPost và getSubreddit thông qua các repository."
+    },
+    {
+     "claim": 2,
+     "statement": "Áp dụng các nguyên tắc lập trình hướng đối tượng (OOP) thông qua việc sử dụng các đối tượng User, Post, Subreddit",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng các đối tượng User, Post và Subreddit."
+    },
+    {
+     "claim": 2,
+     "statement": "Sử dụng các lớp DTO và các phương thức xử lý dữ liệu",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng các lớp DTO như PostResponse và SubredditDto cùng các phương thức xử lý."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_06",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @PostMapping để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Mã nguồn trực tiếp chứa các annotation @PostMapping."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @GetMapping để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Mã nguồn trực tiếp chứa annotation @GetMapping(\"accountVerification/{token}\")."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @RequestBody để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Mã nguồn trực tiếp chứa annotation @RequestBody trong các phương thức tạo bài viết, bình luận, đăng ký và đăng nhập."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng @PathVariable để xử lý yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Mã nguồn trực tiếp chứa annotation @PathVariable trong phương thức verifyAccount."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã trả về ResponseEntity.",
+     "supported": true,
+     "reason": "Mã nguồn trả về các đối tượng kiểu ResponseEntity trong hầu hết các phương thức."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_06",
+   "skill": "Spring Boot",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PostMapping để định nghĩa các API xử lý yêu cầu POST.",
+     "supported": true,
+     "reason": "Đoạn mã xuất hiện nhiều annotation @PostMapping trong các phương thức của controller."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @GetMapping để định nghĩa API xử lý yêu cầu GET.",
+     "supported": true,
+     "reason": "Đoạn mã có sử dụng @GetMapping(\"accountVerification/{token}\")."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @RequestBody để nhận dữ liệu từ yêu cầu HTTP.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng @RequestBody cho các tham số như PostRequest, RegisterRequest, CommentsDto, và LoginRequest."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng annotation @PathVariable để lấy giá trị từ đường dẫn URL.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng @PathVariable String token trong phương thức verifyAccount."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_06",
+   "skill": "Spring Security",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện việc cấu hình SecurityFilterChain để thiết lập xác thực dựa trên JWT thông qua oauth2ResourceServer và quản lý phiên làm việc ở trạng thái stateless.",
+     "supported": true,
+     "reason": "Mã nguồn có cấu hình .oauth2ResourceServer(OAuth2ResourceServerConfigurer::jwt) và .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã nguồn có sử dụng BCryptPasswordEncoder để mã hóa mật khẩu.",
+     "supported": true,
+     "reason": "Mã nguồn định nghĩa bean PasswordEncoder trả về new BCryptPasswordEncoder()."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã chưa thể hiện logic cụ thể về việc tạo hoặc xác thực token JWT.",
+     "supported": true,
+     "reason": "Trong đoạn mã cung cấp chỉ có phần cấu hình SecurityFilterChain và PasswordEncoder, hoàn toàn không chứa logic tạo hay xác thực token JWT."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_01",
+   "skill": "React",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng React Hook (useEffect) để quản lý hiệu ứng phụ trong component",
+     "supported": true,
+     "reason": "Đoạn mã có sử dụng useEffect trong component WelcomeToast để quản lý hiệu ứng phụ hiển thị thông báo."
+    },
+    {
+     "claim": 1,
+     "statement": "Định nghĩa cấu trúc dữ liệu cho Context API để quản lý trạng thái giỏ hàng",
+     "supported": true,
+     "reason": "Đoạn mã định nghĩa các kiểu dữ liệu như CartContextType và CartAction liên quan đến ngữ cảnh giỏ hàng."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_01",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng hàm fetch để thực hiện các yêu cầu HTTP POST tới một endpoint.",
+     "supported": true,
+     "reason": "Mã nguồn chứa lời gọi hàm fetch với method là POST tới biến endpoint."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thiết lập header Content-Type là application/json.",
+     "supported": true,
+     "reason": "Mã nguồn thiết lập Content-Type là application/json trong đối tượng headers của fetch."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã xử lý phản hồi JSON.",
+     "supported": true,
+     "reason": "Mã nguồn gọi await result.json() để xử lý phản hồi."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã này đang thực hiện truy vấn GraphQL qua POST thay vì các thao tác RESTful API tiêu chuẩn.",
+     "supported": true,
+     "reason": "Mã gửi query và variables trong body, thể hiện rõ đặc trưng của GraphQL."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã chưa xác nhận được khả năng tích hợp RESTful API theo yêu cầu.",
+     "supported": true,
+     "reason": "Do sử dụng GraphQL query qua POST, mã không phải là thao tác RESTful API tiêu chuẩn."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_01",
+   "skill": "TypeScript",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng Generics để định nghĩa các hàm có tính tổng quát và linh hoạt với kiểu dữ liệu.",
+     "supported": true,
+     "reason": "Đoạn mã định nghĩa hàm findError với generic type T extends object để kiểm tra lỗi linh hoạt."
+    },
+    {
+     "claim": 2,
+     "statement": "Sử dụng Type Guards (user-defined type predicates) để kiểm tra và xác định kiểu dữ liệu của đối tượng.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng type predicate object is Record<string, unknown> để định nghĩa một Type Guard."
+    },
+    {
+     "claim": 3,
+     "statement": "Sử dụng Interfaces và định nghĩa kiểu dữ liệu cho props của component và các đối tượng dữ liệu.",
+     "supported": true,
+     "reason": "Đoạn mã sử dụng inline type definitions cho props của Page component và FilterItem component."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_02",
+   "skill": "React",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng React Functional Component với TypeScript (React.FC) để xây dựng giao diện người dùng và định nghĩa các kiểu dữ liệu cho props.",
+     "supported": true,
+     "reason": "Đoạn mã khai báo component DetailsSection sử dụng kiểu React.FC<Props> và định nghĩa interface Props bao gồm state, onClose, children, ref."
+    },
+    {
+     "claim": 1,
+     "statement": "Chưa xác nhận khả năng quản lý trạng thái phức tạp hoặc tối ưu hóa hiệu năng ứng dụng.",
+     "supported": true,
+     "reason": "Đoạn mã chỉ hiển thị giao diện và không chứa các logic quản lý trạng thái phức tạp hay hook tối ưu hóa hiệu năng như useMemo hay useCallback."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_02",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng thư viện axios để thực hiện yêu cầu POST tới RESTful API của Sanity.io, bao gồm thiết lập header Authorization và Content-type.",
+     "supported": true,
+     "reason": "Mã nguồn chứa lời gọi axios.post tới endpoint mutate của Sanity.io kèm theo object headers định nghĩa Content-type là application/json và Authorization mang theo token."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã nguồn chưa xác nhận khả năng thiết kế hoặc xây dựng các RESTful API từ đầu.",
+     "supported": false,
+     "reason": "Đoạn mã chỉ là một API handler (NextApiRequest) xử lý phương thức post, nhưng không có thông tin trong mã trực tiếp chứng minh hay phủ nhận toàn bộ năng lực thiết kế API từ đầu của người viết."
+    }
+   ],
+   "faithfulness": 0.5
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_02",
+   "skill": "TypeScript",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng NextPage để định nghĩa kiểu dữ liệu cho thành phần React",
+     "supported": true,
+     "reason": "Mã nguồn hiển thị khai báo const productDetailsPage: NextPage<...> trực tiếp chứng minh việc sử dụng NextPage."
+    },
+    {
+     "claim": 1,
+     "statement": "Sử dụng React.FC để định nghĩa kiểu dữ liệu cho thành phần React",
+     "supported": true,
+     "reason": "Mã nguồn hiển thị khai báo const DateTimeDisplay: React.FC<Props> trực tiếp chứng minh việc sử dụng React.FC."
+    },
+    {
+     "claim": 1,
+     "statement": "Áp dụng interface IProduct để đảm bảo tính an toàn kiểu dữ liệu",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng IProduct trong generic của NextPage để định nghĩa kiểu cho product và products, trực tiếp chứng minh việc áp dụng interface này."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_03",
+   "skill": "HTML",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng cấu trúc HTML5 cơ bản bao gồm các thẻ meta thiết lập viewport, charset và Open Graph tags.",
+     "supported": true,
+     "reason": "Đoạn mã có khai báo <!DOCTYPE html>, thẻ meta charset=\"UTF-8\", meta name=\"viewport\" và các thẻ meta property bắt đầu bằng og:."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã không thể hiện việc xây dựng giao diện chi tiết vì nội dung hiển thị phụ thuộc vào tệp JavaScript được nhúng.",
+     "supported": true,
+     "reason": "Đoạn mã chỉ chứa khung HTML cơ bản với một thẻ div#root và tệp script trỏ đến /src/main.tsx, không chứa giao diện chi tiết."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_03",
+   "skill": "React",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã khởi tạo và render ứng dụng React bằng ReactDOM.createRoot.",
+     "supported": true,
+     "reason": "Mã sử dụng ReactDOM.createRoot(...).render(...) trực tiếp."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã tích hợp BrowserRouter để quản lý định tuyến trong ứng dụng.",
+     "supported": true,
+     "reason": "Mã bao bọc thành phần App bên trong thẻ BrowserRouter."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_03",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng hàm fetch để thực hiện yêu cầu HTTP GET tới một RESTful API endpoint nhằm lấy dữ liệu người dùng và cập nhật vào trạng thái của component.",
+     "supported": true,
+     "reason": "Mã sử dụng fetch trong useEffect để gọi API và gọi setInfo(data) để cập nhật dữ liệu vào state info."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã chưa thể hiện việc xử lý lỗi (error handling).",
+     "supported": true,
+     "reason": "Trong đoạn mã không có phương thức .catch() hoặc khối try-catch nào để xử lý lỗi khi gọi fetch."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã chưa thể hiện các phương thức HTTP khác như POST, PUT, DELETE.",
+     "supported": true,
+     "reason": "Đoạn mã chỉ gọi fetch mà không chỉ định phương thức nào khác, do đó không có sự xuất hiện của các phương thức POST, PUT, DELETE."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_03",
+   "skill": "TypeScript",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng cú pháp TypeScript với định nghĩa kiểu cho props (SearchBarProps).",
+     "supported": true,
+     "reason": "Mã nguồn thể hiện rõ ràng việc sử dụng SearchBarProps trong khai báo const SearchBar: FC<SearchBarProps>."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng cú pháp TypeScript với kiểu dữ liệu cho sự kiện (KeyboardEvent).",
+     "supported": true,
+     "reason": "Mã nguồn thể hiện rõ ràng tham số e có kiểu KeyboardEvent<HTMLInputElement> trong hàm handleKeyPress."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã chưa thể hiện rõ việc sử dụng các tính năng nâng cao như Interfaces hay Generics.",
+     "supported": true,
+     "reason": "Trong đoạn mã được cung cấp không xuất hiện từ khóa interface hay việc sử dụng định nghĩa generics nào."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_04",
+   "skill": "React",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng thư viện TanStack Table (useReactTable) để quản lý trạng thái bảng và hiển thị dữ liệu trong component React.",
+     "supported": true,
+     "reason": "Mã nguồn hiển thị việc sử dụng useReactTable để cấu hình dữ liệu, cột, sắp xếp, lọc và hiển thị trong component."
+    },
+    {
+     "claim": 1,
+     "statement": "Chưa xác nhận khả năng xây dựng kiến trúc SPA hoàn chỉnh.",
+     "supported": false,
+     "reason": "Mã chỉ là một đoạn component bảng dữ liệu, không đủ thông tin để chứng minh hoặc bác bỏ khả năng xây dựng SPA hoàn chỉnh."
+    },
+    {
+     "claim": 2,
+     "statement": "Sử dụng các thành phần giao diện (Input, DropdownMenu, Table) được xây dựng dựa trên React để tạo bảng dữ liệu có tính năng lọc và ẩn hiện cột.",
+     "supported": true,
+     "reason": "Mã nguồn sử dụng các component Input, DropdownMenu, Table và cấu hình các tính năng lọc, ẩn hiện cột thông qua useReactTable."
+    },
+    {
+     "claim": 2,
+     "statement": "Chưa xác nhận kinh nghiệm thực tế với toàn bộ vòng đời ứng dụng SPA.",
+     "supported": false,
+     "reason": "Đoạn mã chỉ tập trung vào hiển thị bảng dữ liệu, không đề cập đến toàn bộ vòng đời ứng dụng SPA."
+    }
+   ],
+   "faithfulness": 0.5
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_04",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng thư viện axios để thực hiện yêu cầu GET tới một RESTful API endpoint nhằm lấy dữ liệu người dùng.",
+     "supported": true,
+     "reason": "Đoạn mã gọi axios.get với endpoint API và truyền tham số user_id, sau đó trả về dữ liệu từ response."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã thể hiện khả năng thiết kế hoặc xây dựng REST API từ phía server.",
+     "supported": false,
+     "reason": "Đoạn mã chỉ thực hiện gọi API từ phía client hoặc hàm tiện ích (client-side/fetching code), không chứa mã nguồn xây dựng server hay thiết kế API."
+    }
+   ],
+   "faithfulness": 0.5
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_04",
+   "skill": "TypeScript",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng cú pháp React.forwardRef với Generic trong TypeScript để định nghĩa component SheetContent.",
+     "supported": true,
+     "reason": "Mã nguồn hiển thị rõ cú pháp React.forwardRef kết hợp với các Generic types là React.ElementRef<typeof SheetPrimitive.Content> và SheetContentProps."
+    },
+    {
+     "claim": 2,
+     "statement": "Mã nguồn sử dụng TypeScript để định nghĩa kiểu cho component thông qua SheetContentProps.",
+     "supported": true,
+     "reason": "Mã nguồn có sử dụng SheetContentProps làm kiểu dữ liệu trong cú pháp Generic của React.forwardRef."
+    },
+    {
+     "claim": 2,
+     "statement": "Mã nguồn chưa thấy rõ việc áp dụng các tính năng nâng cao như Interfaces hay Generics phức tạp trong các tệp tin được cung cấp.",
+     "supported": false,
+     "reason": "Đoạn mã thực tế đã sử dụng cú pháp Generic nâng cao với React.forwardRef và hai tham số kiểu, trái ngược với nhận định là chưa thấy rõ."
+    }
+   ],
+   "faithfulness": 0.6666666666666666
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_05",
+   "skill": "React",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã định nghĩa một functional component và sử dụng các hook như useField và useTheme.",
+     "supported": true,
+     "reason": "Mã nguồn thể hiện rõ component MultipleSelectAdmin và gọi các hook useField và useTheme."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã có render JSX.",
+     "supported": true,
+     "reason": "Mã nguồn trả về các thẻ JSX như div, h3, FormControl, Select, v.v."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã nguồn xác nhận khả năng phát triển toàn bộ ứng dụng SPA hoàn chỉnh.",
+     "supported": false,
+     "reason": "Đoạn mã chỉ là một component đơn lẻ, không đủ thông tin để chứng minh khả năng phát triển toàn bộ ứng dụng SPA."
+    }
+   ],
+   "faithfulness": 0.6666666666666666
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_05",
+   "skill": "REST API",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng thư viện axios để thực hiện yêu cầu PUT tới RESTful API tại endpoint '/api/product/${product._id}/review'.",
+     "supported": true,
+     "reason": "Đoạn mã có dòng 'await axios.put(`/api/product/${product._id}/review`,', chứng minh việc gọi PUT request tới đúng endpoint đó."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã nguồn bị ngắt quãng nên chưa xác nhận được toàn bộ logic xử lý phản hồi hoặc các phương thức HTTP khác.",
+     "supported": true,
+     "reason": "Đoạn mã kết thúc đột ngột ngay sau dấu ngoặc mở của phương thức put, chứng minh mã bị ngắt quãng và thiếu phần xử lý phản hồi."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_05",
+   "skill": "TypeScript",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng tham số có kiểu dữ liệu 'any'.",
+     "supported": true,
+     "reason": "Đoạn mã khai báo '{ providers, csrfToken, callbackUrl }: any' cho thấy việc sử dụng kiểu 'any'."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã không khai báo kiểu tường minh cho các tham số và biến.",
+     "supported": true,
+     "reason": "Các tham số được gộp chung kiểu 'any' mà không khai báo cấu trúc tường minh cụ thể."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã chưa thể hiện rõ việc áp dụng Interfaces, Generics hay Type Safety.",
+     "supported": true,
+     "reason": "Mã nguồn chỉ dùng kiểu 'any' và không xuất hiện Interface hay Generic nào trong phạm vi đoạn mã được cung cấp."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_06",
+   "skill": "HTML",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng các thẻ HTML cơ bản như div, span, i và script.",
+     "supported": true,
+     "reason": "Cited_code chứa trực tiếp các thẻ div, span, i và script."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã chưa có bằng chứng xác nhận khả năng sử dụng các tính năng đặc thù của HTML5.",
+     "supported": true,
+     "reason": "Cited_code chỉ hiển thị cấu trúc DOM thông thường và script import mà không có các tính năng đặc thù mới của HTML5."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_06",
+   "skill": "React",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Đoạn mã sử dụng phương thức ReactDOM.render để khởi tạo ứng dụng.",
+     "supported": true,
+     "reason": "Đoạn mã có chứa lời gọi hàm ReactDOM.render."
+    },
+    {
+     "claim": 1,
+     "statement": "Đoạn mã tích hợp các thành phần quản lý trạng thái như Provider và PersistGate.",
+     "supported": true,
+     "reason": "Đoạn mã hiển thị các component Provider và PersistGate bao bọc component App."
+    },
+    {
+     "claim": 1,
+     "statement": "Mã không cung cấp bằng chứng về việc phát triển ứng dụng theo kiến trúc SPA hoàn chỉnh.",
+     "supported": true,
+     "reason": "Cited_code chỉ hiển thị đoạn khởi tạo ReactDOM.render chứ không đủ toàn bộ cấu trúc để chứng minh một SPA hoàn chỉnh."
+    }
+   ],
+   "faithfulness": 1.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_06",
+   "skill": "TypeScript",
+   "statements": [
+    {
+     "claim": 1,
+     "statement": "Sử dụng TypeScript để định nghĩa các interface cho dữ liệu yêu cầu và phản hồi của API.",
+     "supported": true,
+     "reason": "Đoạn mã khai báo các interface ReqLoginForm, ResLogin, ResAuthButtons nằm trong namespace Login, minh họa việc định nghĩa kiểu dữ liệu cho yêu cầu và phản hồi."
+    },
+    {
+     "claim": 2,
+     "statement": "Sử dụng cú pháp TypeScript trong các thành phần React (tsx) để khai báo kiểu dữ liệu cho tham số hàm.",
+     "supported": true,
+     "reason": "Đoạn mã trong thành phần React có khai báo kiểu dữ liệu cho tham số hàm, ví dụ `value: string` trong hàm `onGenderChange`."
+    },
+    {
+     "claim": 3,
+     "statement": "Chưa thấy bằng chứng về việc sử dụng Generics trong mã nguồn được cung cấp.",
+     "supported": true,
+     "reason": "Kiểm tra các đoạn mã được cung cấp không xuất hiện cú pháp khai báo hay sử dụng Generics của TypeScript."
+    }
+   ],
+   "faithfulness": 1.0
+  }
+ ]
+}

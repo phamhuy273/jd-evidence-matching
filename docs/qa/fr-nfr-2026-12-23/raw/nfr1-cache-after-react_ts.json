@@ -1,0 +1,224 @@
+{
+ "measured_at": "2026-12-23T05:15:26.546994+00:00",
+ "status": {
+  "COMPLETED": 24,
+  "FAILED": 1
+ },
+ "submit_to_ready": {
+  "n": 25,
+  "min_ms": 499.7,
+  "median_ms": 643.4,
+  "p95_ms": 939.8,
+  "max_ms": 2210.9
+ },
+ "worker": {
+  "n": 24,
+  "min_ms": 396.9,
+  "median_ms": 452.2,
+  "p95_ms": 541.8,
+  "max_ms": 547.6
+ },
+ "worker_under_1s": 24,
+ "submit_to_ready_under_1s": 24,
+ "rows": [
+  {
+   "url": "https://github.com/vercel/commerce",
+   "task": "53bfa0f5-dec5-4ede-a2cf-9612b9bf7f52",
+   "status": "COMPLETED",
+   "commit": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+   "submit_to_ready_ms": 543.2,
+   "worker_ms": 428.6
+  },
+  {
+   "url": "https://github.com/ZahraMirzaei/online-shop",
+   "task": "3b007a51-5ed8-463b-bfed-a500c9c1a2b6",
+   "status": "COMPLETED",
+   "commit": "d1133090b03b1c3b2733b1b3a28b9bcf6a66d6e0",
+   "submit_to_ready_ms": 551.6,
+   "worker_ms": 401.6
+  },
+  {
+   "url": "https://github.com/alim1496/simple-react-ecommerce",
+   "task": "f3c2b746-d231-4cd9-8531-f8f9ada8a70d",
+   "status": "COMPLETED",
+   "commit": "971db13cb0503d036e2a8b37453d459167008fe5",
+   "submit_to_ready_ms": 581.9,
+   "worker_ms": 426.5
+  },
+  {
+   "url": "https://github.com/sylvaincodes/youtube_ecommerce",
+   "task": "3998549a-8f48-4bef-97d5-17fe41531c95",
+   "status": "COMPLETED",
+   "commit": "1232c78afab5db02e44d84fb5b07b110e4a236c0",
+   "submit_to_ready_ms": 578.5,
+   "worker_ms": 423.3
+  },
+  {
+   "url": "https://github.com/no2ehi/full-amazon-clone",
+   "task": "652532bf-f5b7-4599-a28d-e4ecb0d1a2b3",
+   "status": "COMPLETED",
+   "commit": "bdb2b83a0e6650903ccb8a437981e2c9d07d054c",
+   "submit_to_ready_ms": 571.7,
+   "worker_ms": 412.8
+  },
+  {
+   "url": "https://github.com/HalseySpicy/Hooks-Admin",
+   "task": "418500fc-ef0f-4591-a5eb-3c34984268e8",
+   "status": "COMPLETED",
+   "commit": "0f0735266b71ca70d619d6ccb47e9a988d992034",
+   "submit_to_ready_ms": 643.4,
+   "worker_ms": 454.9
+  },
+  {
+   "url": "https://github.com/devias-io/material-kit-react",
+   "task": "c8493473-287e-4531-9009-56b85447d99f",
+   "status": "COMPLETED",
+   "commit": "6423e1a2f092c50d7e1e22f3e43344df02af41de",
+   "submit_to_ready_ms": 592.5,
+   "worker_ms": 454.4
+  },
+  {
+   "url": "https://github.com/robbins23/admin-dashboard-nextjs-typescript-daisyui-template",
+   "task": "6a28868b-4445-4e37-a184-c8245fac20a2",
+   "status": "COMPLETED",
+   "commit": "27dbbb86e1fc343e3b86e768b8e64c2b51b46d88",
+   "submit_to_ready_ms": 664.4,
+   "worker_ms": 519.3
+  },
+  {
+   "url": "https://github.com/w3labkr/nextjs14-supabase-blog",
+   "task": "67b03619-6052-46ad-aaba-2c6226289ae7",
+   "status": "COMPLETED",
+   "commit": "31713fc805180f3abbc460fc455638f2285db254",
+   "submit_to_ready_ms": 939.8,
+   "worker_ms": 547.6
+  },
+  {
+   "url": "https://github.com/ixartz/SaaS-Boilerplate",
+   "task": "e399dae5-09fe-4acf-b4ce-2fd4c3f5e521",
+   "status": "COMPLETED",
+   "commit": "e3952a7ed5b0ef172ac4363c4644b8c334d1094b",
+   "submit_to_ready_ms": 684.0,
+   "worker_ms": 541.8
+  },
+  {
+   "url": "https://github.com/boxyhq/saas-starter-kit",
+   "task": "6824d2e4-e5a4-4c93-b079-55b52b35499a",
+   "status": "COMPLETED",
+   "commit": "abc9b686823cbfb4973c79bc36fea37a3244be6c",
+   "submit_to_ready_ms": 836.5,
+   "worker_ms": 450.1
+  },
+  {
+   "url": "https://github.com/Blazity/next-enterprise",
+   "task": "5e0f05a8-132f-47a2-923b-a94deb71b029",
+   "status": "COMPLETED",
+   "commit": "877af0f3b427ed402b8019578088e19e744ca8dd",
+   "submit_to_ready_ms": 654.0,
+   "worker_ms": 470.9
+  },
+  {
+   "url": "https://github.com/RishiBakshii/mern-chat-app",
+   "task": "16eb0dae-a871-4820-96fc-55b795476baa",
+   "status": "COMPLETED",
+   "commit": "0eb77e2140528fe881ec2e956fb0d8f4d8565a55",
+   "submit_to_ready_ms": 540.9,
+   "worker_ms": 429.6
+  },
+  {
+   "url": "https://github.com/DevlinRocha/banter",
+   "task": "14c955fb-11dd-41b9-bd24-71f326bd36c1",
+   "status": "COMPLETED",
+   "commit": "e736ee218f0562eeea628a0a197514c1b8f2f638",
+   "submit_to_ready_ms": 568.7,
+   "worker_ms": 412.3
+  },
+  {
+   "url": "https://github.com/kevinshen56714/SkyOffice",
+   "task": "fbddab47-572f-4b7d-b4da-238ebb4a4ebf",
+   "status": "COMPLETED",
+   "commit": "3f66b8bffad889ee9fc2340f9bcad28146299f47",
+   "submit_to_ready_ms": 678.7,
+   "worker_ms": 476.8
+  },
+  {
+   "url": "https://github.com/JordanKnott/taskcafe",
+   "task": "96756bb2-099b-46b8-abec-d658218daeec",
+   "status": "COMPLETED",
+   "commit": "998db2a5da497a7902198a728ddc040fcacbacd6",
+   "submit_to_ready_ms": 523.0,
+   "worker_ms": 426.9
+  },
+  {
+   "url": "https://github.com/al1abb/invoify",
+   "task": "0b92628c-95f9-45de-a2bc-c8c50fe79600",
+   "status": "COMPLETED",
+   "commit": "3859b3cbae28ca4ec559db5ef87e41b798740340",
+   "submit_to_ready_ms": 628.3,
+   "worker_ms": 468.5
+  },
+  {
+   "url": "https://github.com/Snouzy/workout-cool",
+   "task": "d39c9e29-c2bf-40ff-97f7-4dd4806898c7",
+   "status": "COMPLETED",
+   "commit": "960055dc09a25385f44f997374b2cfe43ac5261a",
+   "submit_to_ready_ms": 664.7,
+   "worker_ms": 499.6
+  },
+  {
+   "url": "https://github.com/adrianhajdin/social_media_app",
+   "task": "501f8426-4770-4861-b2ac-112be9efa54f",
+   "status": "FAILED",
+   "commit": null,
+   "submit_to_ready_ms": 2210.9
+  },
+  {
+   "url": "https://github.com/sudeepmahato16/movie-app",
+   "task": "974a7b39-5a3b-4861-958c-4b85bf2c9a89",
+   "status": "COMPLETED",
+   "commit": "0a79fa70c85a0a069a3bef34bc5570bf3f2e52d8",
+   "submit_to_ready_ms": 771.8,
+   "worker_ms": 503.7
+  },
+  {
+   "url": "https://github.com/falinsky/tmdb-viewer",
+   "task": "5b6fa77a-38d0-4873-a750-afb9fcb3cb31",
+   "status": "COMPLETED",
+   "commit": "5f4c02b62c82f968f93fc8de5b22e38584c7dce8",
+   "submit_to_ready_ms": 855.3,
+   "worker_ms": 460.6
+  },
+  {
+   "url": "https://github.com/gregrickaby/local-weather",
+   "task": "cce5448b-cd19-4ea6-bbac-f19062011e98",
+   "status": "COMPLETED",
+   "commit": "d968385433c122420733d50d949822946ccf4fd2",
+   "submit_to_ready_ms": 706.5,
+   "worker_ms": 514.6
+  },
+  {
+   "url": "https://github.com/YaroslavChuiko/Webster",
+   "task": "2c94032e-fb5a-4381-8ab5-7516d52bec1b",
+   "status": "COMPLETED",
+   "commit": "7abcfb4475f1259279e42f530552dbdfab79ad12",
+   "submit_to_ready_ms": 499.7,
+   "worker_ms": 427.7
+  },
+  {
+   "url": "https://github.com/apicgg/vite-mern-template",
+   "task": "1da2f421-7a66-48a1-9c1e-67cfa9d9dee1",
+   "status": "COMPLETED",
+   "commit": "39907a489682af753b1f6eb7c9c4e2fc0382a713",
+   "submit_to_ready_ms": 548.8,
+   "worker_ms": 396.9
+  },
+  {
+   "url": "https://github.com/rmanguinho/clean-react",
+   "task": "82c6bca5-e8df-4dbb-9e33-5b9812299074",
+   "status": "COMPLETED",
+   "commit": "580d398b38483c569ba57b39b0b5c477deeb97a4",
+   "submit_to_ready_ms": 644.0,
+   "worker_ms": 435.6
+  }
+ ]
+}

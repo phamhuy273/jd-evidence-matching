@@ -61,12 +61,6 @@ export function PresenterView({ sessionId, cards = [], initialCardId = null, fet
               <span className="evi-time-pill">{card.minutes} phút</span>
             </div>
             <h2 className="evi-presenter-question">{card.question}</h2>
-            {card.purpose && <p className="evi-card-purpose">Mục tiêu: {card.purpose}</p>}
-            {card.limitations && (
-              <div className="evi-alert evi-alert--info">
-                <strong>Phạm vi bằng chứng:</strong> {card.limitations}
-              </div>
-            )}
           </article>
 
           <EvidenceViewer

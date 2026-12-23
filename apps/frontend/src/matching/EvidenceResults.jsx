@@ -3,7 +3,7 @@ import { getEviCapabilities } from "../api/evi.js";
 import { InterviewGuide } from "../evi/employer/InterviewGuide.jsx";
 import { PrepareInterview } from "../evi/employer/PrepareInterview.jsx";
 import { EvidenceExplanation } from "./EvidenceExplanation.jsx";
-import { evidenceCoverage, hitsFor } from "./evidenceCoverage.js";
+import { evidenceCoverage, hitsFor, rankingScore } from "./evidenceCoverage.js";
 import { ExcludedSkills } from "../jobs/ExcludedSkills.jsx";
 import { groupRequirements } from "../jobs/requirements.js";
 import { TechIcon } from "../ui/TechIcon.jsx";
@@ -89,6 +89,16 @@ function EvidenceCounts({ candidate, layout }) {
         <dd>{actionTotal ? <><strong>{actionCovered}/{actionTotal}</strong> tiêu chí</> : "JD chưa nêu thao tác cụ thể"}</dd>
       </div>
     </dl>
+  );
+}
+
+function MissingMandatoryWarning({ candidate }) {
+  if (!candidate.mandatory_missing) return null;
+  return (
+    <p className="missing-mandatory" role="note">
+      <strong>Thiếu toàn bộ kỹ năng bắt buộc.</strong>{" "}
+      Điểm đã giảm 50%, từ {coverageFormat.format(candidate.coverage_score)}% còn {coverageFormat.format(rankingScore(candidate))}%.
+    </p>
   );
 }
 
@@ -229,10 +239,9 @@ export function Evidence({ hit, initiallyOpen }) {
   );
 }
 
-/* ---------- Dedicated Light-Mode Focused Code Viewer (Section 6.6) ---------- */
+/* ---------- Code reader: file, lines, repository and commit stay visible ---------- */
 function FocusedCodeViewer({ hit, focusMode, onToggleFocus }) {
   const [wrap, setWrap] = useState(false);
-  const [showFullPath, setShowFullPath] = useState(false);
   const [copied, setCopied] = useState(false);
 
   async function copyCode() {
@@ -244,8 +253,8 @@ function FocusedCodeViewer({ hit, focusMode, onToggleFocus }) {
   }
 
   const file = basename(hit.file_path);
-  const hasFullPath = hit.file_path && hit.file_path !== file;
-  const lineRange = hit.start_line && hit.end_line ? `L${hit.start_line}–${hit.end_line}` : "";
+  const { repo, sha } = parseGithubMeta(hit.source_url);
+  const lineRange = hit.start_line && hit.end_line ? (hit.start_line === hit.end_line ? `Dòng ${hit.start_line}` : `Dòng ${hit.start_line}–${hit.end_line}`) : "";
 
   return (
     <div className="ev-code-card">
@@ -255,24 +264,13 @@ function FocusedCodeViewer({ hit, focusMode, onToggleFocus }) {
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <polyline points="14 2 14 8 20 8" />
           </svg>
-          {hasFullPath ? (
-            <button
-              type="button"
-              className="ev-toolbar-file-btn"
-              title={hit.file_path}
-              onClick={() => setShowFullPath((v) => !v)}
-            >
-              {showFullPath ? hit.file_path : file}
-            </button>
-          ) : (
-            <span className="ev-toolbar-file" title={hit.file_path}>{file}</span>
-          )}
+          <span className="ev-toolbar-file" title={hit.file_path}>{file}</span>
           {lineRange && <span className="ev-toolbar-range">{lineRange}</span>}
         </div>
 
         <div className="ev-toolbar-actions">
           <button type="button" className={"ev-tool-btn" + (copied ? " is-done" : "")} onClick={copyCode}>
-            {copied ? "Đã chép ✓" : "Copy"}
+            {copied ? "Đã chép ✓" : "Sao chép"}
           </button>
           <button
             type="button"
@@ -280,7 +278,7 @@ function FocusedCodeViewer({ hit, focusMode, onToggleFocus }) {
             aria-pressed={wrap}
             onClick={() => setWrap((v) => !v)}
           >
-            Wrap
+            Ngắt dòng
           </button>
           <button
             type="button"
@@ -293,11 +291,19 @@ function FocusedCodeViewer({ hit, focusMode, onToggleFocus }) {
           </button>
           {hit.source_url?.startsWith("https://github.com/") && (
             <a className="ev-tool-btn ev-tool-link" href={hit.source_url} target="_blank" rel="noopener noreferrer">
-              GitHub ↗
+              Mở trên GitHub ↗
             </a>
           )}
         </div>
       </div>
+
+      {(repo || hit.file_path) && (
+        <dl className="ev-source-line">
+          {repo && <div><dt>Kho</dt><dd>{repo}</dd></div>}
+          {hit.file_path && <div><dt>Tệp</dt><dd>{hit.file_path}</dd></div>}
+          {sha && <div><dt>Commit</dt><dd title={sha}>{sha.slice(0, 8)}</dd></div>}
+        </dl>
+      )}
 
       <CodeLines snippet={hit.code_snippet} startLine={hit.start_line} wrap={wrap} />
     </div>
@@ -458,7 +464,7 @@ function EvidenceInspectorView({ candidate, onBack }) {
     );
   }
 
-  const score = candidate.coverage_score;
+  const score = rankingScore(candidate);
   const partialRepo = candidate.indexed_repositories < candidate.total_repositories;
 
   return (
@@ -481,13 +487,13 @@ function EvidenceInspectorView({ candidate, onBack }) {
 
         <div className="ev-detail-top-right">
           <span className="ev-coverage-readout">
-            Độ phủ công nghệ{" "}
+            Điểm xếp hạng{" "}
             <strong>{Number.isFinite(score) ? coverageFormat.format(score) + "%" : "—"}</strong>
           </span>
           {eviEnabled && candidate?.id && (
             <button
               type="button"
-              className="btn-next btn-xs"
+              className="btn-next btn-evi"
               onClick={() => setEviView(eviSessionId ? "guide" : "prepare")}
             >
               {eviSessionId ? "Mở phỏng vấn Evi" : "Chuẩn bị phỏng vấn với Evi"}
@@ -496,6 +502,7 @@ function EvidenceInspectorView({ candidate, onBack }) {
         </div>
       </div>
 
+      <MissingMandatoryWarning candidate={candidate} />
       <EvidenceCounts candidate={candidate} layout="detail" />
 
       {/* Mobile Skill Switcher (Dropdown when screen < 820px) */}
@@ -547,20 +554,21 @@ function EvidenceInspectorView({ candidate, onBack }) {
                 </span>
               </div>
 
-              {/* 2. Original JD Requirement */}
+              {/* 2. The trace: JD sentence, verdict, code */}
+              <div className="ev-trace" data-state={activeState}>
               {activeSkill.original_context && (
-                <div className="ev-jd-block">
+                <div className="ev-trace-step ev-jd-block">
                   <span className="ev-block-caption">Yêu cầu trong JD</span>
                   <HighlightedJdContext text={activeSkill.original_context} skillName={activeSkill.skill_name} />
                 </div>
               )}
 
               {/* 3. Verdict */}
-              {renderVerdict()}
+              <div className="ev-trace-step ev-trace-step--verdict">{renderVerdict()}</div>
 
-              {/* 4. Focused Light-Mode Code Viewer */}
+              {/* 4. Code reader */}
               {activeHit && (
-                <>
+                <div className="ev-trace-step ev-trace-step--code">
                   <FocusedCodeViewer
                     key={`${safeIndex}-${safeHitIndex}`}
                     hit={activeHit}
@@ -595,8 +603,9 @@ function EvidenceInspectorView({ candidate, onBack }) {
                       </button>
                     </div>
                   )}
-                </>
+                </div>
               )}
+              </div>
 
               {/* 5 & 6. Progressive Disclosure: AI Explanation (collapsed) & Technical Details (collapsed) */}
               <div className="ev-disclosures">
@@ -671,6 +680,25 @@ function EvidenceInspectorView({ candidate, onBack }) {
   );
 }
 
+/* One cell per JD skill, so proof can be compared across candidates at a glance. */
+const stateNames = { verified: "có bằng chứng", partial: "chỉ có dấu hiệu công nghệ", missing: "chưa tìm thấy" };
+function SkillStrip({ skills }) {
+  if (!skills?.length) return null;
+  const cells = skills.map((skill) => {
+    const hits = hitsFor(skill);
+    const state = skillStatus(skill, hits, hits.length > 0 && hits.every((h) => h.technology_only === true));
+    return { name: skill.skill_name, state };
+  });
+  const proven = cells.filter((cell) => cell.state === "verified").length;
+  return (
+    <span className="skill-strip" role="img" aria-label={`${proven}/${cells.length} kỹ năng có bằng chứng`}>
+      {cells.map((cell, index) => (
+        <span key={cell.name + index} className="skill-cell" data-state={cell.state} title={cell.name + ": " + stateNames[cell.state]} />
+      ))}
+    </span>
+  );
+}
+
 /* ---------- Master Ranking List (Section 6.1) ---------- */
 function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, search, onSearchChange, onOpenCandidate }) {
   const filtered = ranking.filter((c) =>
@@ -711,7 +739,8 @@ function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, se
             <tr>
               <th>Hạng</th>
               <th>Ứng viên</th>
-              <th>Độ phủ công nghệ</th>
+              <th>Điểm xếp hạng</th>
+              <th>Bằng chứng trong mã</th>
               <th>Bắt buộc</th>
               <th>Ưu tiên</th>
               <th>Kho nguồn</th>
@@ -720,13 +749,13 @@ function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, se
           </thead>
           <tbody>
             {filtered.map((candidate, index) => {
-              const score = candidate.coverage_score;
+              const score = rankingScore(candidate);
               const partial = candidate.indexed_repositories < candidate.total_repositories;
               const ranked = Number.isFinite(score) && Number.isInteger(candidate.rank) && !partial;
               const isTop = ranked && candidate.rank === 1;
               return (
                 <tr key={candidate.id ?? index} className="rank-row" onClick={() => onOpenCandidate(candidate.id ?? index)}>
-                  <td>
+                  <td className="rank-cell-num">
                     <span className={"rank-num" + (isTop ? " is-top" : "")}>
                       {ranked ? `#${candidate.rank}` : "—"}
                     </span>
@@ -737,7 +766,7 @@ function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, se
                       <span className="rank-person-name">{candidate.candidate_name || "Ứng viên"}</span>
                     </div>
                   </td>
-                  <td>
+                  <td className="rank-cell-score">
                     <div className="rank-cov-cell">
                       <span className="rank-cov-val">{Number.isFinite(score) ? coverageFormat.format(score) + "%" : "—"}</span>
                       {Number.isFinite(score) && (
@@ -746,24 +775,28 @@ function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, se
                         </span>
                       )}
                     </div>
-                    <EvidenceCounts candidate={candidate} layout="ranking" />
                   </td>
-                  <td className="mono-cell">
+                  <td className="rank-cell-proof">
+                    <SkillStrip skills={candidate.skills_assessment} />
+                    <EvidenceCounts candidate={candidate} layout="ranking" />
+                    <MissingMandatoryWarning candidate={candidate} />
+                  </td>
+                  <td className="mono-cell" data-label="Bắt buộc">
                     {candidate.mandatory_total > 0 ? `${candidate.mandatory_covered}/${candidate.mandatory_total}` : "—"}
                   </td>
-                  <td className="mono-cell">
+                  <td className="mono-cell" data-label="Ưu tiên">
                     {candidate.preferred_total > 0 ? `${candidate.preferred_covered}/${candidate.preferred_total}` : "—"}
                   </td>
-                  <td className="mono-cell">
+                  <td className="mono-cell" data-label="Kho nguồn">
                     {candidate.indexed_repositories ?? 1}/{candidate.total_repositories ?? 1}
                   </td>
-                  <td className="col-right">
+                  <td className="col-right rank-cell-open">
                     <button
                       type="button"
                       className="btn-ghost btn-xs"
                       onClick={(e) => { e.stopPropagation(); onOpenCandidate(candidate.id ?? index); }}
                     >
-                      Xem chi tiết →
+                      Xem chi tiết
                     </button>
                   </td>
                 </tr>
@@ -771,6 +804,13 @@ function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, se
             })}
           </tbody>
         </table>
+      </div>
+      {!filtered.length && <p className="workspace-empty-copy">Không có ứng viên nào khớp “{search.trim()}”.</p>}
+      <div className="skill-legend" aria-label="Chú thích ô kỹ năng">
+        <span>Mỗi ô là một kỹ năng trong JD:</span>
+        <span><i className="skill-cell" data-state="verified" />Có bằng chứng</span>
+        <span><i className="skill-cell" data-state="partial" />Chỉ có dấu hiệu công nghệ</span>
+        <span><i className="skill-cell" data-state="missing" />Chưa tìm thấy</span>
       </div>
     </div>
   );
@@ -800,8 +840,11 @@ export function EvidenceResults({ run, jobTitle, totalCandidates = 0, onOpenCand
     <section className="panel review" id="review" aria-labelledby="result-title">
       <header className="review-head">
         <div>
-          <h2 id="result-title">Kết quả đối sánh</h2>
-          <p className="section-sub">Bằng chứng công nghệ tính trên toàn bộ tiêu chí. Bằng chứng đúng thao tác tính trên các tiêu chí có nêu thao tác cụ thể trong JD.</p>
+          <h2 id="result-title">Xếp hạng ứng viên</h2>
+          <details className="score-help">
+          <summary>Cách tính điểm</summary>
+          <p className="section-sub">Điểm xếp hạng là độ phủ công nghệ, nhóm bắt buộc chiếm 70% và nhóm ưu tiên chiếm 30%. Hồ sơ thiếu toàn bộ kỹ năng bắt buộc bị trừ 50% điểm. Bằng chứng công nghệ tính trên toàn bộ tiêu chí. Bằng chứng đúng thao tác tính trên các tiêu chí có nêu thao tác cụ thể trong JD.</p>
+          </details>
         </div>
       </header>
 

@@ -2,6 +2,7 @@
 import asyncio
 import base64
 import io
+import logging
 import os
 import json
 import wave
@@ -10,6 +11,10 @@ from engine.infrastructure.gemini_agent import generate_agent_json
 from engine.infrastructure.gemini_voice import VoiceProviderError, synthesize_speech
 from engine.infrastructure.live_transcribe import connect, ENDPOINT
 
+log = logging.getLogger("uvicorn.error")
+
+# Speech synthesis took up to 15 s when measured, so both routes start together.
+VOICE_SECONDS = 15
 LABELS = ["ON_TOPIC", "OFF_TOPIC", "CONTRADICTION", "UNCERTAIN"]
 
 
@@ -29,7 +34,7 @@ Không suy diễn từ mã thiếu. Khi không chắc dùng UNCERTAIN. Còn lạ
 
 
 def voice(text, language):
-    wav = synthesize_speech(text,language=language,timeout_seconds=6)["audio_bytes"]
+    wav = synthesize_speech(text,language=language,timeout_seconds=VOICE_SECONDS)["audio_bytes"]
     with wave.open(io.BytesIO(wav)) as stream:
         if (stream.getframerate(),stream.getnchannels(),stream.getsampwidth()) != (24000,1,2):
             return None
@@ -74,12 +79,33 @@ async def readback(text):
                 return None
 
 
-async def replacement(text, language):
+async def steady_readback(text):
+    """The second reading usually succeeds when the first one adds or drops a word."""
     try:
-        audio = await asyncio.to_thread(voice,text,language)
-        if audio:
-            return audio,"tts"
-    except VoiceProviderError as error:
-        if not error.retryable:
-            raise
-    return await readback(text),"readback"
+        audio = await readback(text)
+    except Exception as exc:
+        log.warning("Voice readback attempt 1 failed: %s",type(exc).__name__)
+        audio = None
+    return audio or await readback(text)
+
+
+async def replacement(text, language):
+    """Ask both voices at once and use the first one that returns verified audio."""
+    jobs = {asyncio.create_task(asyncio.to_thread(voice,text,language)):"tts",
+            asyncio.create_task(steady_readback(text)):"readback"}
+    pending, failure = set(jobs), None
+    try:
+        while pending:
+            done, pending = await asyncio.wait(pending,return_when=asyncio.FIRST_COMPLETED)
+            for job in done:
+                if job.exception():
+                    failure = job.exception()
+                    log.warning("Voice %s failed: %s",jobs[job],type(failure).__name__)
+                elif job.result():
+                    return job.result(),jobs[job]
+    finally:
+        for job in pending:
+            job.cancel()
+    if failure and not isinstance(failure,VoiceProviderError):
+        raise failure
+    return None,"browser"

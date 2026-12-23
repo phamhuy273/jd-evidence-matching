@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { WaitState } from "../../ui/WaitState.jsx";
 
 const originLabels = {
-  INITIAL_HIT: "Hit ban đầu",
-  FIND_SYMBOL: "Tìm symbol",
+  INITIAL_HIT: "Đoạn tìm thấy đầu tiên",
+  FIND_SYMBOL: "Tìm định nghĩa",
   READ_CONTEXT: "Ngữ cảnh kề",
   SEARCH_CODE: "Tìm ngữ nghĩa",
   FRAMEWORK_ANCHOR: "Điểm khởi chạy",
@@ -104,7 +105,7 @@ export function EvidenceViewer({ sessionId, sourceKeys = [], preferredSourceKey 
         </div>
       )}
 
-      {loading && !source && <p className="evi-source-loading" role="status">Đang tải đoạn mã tại commit…</p>}
+      {loading && !source && <WaitState title="Đang tải đoạn mã tại commit…" />}
       {error && <p className="field-error" role="alert">{error}</p>}
 
       {source && (
@@ -112,7 +113,7 @@ export function EvidenceViewer({ sessionId, sourceKeys = [], preferredSourceKey 
           <div className="ev-code-toolbar">
             <div className="ev-toolbar-left">
               <span className="ev-toolbar-file" title={source.filePath}>{basename(source.filePath)}</span>
-              <span className="ev-toolbar-range">L{source.lineStart}–{source.lineEnd}</span>
+              <span className="ev-toolbar-range">Dòng {source.lineStart}–{source.lineEnd}</span>
               <span className="evi-origin-pill">{originLabels[source.origin] || source.origin}</span>
               <code className="evi-sha-pill" title={`Commit SHA: ${source.commitSha}`}>{String(source.commitSha || "").slice(0, 8)}</code>
             </div>
@@ -123,7 +124,7 @@ export function EvidenceViewer({ sessionId, sourceKeys = [], preferredSourceKey 
               </button>
               {source.sourceUrl && (
                 <a className="ev-tool-btn ev-tool-link" href={source.sourceUrl} target="_blank" rel="noreferrer noopener">
-                  GitHub ↗
+                  Mở trên GitHub ↗
                 </a>
               )}
             </div>

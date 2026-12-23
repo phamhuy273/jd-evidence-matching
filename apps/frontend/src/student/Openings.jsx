@@ -2,6 +2,7 @@ import { Icon, PortalHeading, JobInfo, Deadline } from "./PortalUI.jsx";
 
 import { useEffect, useState } from "react";
 import { api } from "../api/matching.js";
+import { WaitState } from "../ui/WaitState.jsx";
 
 const filters = { q: "", level: "", skill: "", location: "" };
 
@@ -49,19 +50,20 @@ export function OpeningList({ onOpen }) {
     <div className="student-row"><h2>{filtered ? "Kết quả tìm kiếm" : "Danh sách việc làm"}</h2>
       {filtered && <button className="student-link" onClick={reset}>Xóa bộ lọc</button>}</div>
     {error && <p className="field-error" role="alert">{error}</p>}
-    {!items && !error && <p role="status">Đang tải tin…</p>}
-    {items?.length === 0 && <p className="panel student-empty">Chưa có tin phù hợp.{filtered && " Hãy thử bớt một điều kiện tìm kiếm."}</p>}
+    {!items && !error && <WaitState title="Đang tải danh sách việc làm…" />}
+    {items?.length === 0 && <div className="panel student-empty"><Icon name="search" size={30}/><h2>Chưa có tin phù hợp</h2>
+      <p>{filtered ? "Hãy thử bớt một điều kiện tìm kiếm." : "Tin tuyển dụng mới sẽ xuất hiện ở đây."}</p></div>}
     <div className="portal-grid">{items?.map((item) => <article className="panel portal-job" key={item.id}>
       <JobInfo item={item}/>
       <h3>{item.title}</h3>
       <div className="portal-skills">{item.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
       <footer><Deadline date={item.deadline}/>
-        <button className="student-link" disabled={busy} onClick={() => open(item.id)}>Xem chi tiết <Icon name="arrow" size={16}/></button>
+        <button className="btn-ghost" disabled={busy} onClick={() => open(item.id)}>Xem chi tiết</button>
       </footer>
     </article>)}</div>
     {(page > 0 || items?.length === 20) && <nav className="portal-actions" aria-label="Phân trang việc làm">
-      <button disabled={page === 0} onClick={() => setPage(page - 1)}>Trang trước</button>
-      <button disabled={items?.length !== 20} onClick={() => setPage(page + 1)}>Trang sau</button>
+      <button className="btn-ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>Trang trước</button>
+      <button className="btn-ghost" disabled={items?.length !== 20} onClick={() => setPage(page + 1)}>Trang sau</button>
     </nav>}
   </section>;
 }

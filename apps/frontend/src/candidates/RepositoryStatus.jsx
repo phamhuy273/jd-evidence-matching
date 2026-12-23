@@ -18,10 +18,10 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
     <div className="section-row">
       <div>
         <h2 className="sub-legend" id="index-heading">Hồ sơ ứng tuyển</h2>
-        <p className="section-sub">Theo dõi tiến độ lập chỉ mục AST + BGE-M3 rồi bấm đối sánh từng ứng viên.</p>
+        <p className="section-sub">Khi kho GitHub đã sẵn sàng, bấm đối sánh để xem bằng chứng của từng ứng viên.</p>
       </div>
       {candidates.length > 0 && (
-        <span className="skill-summary-pill">{candidates.length} ứng viên</span>
+        <span className="field-hint">{candidates.length} ứng viên</span>
       )}
     </div>
 
@@ -34,7 +34,7 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
     {candidates.length > 0 && <InboxControls {...{selected, setSelected, filter, setFilter, page, setPage,
       pages, jobId, revision, refresh}} candidates={filtered} canEvaluate={canEvaluate && !busy}/>}
     {candidates.length > 0 && !filtered.length && <p>Không có hồ sơ ở vòng này.</p>}
-    {filtered.slice(page * 10, page * 10 + 10).map((candidate) => {
+    {filtered.length > 0 && <div className="candidate-list">{filtered.slice(page * 10, page * 10 + 10).map((candidate) => {
       const hasInFlight = candidate.repositories.some((repo) => ["PENDING", "PROCESSING"].includes(repo.status));
       const hasCompleted = candidate.repositories.some((repo) => repo.status === "COMPLETED");
       const withdrawn = candidate.status === "WITHDRAWN";
@@ -53,9 +53,11 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
               <span className="avatar-badge" aria-hidden="true">{initials(candidate.name)}</span>
               <div>
                 <h3>{candidate.name}</h3>
-                <span className="field-hint">{withdrawn ? "Đã rút" : candidate.source === "STUDENT" ? "Sinh viên tự nộp" : "Thêm thủ công"}</span>
-                {candidate.has_cv && <a className="btn-ghost btn-xs" href={"/api/v1/enterprise/applications/" + candidate.id + "/cv"}>Tải CV</a>}
-                {candidate.email && <span className="candidate-queue-email">{candidate.email}</span>}
+                <div className="candidate-queue-meta">
+                <span>{withdrawn ? "Đã rút" : candidate.source === "STUDENT" ? "Sinh viên tự nộp" : "Thêm thủ công"}</span>
+                {candidate.has_cv && <a href={"/api/v1/enterprise/applications/" + candidate.id + "/cv"}>Tải CV</a>}
+                {candidate.email && <span>{candidate.email}</span>}
+                </div>
               </div>
             </div>
             <button
@@ -64,7 +66,7 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
               disabled={evaluateDisabled}
               onClick={() => { if (!incomplete || window.confirm("Chỉ đối sánh " + doneCount + "/" + candidate.repositories.length + " kho? Kết quả thiếu kho sẽ không được xếp hạng.")) onEvaluate(candidate, null, incomplete); }}
             >
-              {incomplete && hasCompleted && !hasInFlight ? "Đối sánh một phần " : candidate.run?.status === "SUCCEEDED" ? "Mở kết quả " : "Đối sánh "}{candidate.name}
+              {incomplete && hasCompleted && !hasInFlight ? "Đối sánh một phần" : candidate.run?.status === "SUCCEEDED" ? "Mở kết quả" : "Đối sánh"}<span className="sr-only"> {candidate.name}</span>
             </button>
           </div>
 
@@ -103,6 +105,6 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
           </ul>
         </article>
       );
-    })}
+    })}</div>}
   </section>;
 }

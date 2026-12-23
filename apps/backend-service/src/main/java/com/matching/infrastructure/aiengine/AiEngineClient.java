@@ -193,7 +193,8 @@ public class AiEngineClient implements AiEngineGateway {
                 .map(body -> body.path("detail").asText(""))
                 .filter(message -> !message.isBlank())
                 .onErrorComplete()
-                .defaultIfEmpty(defaultMessage)
+                .defaultIfEmpty(code == ErrorCode.INVALID_INPUT_DATA
+                        ? "Dữ liệu gửi lên chưa hợp lệ. Hãy kiểm tra lại các ô đã nhập." : defaultMessage)
                 .map(message -> new AppException(code, message));
     }
 

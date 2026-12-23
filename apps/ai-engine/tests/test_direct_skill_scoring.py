@@ -52,7 +52,7 @@ def test_direct_technology_presence_and_semantic_score(monkeypatch, similarities
     store.job_skills.return_value = [("Java", "LANGUAGE", "MANDATORY", "Experience with Java")]
     store.ready_repositories.return_value = [("repo", url, sha, "Candidate")]
     db.ranked_source_candidates.return_value = [
-        Candidate("repo", "src/App.java", line, line, "AST_METHOD", f"int value{line}() {{ return {line}; }}",
+        Candidate("repo", "src/App.java", line, line, "AST_METHOD", f"int value{line}() {{\n  int n = {line};\n  if (n > 0) n++;\n  return n;\n}}",
                   similarity, ["java", "source"], None, False)
         for line, similarity in enumerate(similarities, start=1)
     ]

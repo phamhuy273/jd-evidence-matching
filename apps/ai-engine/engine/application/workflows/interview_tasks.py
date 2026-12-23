@@ -193,6 +193,10 @@ def execute_turn(turn_id: str, attempt: int, *, llm_fn=None) -> bool:
                     llm_fn=llm_fn,
                 )
 
+                if kind == "FINISH" and mode == "STUDENT":
+                    from engine.application.interview.learning_memory import record_finish
+                    record_finish(cur, scope, outcome)
+
                 # Final pre-commit guard: abort late writes if cancelled, withdrawn, deleted, or JD revised.
                 cur.execute(
                     """

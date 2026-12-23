@@ -1,0 +1,54 @@
+{
+ "measured_at": "2026-12-23T05:18:52.724026+00:00",
+ "job": "0f8a8965-9c4d-46cb-bd1a-e058cfa9be32",
+ "skills": [
+  [
+   "Spring Boot",
+   "MANDATORY",
+   "Có kinh nghiệm thực hành xây dựng RESTful API với Spring Boot"
+  ],
+  [
+   "React",
+   "PREFERRED",
+   "Phối hợp chặt chẽ với đội ngũ Frontend (ReactJS) và QA trong quy trình Agile/Scrum để đảm bảo chất lượng mã nguồn."
+  ],
+  [
+   "Docker",
+   "PREFERRED",
+   "Biết đóng gói ứng dụng cơ bản bằng Docker / Docker Compose"
+  ]
+ ],
+ "ranking": [
+  {
+   "candidate_name": "Ung vien Java",
+   "rank": 1,
+   "coverage_score": 100.0,
+   "ranking_score": 100.0,
+   "mandatory_missing": false,
+   "evidence": {
+    "Docker": 5,
+    "React": 5,
+    "Spring Boot": 5
+   }
+  },
+  {
+   "candidate_name": "Ung vien React",
+   "rank": 2,
+   "coverage_score": 15.0,
+   "ranking_score": 7.5,
+   "mandatory_missing": true,
+   "evidence": {
+    "Docker": 0,
+    "React": 5,
+    "Spring Boot": 0
+   }
+  }
+ ],
+ "fork": {
+  "id": "b97197a5-0a75-4acb-9f87-4584effe8980",
+  "url": "https://github.com/mrdon/flask",
+  "status": "FAILED",
+  "error": "Chỉ nhận repository gốc, không nhận fork.",
+  "commit_hash": null
+ }
+}

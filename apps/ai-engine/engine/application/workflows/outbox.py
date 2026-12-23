@@ -93,7 +93,7 @@ def run():
             dispatched = runs.dispatch_one(run_evaluation, QUEUE_CONNECTION_ERRORS)
             dispatched_evi = interview_tasks.dispatch_one(run_interview_turn, QUEUE_CONNECTION_ERRORS) if evi_enabled else False
             if not dispatch_one() and not dispatched and not dispatched_evi:
-                time.sleep(1)
+                time.sleep(0.25)
         except Exception:
             logger.exception("Unable to dispatch pending index requests")
             time.sleep(3)

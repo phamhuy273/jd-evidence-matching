@@ -88,7 +88,7 @@ public class AuthController {
     public record Credentials(@NotBlank @Email @Size(max=254) String email,
                               @NotBlank @Size(max=72) String password) {}
     public record Registration(@NotBlank @Email @Size(max=254) String email,
-                               @NotBlank @Size(min=10,max=72) String password,
+                               @NotBlank @Size(min=10,max=72,message="Mật khẩu cần từ {min} đến {max} ký tự.") String password,
                                @NotBlank @Size(max=150) String name) {}
     public record SessionAccount(UUID id, String email, String role) {}
 }

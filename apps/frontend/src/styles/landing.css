@@ -1286,3 +1286,6 @@ html[data-theme="dark"] .section-atmospheric {
   }
 }
 
+
+/* Headings share the display face with the sign-in page and the workspace. */
+:is(.hero, .band, .section, main) :is(h1, h2) { font-family: var(--font-display); letter-spacing: -0.022em; word-spacing: 0.04em; }

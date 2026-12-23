@@ -6,7 +6,7 @@ from engine.application.jd.jd_skills import approved_choices_need_review, exclus
 from engine.application.evidence.portfolio_ranking import rank_portfolios
 from engine.application.jd.skill_context import resolve_skill_context
 
-ASSESSMENT_VERSION = "enterprise-evidence-v10.3"
+ASSESSMENT_VERSION = "enterprise-evidence-v10.5"
 
 
 class ApprovedChoicesChanged(ValueError):
@@ -84,13 +84,15 @@ def prepare_index(cur, repository_id, task_id, retry=False):
 
 
 def job_skills(cur, job_id, revision):
-    cur.execute("""SELECT s.skill_name,s.category,s.importance,s.original_context,j.raw_content,s.alternative_group
+    cur.execute("""SELECT s.skill_name,s.category,s.importance,s.original_context,j.raw_content,s.alternative_group,
+                          j.publication_status
                    FROM required_skills s JOIN job_descriptions j ON j.id=s.jd_id
                    WHERE j.id=%s AND j.status='APPROVED' AND j.revision=%s ORDER BY s.skill_name""", (job_id, revision))
     rows = cur.fetchall()
     skills = [(name, category, importance, resolve_skill_context(name, context, jd), alternative_group)
-              for name, category, importance, context, jd, alternative_group in rows]
-    if rows and approved_choices_need_review(skills, rows[0][4]):
+              for name, category, importance, context, jd, alternative_group, _ in rows]
+    # A published JD is locked, so its approved criteria stay in force for everyone who applied.
+    if rows and rows[0][6] == "DRAFT" and approved_choices_need_review(skills, rows[0][4]):
         raise ApprovedChoicesChanged("JD đã duyệt có nhóm lựa chọn cần cập nhật. "
                                      "Mở tab Kỹ năng, phân tích lại JD rồi xác nhận các yêu cầu.")
     return skills

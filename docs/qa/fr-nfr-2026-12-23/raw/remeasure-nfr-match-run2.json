@@ -1,0 +1,478 @@
+{
+ "measured_at": "2026-12-23T08:41:31.188014+00:00",
+ "repositories": 49,
+ "states": [
+  "NOT_INDEXED",
+  "SUCCEEDED"
+ ],
+ "run": {
+  "n": 49,
+  "min_ms": 324.4,
+  "median_ms": 905.7,
+  "p95_ms": 3041.3,
+  "max_ms": 3252.3
+ },
+ "submit_to_result": {
+  "n": 49,
+  "min_ms": 487.0,
+  "median_ms": 1094.5,
+  "p95_ms": 3392.9,
+  "max_ms": 3808.9
+ },
+ "over_3s": 3,
+ "results_page": {
+  "n": 20,
+  "min_ms": 66.3,
+  "median_ms": 108.9,
+  "p95_ms": 313.0,
+  "max_ms": 351.7
+ },
+ "rows": [
+  {
+   "job": "java",
+   "candidate": "JAVA_25",
+   "run": "b5e6fd6f-77c6-496d-81a7-0638c1899c63",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 3808.9,
+   "run_ms": 3041.3
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_24",
+   "run": "9bec18b0-5f84-4b1e-965c-d5ca63077b90",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 950.0,
+   "run_ms": 708.1
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_23",
+   "run": "819aaff6-98b5-406a-ab07-a0932141e354",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1363.8,
+   "run_ms": 1110.1
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_22",
+   "run": "34faa301-dcc8-4c3d-b65f-d8a4d2539b73",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1764.2,
+   "run_ms": 1454.9
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_21",
+   "run": "62e28203-53de-440d-a35b-5885f93f328c",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 2295.4,
+   "run_ms": 1993.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_20",
+   "run": "886f97c9-246a-48c3-8fd2-ec0b89fe3b34",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1176.6,
+   "run_ms": 942.8
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_19",
+   "run": "c1aea44d-51ba-4179-b941-8c6b859da6d3",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1015.3,
+   "run_ms": 676.4
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_18",
+   "run": "dec20726-eceb-4770-a6b4-3763521cc2ba",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1028.1,
+   "run_ms": 713.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_17",
+   "run": "cbc748b3-9c40-4826-b29c-57854ed996c8",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1347.4,
+   "run_ms": 1096.5
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_16",
+   "run": "6f61c5dd-d74a-4be5-b826-3e561abc04d2",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 3392.9,
+   "run_ms": 3156.4
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_15",
+   "run": "12bdadc4-de42-4ad3-a984-1d5cedc2d49b",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 2549.9,
+   "run_ms": 2277.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_14",
+   "run": "c91deef0-6bcd-4b71-90d2-b0f6ffc28bec",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 2847.4,
+   "run_ms": 2560.9
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_13",
+   "run": "60d90231-186f-40ee-9b38-6f3f1cb94369",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1406.1,
+   "run_ms": 965.2
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_12",
+   "run": "dae75be4-b39f-451a-8712-a052139fa222",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1503.5,
+   "run_ms": 1093.9
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_11",
+   "run": "b23e4a97-71f0-4bda-a78f-77502bd415b0",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 2048.5,
+   "run_ms": 1748.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_10",
+   "run": "7a946410-04e8-4c5d-b326-702c8f256324",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1660.4,
+   "run_ms": 1323.8
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_09",
+   "run": "929b9fc8-d488-48f8-9e2d-8dd6fff6a56d",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1520.5,
+   "run_ms": 1036.8
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_08",
+   "run": "06e14dc7-9080-4afb-817e-6f7e578a49f3",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 3719.8,
+   "run_ms": 3252.3
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_07",
+   "run": "473fba5b-c81d-454c-8632-738955e96657",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 2648.0,
+   "run_ms": 2435.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_06",
+   "run": "7e566674-9ed2-4aeb-8e7b-237f0b7dfa10",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1058.2,
+   "run_ms": 909.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_05",
+   "run": "2a28bbaf-ca79-4ab4-9d84-eeb943ef8948",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1283.5,
+   "run_ms": 927.5
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_04",
+   "run": "39608931-db14-4222-8439-de7ee3c16cab",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1027.4,
+   "run_ms": 668.5
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_03",
+   "run": "1e3cef91-570b-4bef-ac22-02571ba696bd",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1147.1,
+   "run_ms": 883.1
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_02",
+   "run": "e3e85acf-3c93-4836-a473-55dcfee464d8",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1784.2,
+   "run_ms": 1681.0
+  },
+  {
+   "job": "java",
+   "candidate": "JAVA_01",
+   "run": "a8e1ae30-406a-4d52-9111-5c7001df47ad",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1377.8,
+   "run_ms": 1217.6
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_25",
+   "run": "1f3acbd6-b2bb-4b1c-9b1e-c8c9657273af",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1093.9,
+   "run_ms": 802.4
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_24",
+   "run": "af9f8ff8-f941-4508-99a3-5e15749adc87",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 557.5,
+   "run_ms": 400.4
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_23",
+   "run": "2c2a8db3-398c-42f7-85fc-fab501841ab1",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 860.5,
+   "run_ms": 615.2
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_22",
+   "run": "498c94d7-e734-49fc-8456-cd9c4f75216a",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 887.3,
+   "run_ms": 574.3
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_21",
+   "run": "7cd4dbdb-5de4-433e-89b0-51245c3fa8f7",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 653.4,
+   "run_ms": 324.4
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_20",
+   "run": "ba686e9c-b188-4625-a7b8-a612a65169af",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 691.3,
+   "run_ms": 359.3
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_19",
+   "status": "NOT_INDEXED"
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_18",
+   "run": "71e0df19-0a97-44fc-92fe-aa5db06a71d7",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 2698.0,
+   "run_ms": 2408.7
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_17",
+   "run": "457f28f9-5041-400a-b710-a1448bd794e0",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1104.6,
+   "run_ms": 786.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_16",
+   "run": "7c3b7ed4-32b0-4668-9509-bea6d42cb0d2",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1051.4,
+   "run_ms": 943.3
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_15",
+   "run": "62c8fdca-49b8-4160-8781-14fc79fd7ca9",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 702.4,
+   "run_ms": 374.3
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_14",
+   "run": "070b4daf-02ab-4187-a11c-4370aecbfb3f",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 745.5,
+   "run_ms": 479.1
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_13",
+   "run": "c904f675-72ba-47b5-95bb-f085ba9d2974",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1094.5,
+   "run_ms": 905.7
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_12",
+   "run": "5236869f-34c4-4414-aa6d-6a6f30240ca2",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 671.9,
+   "run_ms": 554.4
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_11",
+   "run": "4e00fb86-a1b0-4316-9c38-e1ae007109a0",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1176.0,
+   "run_ms": 965.4
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_10",
+   "run": "375f250e-e519-49b4-b4cc-17feb99b94e7",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 797.5,
+   "run_ms": 459.5
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_09",
+   "run": "8c75ed38-c559-4c07-bc5c-b06f24ed0678",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 1290.0,
+   "run_ms": 1014.4
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_08",
+   "run": "380aa0cd-a63d-47f1-9e9d-5468a49d0abd",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 942.5,
+   "run_ms": 610.7
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_07",
+   "run": "da322897-b3b9-4eb7-a4ec-582ec88ade60",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 606.8,
+   "run_ms": 482.7
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_06",
+   "run": "e1306c94-705b-426b-91e7-d7e1ffb4b4cb",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 740.0,
+   "run_ms": 509.6
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_05",
+   "run": "8ccff1d9-9790-4f13-bc19-7c26fdbba6c6",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 819.0,
+   "run_ms": 643.0
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_04",
+   "run": "bda4b25c-1df8-4e33-bd44-d3a23e9c5b84",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 676.4,
+   "run_ms": 535.4
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_03",
+   "run": "c465f7a2-583e-4c2f-b25a-bc4b3a9b27b1",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 613.7,
+   "run_ms": 458.8
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_02",
+   "run": "041eed09-405f-4a92-af93-d8e2f81edef8",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 758.3,
+   "run_ms": 545.9
+  },
+  {
+   "job": "react",
+   "candidate": "REACT_01",
+   "run": "7a1e7747-7a57-4854-bae8-ffcc2a7beae7",
+   "status": "SUCCEEDED",
+   "reused": false,
+   "submit_to_result_ms": 487.0,
+   "run_ms": 326.6
+  }
+ ]
+}

@@ -62,7 +62,15 @@ def template_tags(text):
 
 
 _PY_ROUTE = re.compile(r"@\w+(?:\.\w+)*\.(?:get|post|put|delete|patch|api_route|route)\s*\(")
-_JS_ROUTE = re.compile(r"\b(?:app|router|routes|server|fastify)\s*\.\s*(?:get|post|put|patch|delete|route)\s*\(")
+_JS_VERB = r"\s*\.\s*(?:get|post|put|patch|delete|route)\s*\("
+_JS_ROUTE = re.compile(r"\b(?:(?:app|\w*[rR]outer|routes|server|fastify)|(?:express\s*\.\s*)?Router\s*\(\s*\))" + _JS_VERB)
+
+
+def express_handler(code):
+    """A health check that returns a constant is a route, but it shows little about building an API."""
+    if len(re.findall(_JS_VERB, code)) >= 2 or re.search(r"\breq(?:uest)?\s*\.|\bawait\b", code):
+        return True
+    return not re.search(r"=>|\bfunction\b", code)
 
 
 def http_roles(path, lang, code, imports, *, spring_endpoint=False):
@@ -90,7 +98,9 @@ def http_roles(path, lang, code, imports, *, spring_endpoint=False):
         if (re.search(r'''["'](?:express|koa-router|@koa/router|fastify|hono)["']''', imports) and _JS_ROUTE.search(code)
                 or re.search(r"(?:^|/)app/(?:.+/)?route\.[jt]s$", path) and re.search(
                     r"\bexport\s+(?:(?:async\s+)?function|const)\s+(?:GET|POST|PUT|PATCH|DELETE)\b", code
-                )):
+                )
+                or re.search(r"(?:^|/)pages/api/.+\.[jt]sx?$", path) and re.search(
+                    r"\bres(?:ponse)?\s*(?:\.\s*status\s*\([^()]*\)\s*)?\.\s*(?:json|send|end|redirect)\s*\(", code)):
             roles.add("rest_server")
         if (re.search(r"\b(?:window\.)?fetch\s*\(", code)
                 and (re.search(r"\.\s*json\s*\(|\bJSON\.stringify\s*\(", code)

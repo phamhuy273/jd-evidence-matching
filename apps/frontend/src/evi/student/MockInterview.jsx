@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Evi3DStage } from "../shared/Evi3DStage.jsx";
+import { EviThinking } from "../shared/EviThinking.jsx";
 import { EvidenceViewer } from "../shared/EvidenceViewer.jsx";
 import { getStudentSource } from "../../api/evi.js";
 import "./mockInterview.css";
@@ -172,15 +173,22 @@ export function MockInterview({ session, card, voice, live, busy, offline, error
     setPhase(next);
   }
   return <section className="mock-room" aria-label="Phỏng vấn liên tục cùng Evi">
-    <header><strong>Evi <span> / Thi thử</span></strong><time>{clock}</time>
+    <header><strong>Evi <span>Thi thử</span></strong><time>{clock}</time>
       <button type="button" disabled={busy} onClick={() => { stop(); onManual(); }}>Nhập chữ</button>
     </header>
     <main>
-      <div className="mock-stage">
+      <div className="room-evi">
+      <div className="mock-stage" data-state={pose}>
         <Evi3DStage size={330} state={pose} audioLevel={voice.audioLevel}/>
       </div>
       <div className="mock-status" role="status">{phase === "listen" && voice.voiceState !== "LISTENING"
         ? phases.open[1] : count && phase === "review" ? "Tự gửi sau " + count + " giây" : caption}</div>
+      {["wait","read","starting"].includes(phase) && <EviThinking {...(phase === "wait" ? {} : { note: "Bạn chưa cần nói. Evi sẽ báo khi đến lượt." })}/>}
+      {!consent && <div className="mock-meter" aria-hidden="true">
+          {Array.from({length: 19}, (_, i) => <i key={i} style={{height: 4 + voice.audioLevel * (35 - Math.abs(i-9)*2) * (i%2 ? .55 : 1)}}/>)}
+        </div>}
+      </div>
+      <div className="room-side">
       {consent ? <div className="mock-consent">
         <h2>Phỏng vấn bằng giọng nói</h2>
         <p>Mình sẽ hỏi về mã nguồn của bạn và nhận xét vào cuối buổi. Sau mỗi câu hỏi, hãy chờ tín hiệu “Đến lượt bạn nói”.</p>
@@ -190,9 +198,6 @@ export function MockInterview({ session, card, voice, live, busy, offline, error
       </div> : <>
         <small>{card.skillName}</small>
         <h2>{card.question}</h2>
-        <div className="mock-meter" aria-hidden="true">
-          {Array.from({length: 19}, (_, i) => <i key={i} style={{height: 4 + voice.audioLevel * (35 - Math.abs(i-9)*2) * (i%2 ? .55 : 1)}}/>)}
-        </div>
         {paused && draft ? <textarea aria-label="Sửa câu trả lời" value={voice.draftTranscript}
           onChange={e => voice.setDraftTranscript(e.target.value)}/> :
           <p className="mock-transcript">{draft || [live.finalText,live.interim].join(" ")}</p>}
@@ -209,8 +214,9 @@ export function MockInterview({ session, card, voice, live, busy, offline, error
           <button type="button" aria-expanded={source} onClick={() => setSource(!source)}>{source ? "Ẩn mã nguồn" : "Mã nguồn"}</button>
         </div>
       </>}
-      {(issue || voice.voiceError || error) && <p role="alert">{issue || voice.voiceError || error}</p>}
       {source && <EvidenceViewer sessionId={session.sessionId} sourceKeys={Array.from(new Set([...(card.sourceKeys || []), ...(session?.cards || []).flatMap(c => c?.sourceKeys || [])].filter(Boolean)))} preferredSourceKey={card.sourceKeys?.[0] || null} fetchSource={getStudentSource} emptyText="Phiên này chưa có đoạn mã nguồn nào được lập chỉ mục để hiển thị."/>}
+      </div>
+      {(issue || voice.voiceError || error) && <p role="alert">{issue || voice.voiceError || error}</p>}
     </main>
     <footer>
       {voice.micConsented && <button onClick={() => { pause(); setStarted(false); setAccepted(false); voice.revokeConsent(); setPhase("consent"); }}>Thu hồi quyền micro</button>}
