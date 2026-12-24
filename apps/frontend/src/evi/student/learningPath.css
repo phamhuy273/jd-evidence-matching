@@ -26,3 +26,13 @@
 .learning-path [data-level="understood"] { color: var(--success-text); }
 .learning-path [data-level="misconception"] { color: var(--danger-text); }
 .learning-topic { display: grid; justify-items: start; gap: 6px; padding: 10px 0 14px; }
+.learning-path .learning-skill { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.learning-path .learning-skill strong { flex: 1; }
+.learning-path .learning-skill::before { content: "›"; color: var(--text-muted); font-size: 1.2rem; transition: transform .15s; }
+.learning-path details[open] > .learning-skill::before { transform: rotate(90deg); }
+.learning-path .learning-skill::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { .learning-path .learning-skill::before { transition: none; } }
+.learning-path .evi-muted { color: var(--text-muted); }
+.learning-path summary h4 { display: inline; }
+.learning-known details { padding-top: 0; }
+.learning-known > summary { margin-bottom: 6px; }

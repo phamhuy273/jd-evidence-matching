@@ -1,9 +1,9 @@
 .practice-report {
   width: min(100%, 980px);
-  margin: clamp(16px,4vw,48px) auto 60px;
+  margin: 0 auto 40px;
   display: grid;
   grid-template-columns: minmax(0,1fr);
-  gap: 18px;
+  gap: 14px;
   color: var(--text-primary);
   overflow-wrap: anywhere;
 }
@@ -27,85 +27,94 @@
 .practice-report .report-delete:hover, .report-confirm .report-delete { color: var(--danger-text); }
 .report-intro {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 30%;
+  grid-template-columns: 88px minmax(0,1fr) auto;
   align-items: center;
-  padding: clamp(24px,4.5vw,54px);
+  gap: 20px;
+  padding: 20px 24px;
   background: var(--evi-soft);
   border: 1px solid var(--evi-border);
   border-radius: 12px;
-  overflow: hidden;
 }
-.report-message { position: relative; z-index: 1; }
-.practice-report .report-kicker { color: var(--evi-text); font-size: 1rem; font-weight: 600; }
-.practice-report .report-message h2 {
-  display: block;
-  margin: 14px 0;
-  font-size: clamp(1.8rem,3.4vw,2.7rem);
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
-.report-message p, .report-confirm p { max-width: 52ch; color: var(--text-muted); line-height: 1.7; }
+.report-art { width: 88px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--surface); }
+.report-message { display: grid; gap: 8px; }
+.practice-report .report-message h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.report-message p { margin: 0; max-width: 60ch; color: var(--text-secondary); line-height: 1.6; }
+.report-confirm p { max-width: 52ch; color: var(--text-muted); line-height: 1.7; }
+.report-counts { flex-wrap: wrap; }
 .report-restart {
-  margin-top: 24px;
-  padding: 13px 21px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
   border: none;
   border-radius: 8px;
   background: var(--evi);
   color: white;
   font: inherit;
   font-weight: 600;
-  font-size: .95rem;
   cursor: pointer;
 }
 .report-restart:hover { background: var(--evi-hover); }
-.report-art {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
+.report-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+.report-tabs button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.report-art img {
-  width: min(88%, 222px);
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 5px solid var(--surface);
-}
-.practice-report h3 { font-size: 1.15rem; margin: 12px 0 0; }
-.report-counts { flex-wrap: wrap; }
-.report-counts b { font-variant-numeric: tabular-nums; }
-.practice-report [data-level] {
-  padding: 5px 11px;
-  border-radius: 10px;
-  font-size: .92rem;
+.report-tabs button:hover { color: var(--text-primary); }
+.report-tabs button[aria-selected="true"] { color: var(--evi-text); border-color: var(--evi); }
+.report-panel { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+.report-panel[hidden] { display: none; }
+
+.review-badge {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: .9rem;
   font-weight: 600;
   color: var(--text-secondary);
   background: var(--background-muted);
 }
-.practice-report [data-level="Đã hiểu"] { color: var(--success-text); background: var(--success-soft); }
-.practice-report [data-level="Cần hiểu thêm"] { color: var(--partial-text); background: var(--partial-soft); }
-.practice-report [data-level="Đang hiểu sai"] { color: var(--danger-text); background: var(--danger-tint); }
-.practice-report .evi-summary-items { grid-template-columns: minmax(0,1fr); gap: 14px; }
-.practice-report .evi-summary-item, .report-history {
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  padding: clamp(16px,3vw,26px);
-  background: var(--surface);
-  gap: 12px;
-  font-size: .96rem;
-  line-height: 1.6;
+.review-badge[data-tone="good"], [data-tone="good"] > summary .review-badge { color: var(--success-text); background: var(--success-soft); }
+.review-badge[data-tone="gap"], [data-tone="gap"] > summary .review-badge { color: var(--partial-text); background: var(--partial-soft); }
+.review-badge[data-tone="wrong"], [data-tone="wrong"] > summary .review-badge { color: var(--danger-text); background: var(--danger-tint); }
+.review-card, .report-history, .report-notes { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); line-height: 1.6; }
+.practice-report summary { cursor: pointer; }
+.review-card > summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 18px; list-style: none; }
+.review-card > summary::-webkit-details-marker { display: none; }
+.review-card > summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0;
+  border: solid var(--text-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
-.practice-report .evi-summary-item-head { font-size: 1.1rem; color: inherit; align-items: center; flex-wrap: wrap; }
-.practice-report .report-task {
-  background: var(--surface-blue);
-  padding: 12px 16px;
-  border-radius: 10px;
-}
-.report-task strong, .report-history strong { display: block; color: var(--link); font-size: .87rem; }
-.practice-report summary { cursor: pointer; font-weight: 600; }
-.practice-report blockquote, .report-history p { margin: 12px 0 0; padding-left: 16px; border-left: 3px solid var(--border); }
+.review-card[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.review-name { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.review-name small { color: var(--text-muted); font-size: .9rem; }
+.review-body { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; padding: 2px 18px 16px; }
+.review-body p { margin: 0; max-width: 78ch; }
+.practice-report .review-practice { max-width: none; padding: 10px 14px; border-radius: 8px; background: var(--surface-blue); }
+.review-answer > summary { color: var(--link); font-weight: 600; }
+.review-answer > p { margin-top: 8px; }
+.practice-report blockquote { margin: 8px 0 0; padding-left: 14px; border-left: 3px solid var(--border); }
+.review-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: .92rem; }
+.practice-report .evi-muted { color: var(--text-muted); }
+.report-notes { padding: 12px 18px; }
+.report-notes ul { margin: 10px 0 0; padding-left: 20px; }
+.report-history { display: grid; gap: 12px; padding: 18px; }
+.report-history p { margin: 0; width: fit-content; max-width: min(100%, 68ch); padding: 10px 14px; border-radius: 10px; background: var(--evi-soft); }
+.report-history p[data-role="student"] { justify-self: end; background: var(--background-muted); }
+.report-history strong { display: block; font-size: .87rem; color: var(--text-muted); }
 .report-dialog {
   width: min(920px,94vw);
   margin: auto;
@@ -121,10 +130,13 @@
 .report-confirm { max-width: 420px; }
 .report-confirm p { margin: 14px 0 24px; }
 @media (max-width: 670px) {
-  .report-intro { grid-template-columns: minmax(0,1fr); text-align: center; }
-  .report-art { grid-row: 1; width: 128px; margin: 0 auto 22px; }
-  .report-counts, .report-restart { justify-content: center; }
-  .report-restart { width: 100%; }
-  .report-nav button { font-size: .82rem; padding: 0; }
-  .report-message p { margin-inline: auto; }
+  .report-intro { grid-template-columns: 60px minmax(0,1fr); gap: 14px; padding: 16px; }
+  .report-art { width: 60px; align-self: start; }
+  .report-restart { grid-column: 1 / -1; }
+  .report-tabs button { flex: 1; padding: 8px 6px; }
+  .review-card > summary { flex-wrap: wrap; padding: 12px 14px; }
+  .review-name { flex-basis: calc(100% - 40px); order: -1; }
+  .review-card > summary .review-badge { order: 1; }
+  .review-card > summary::after { order: 0; }
+  .review-body { padding: 0 14px 14px; }
 }

@@ -5,7 +5,7 @@ import "./learningPath.css";
 const day = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
 const levels = { UNDERSTOOD: "understood", PARTIAL: "partial", MISCONCEPTION: "misconception" };
 
-export function LearningPathView({ path, busy, error, onToggle, onNote, onPractice }) {
+export function LearningPathView({ path, compact, busy, error, onToggle, onNote, onPractice }) {
   if (!path) return error ? <p className="evi-muted" role="status">{error}</p> : null;
   const { enabled, next = [], skills = [], untried = [], excluded = [] } = path;
   return (
@@ -29,10 +29,10 @@ export function LearningPathView({ path, busy, error, onToggle, onNote, onPracti
         </ol>
         <p className="evi-muted">Mỗi buổi còn có thêm kỹ năng mới, ưu tiên phần có trong mã của bạn.</p>
       </>}
-      {enabled && skills.length > 0 && <>
-        <h4>Evi đã ghi nhận</h4>
+      {enabled && skills.length > 0 && <details className="learning-known" open={!compact}>
+        <summary><h4>Evi đã ghi nhận ({skills.length} kỹ năng)</h4></summary>
         {skills.map((skill) => <details key={skill.skillName}>
-          <summary><strong>{skill.skillName}</strong> <span data-level={levels[skill.topics[0]?.level]}>{skill.topics[0]?.label}</span></summary>
+          <summary className="learning-skill"><strong>{skill.skillName}</strong> <span data-level={levels[skill.topics[0]?.level]}>{skill.topics[0]?.label}</span></summary>
           {skill.topics.map((topic) => <div className="learning-topic" key={topic.sessionId + topic.conceptId}>
             <p><strong>{topic.title || "Nhận xét chung"}</strong> <span data-level={levels[topic.level]}>{topic.label}</span></p>
             {topic.note && <p>{topic.note}</p>}
@@ -44,7 +44,7 @@ export function LearningPathView({ path, busy, error, onToggle, onNote, onPracti
           {onPractice && <button type="button" className="btn-ghost btn-xs" disabled={busy}
             onClick={() => onPractice(skill.skillName)}>Chỉ luyện {skill.skillName}</button>}
         </details>)}
-      </>}
+      </details>}
       {enabled && untried.length > 0 && <p className="evi-muted">Chưa luyện: {untried.join(", ")}.</p>}
       {excluded.length > 0 && <details>
         <summary>Nhận xét bạn đã loại ({excluded.length})</summary>
@@ -58,7 +58,7 @@ export function LearningPathView({ path, busy, error, onToggle, onNote, onPracti
   );
 }
 
-export function LearningPath({ applicationId, onPractice }) {
+export function LearningPath({ applicationId, compact = false, onPractice }) {
   const [path, setPath] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -81,7 +81,7 @@ export function LearningPath({ applicationId, onPractice }) {
       setBusy(false);
     }
   }
-  return <LearningPathView path={path} busy={busy} error={error} onPractice={onPractice}
+  return <LearningPathView path={path} compact={compact} busy={busy} error={error} onPractice={onPractice}
     onToggle={(enabled) => change(() => setLearningEnabled(enabled))}
     onNote={(note, excluded) => change(() => setLearningNote(note, excluded))} />;
 }

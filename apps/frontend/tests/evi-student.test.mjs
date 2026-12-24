@@ -28,7 +28,7 @@ test("Learning history shows dated previous assessment and verified transfer in 
     {items:[{skill_name:"Java",status_label:"Đã hiểu",...progress}]}
   ]) {
     const html = renderToStaticMarkup(createElement(PracticeSummary,{summary,events:[]}));
-    assert.match(html,/Lần đánh giá gần nhất/);
+    assert.match(html,/Lần trước \(/);
     assert.match(html,/08\/12\/2026/);
     assert.match(html,/Đã vận dụng trên ví dụ khác/);
     assert.match(html,/14 ngày/);

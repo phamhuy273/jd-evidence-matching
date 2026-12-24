@@ -16,6 +16,12 @@ const sessionStatusLabels = {
   FAILED: "Gặp lỗi",
 };
 
+function startedAt(iso) {
+  const at = new Date(iso);
+  const two = (n) => String(n).padStart(2, "0");
+  return `${two(at.getDate())}/${two(at.getMonth() + 1)} lúc ${two(at.getHours())}:${two(at.getMinutes())}`;
+}
+
 export function PracticeSetup({
   application,
   initialSkillKey = null,
@@ -32,6 +38,7 @@ export function PracticeSetup({
   const [allowPartial, setAllowPartial] = useState(false);
   const [focusSkillKey, setFocusSkillKey] = useState(initialSkillKey || null);
   const [recentSessions, setRecentSessions] = useState([]);
+  const [showAll, setShowAll] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -84,6 +91,7 @@ export function PracticeSetup({
       </div>
 
       <div className="evi-setup-grid">
+        <div className="evi-setup-side">
         <form className="panel evi-setup-card" onSubmit={handleStart}>
           <header className="evi-setup-head">
             <h2 id="evi-sv-setup-title">Phỏng vấn thử với Evi</h2>
@@ -179,32 +187,33 @@ export function PracticeSetup({
             </button>
           </div>
         </form>
+        <LearningPath compact applicationId={application?.applicationId} onPractice={setFocusSkillKey} />
+        </div>
 
-        <div className="evi-setup-side">
-        <LearningPath applicationId={application?.applicationId} onPractice={setFocusSkillKey} />
         <aside className="panel evi-recent-card">
           <h3>Phiên luyện gần đây</h3>
           {recentSessions.length === 0 ? (
             <p className="evi-muted">Chưa có phiên luyện nào cho đơn ứng tuyển này.</p>
           ) : (
             <ul className="evi-recent-list">
-              {recentSessions.map((item) => (
+              {(showAll ? recentSessions : recentSessions.slice(0, 5)).map((item) => (
                 <li key={item.sessionId} className="evi-recent-item">
                   <div>
                     <span className="evi-recent-status">{sessionStatusLabels[item.status] || item.status}</span>
                     <div className="evi-recent-meta">
-                      {item.durationMinutes} phút · {item.language === "en" ? "English" : "Tiếng Việt"}
+                      {item.createdAt && `${startedAt(item.createdAt)} · `}{item.durationMinutes} phút{item.language === "en" ? " · English" : ""}
                     </div>
                   </div>
                   <button type="button" className="btn-ghost btn-xs" onClick={() => onSessionReady(item.sessionId)}>
-                    Mở lại
+                    {item.status === "COMPLETED" ? "Xem tổng kết" : "Mở lại"}
                   </button>
                 </li>
               ))}
             </ul>
           )}
+          {!showAll && recentSessions.length > 5 && <button type="button" className="btn-ghost btn-xs"
+            onClick={() => setShowAll(true)}>Xem thêm {recentSessions.length - 5} phiên</button>}
         </aside>
-        </div>
       </div>
     </section>
   );

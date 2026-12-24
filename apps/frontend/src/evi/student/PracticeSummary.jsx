@@ -4,40 +4,31 @@ import evi from "../../assets/evi/evi-hero.webp";
 import { EvidenceViewer } from "../shared/EvidenceViewer.jsx";
 import { ToolTimeline } from "../shared/ToolTimeline.jsx";
 import "./practiceSummary.css";
-import { ConceptReview } from "./ConceptReview.jsx";
+import { ReviewCard, toReviews } from "./ReviewCard.jsx";
 import { LearningPath } from "./LearningPath.jsx";
 
-function LearningProgress({ item }) {
-  const date = item.previous_date?.split("-").reverse().join("/");
-  return <>
-    {item.previous_status && <p className="evi-muted">
-      Lần đánh giá gần nhất{date && " · " + date} · {item.previous_status}
-    </p>}
-    {item.transferred && <p className="report-task">Đã vận dụng trên ví dụ khác</p>}
-    {item.review_in_days && <p className="evi-muted">
-      {item.needsIndependentRetry ? "Thử lại độc lập" : "Gợi ý ôn lại"} sau {item.review_in_days} ngày
-    </p>}
-  </>;
-}
+const tabNames = { reviews: "Nhận xét", path: "Lộ trình", replay: "Xem lại buổi" };
 
 export function PracticeSummary({ summary, sessionId, applicationId, events, error, busy, onSelectSource: externalSelect, onRestart, onDelete, onBack }) {
-  const concepts = Array.isArray(summary?.concepts) ? summary.concepts : [];
-  const nextPractice = Array.isArray(summary?.next_practice) ? summary.next_practice : [];
-  const items = Array.isArray(summary?.items) ? summary.items : [];
+  const reviews = toReviews(summary || {});
   const unverifiedNotes = Array.isArray(summary?.unverified_notes) ? summary.unverified_notes : [];
-
-  const groupedBySkill = concepts.reduce((acc, c) => {
-    const skill = c.skillName || "Kỹ năng";
-    if (!acc[skill]) acc[skill] = [];
-    acc[skill].push(c);
-    return acc;
-  }, {});
-  const skillNames = Object.keys(groupedBySkill);
-
   const dialogue = summary?.dialogue || [];
-  const hasReview = concepts.length > 0 || items.length > 0;
-  const noAnswers = !hasReview && !nextPractice.length && !dialogue.some(line => line.role === "student")
+  const hasReview = reviews.length > 0;
+  const noAnswers = !hasReview && !dialogue.some(line => line.role === "student")
     && /chưa có dữ liệu trả lời|chưa gửi câu trả lời/i.test([summary?.headline, ...unverifiedNotes].join(" "));
+  const replay = dialogue.length > 0 || (hasReview && events?.length > 0);
+  const tabs = ["reviews", applicationId && "path", replay && "replay"].filter(Boolean);
+  const [tab, setTab] = useState("reviews");
+  const counts = Object.entries(reviews.reduce((all, r) => ({ ...all, [r.label]: [r.tone, (all[r.label]?.[1] || 0) + 1] }), {}));
+  const firstGaps = reviews.filter((r) => ["wrong", "gap"].includes(r.tone)).slice(0, 2);
+  function moveTab(event) {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+    setTab(next);
+    document.getElementById(`report-tab-${next}`)?.focus();
+  }
   const [source, setSource] = useState(null);
   const viewer = useRef(null);
   const confirm = useRef(null);
@@ -60,126 +51,45 @@ export function PracticeSummary({ summary, sessionId, applicationId, events, err
       </div>
       {error && <p className="field-error" role="alert">{error}</p>}
       <div className="report-intro">
+        <img className="report-art" src={evi} alt="" />
         <div className="report-message">
-          <p className="report-kicker">Phỏng vấn thử đã kết thúc</p>
-          <h2 id="evi-sv-summary-title">{noAnswers ? "Chưa ghi nhận câu trả lời" :
-            summary?.headline || "Tổng kết phỏng vấn"}</h2>
+          <h2 id="evi-sv-summary-title">{noAnswers ? "Chưa ghi nhận câu trả lời" : "Tổng kết buổi luyện"}</h2>
           {noAnswers ? <p>Evi cần ít nhất một câu trả lời để nhận xét. Ở buổi tiếp theo, hãy trả lời bằng giọng nói hoặc nhập chữ trước khi kết thúc.</p>
-            : !hasReview && !nextPractice.length && <p>Hiện chưa có nhận xét theo kỹ năng cho phiên này.</p>}
-          {items.length > 0 && !concepts.length && <div className="report-counts">
-            {Object.entries(items.reduce((counts, item) => {
-              const label = item.status_label || "Chưa đủ dữ liệu";
-              counts[label] = (counts[label] || 0) + 1;
-              return counts;
-            }, Object.create(null))).map(([label, count]) =>
-              <span key={label} data-level={label}><b>{count}</b> {label}</span>)}
+            : summary?.headline && !/^Tổng kết phỏng vấn cùng Evi$/.test(summary.headline) && <p>{summary.headline}</p>}
+          {!noAnswers && !hasReview && <p>Hiện chưa có nhận xét theo kỹ năng cho phiên này.</p>}
+          {counts.length > 0 && <div className="report-counts">
+            {counts.map(([label, [tone, count]]) => <span key={label} className="review-badge" data-tone={tone}>{count} {label}</span>)}
           </div>}
-          <button type="button" className="report-restart" disabled={busy} onClick={() => onRestart?.(null)}>
-            Luyện lại (phiên mới)
-          </button>
         </div>
-        <div className="report-art" aria-hidden="true"><img src={evi} alt="" /></div>
+        <button type="button" className="report-restart" disabled={busy} onClick={() => onRestart?.(null)}>
+          Luyện lại (phiên mới)
+        </button>
       </div>
-      {hasReview && <h3>Nhận xét theo kỹ năng</h3>}
-      {concepts.length > 0 ? (
-        <div className="evi-summary-groups">
-          {skillNames.map((skill) => (
-            <div key={skill} className="evi-summary-skill-group">
-              <h4 className="evi-summary-skill-title">{skill}</h4>
-              <div className="evi-concept-list">
-                {groupedBySkill[skill].map((concept) => (
-                  <div key={concept.conceptId}>
-                    <ConceptReview
-                      concept={concept}
-                      showJourney
-                      onSelectSource={onSelectSource}
-                    />
-                    <LearningProgress item={concept} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : items.length > 0 ? (
-        <div className="evi-summary-items">
-          {items.map((item, idx) => (
-            <article key={idx} className="evi-summary-item">
-              <div className="evi-summary-item-head">
-                <strong>{item.skill_name}</strong>
-                <span data-level={item.status_label}>{item.status_label}</span>
-              </div>
-              <LearningProgress item={item} />
-              {item.takeaway && <p>{item.takeaway}</p>}
-              {item.next_step && <p className="report-task"><strong>Gợi ý luyện tập</strong> {item.next_step}</p>}
-              {item.quotes?.length > 0 && <details>
-                <summary>Câu trả lời của bạn</summary>
-                {item.quotes.map((quote,i) => <blockquote key={i}>{quote}</blockquote>)}
-              </details>}
-              {Array.isArray(item.source_keys) && item.source_keys.length > 0 && (
-                <div className="evi-tool-sources">
-                  {item.source_keys.map((sk) => (
-                    <button
-                      key={sk}
-                      type="button"
-                      className="evi-source-chip"
-                      onClick={() => onSelectSource && onSelectSource(sk)}
-                    >
-                      Xem mã
-                    </button>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      ) : null}
 
-      {nextPractice.length > 0 && (
-        <div className="evi-next-practice-box">
-          <strong>Nên luyện tiếp ({nextPractice.length} ý ưu tiên)</strong>
-          <div className="evi-next-practice-grid">
-            {nextPractice.map((np) => (
-              <div key={np.skillKey + "/" + np.conceptId} className="evi-next-practice-item">
-                <div>
-                  <strong>{np.title}</strong>
-                  <span className="evi-muted"> · {np.displayLabel}</span>
-                  {np.prompt && <p className="evi-next-prompt">{np.prompt}</p>}
-                </div>
-                {np.skillKey && onRestart && (
-                  <button
-                    type="button"
-                    className="btn-ghost btn-xs"
-                    disabled={busy}
-                    onClick={() => onRestart({ skillKey: np.skillKey, title: np.title })}
-                  >
-                    Luyện lại ý này
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      {tabs.length > 1 && <div className="report-tabs" role="tablist" aria-label="Nội dung tổng kết" onKeyDown={moveTab}>
+        {tabs.map((id) => <button key={id} id={`report-tab-${id}`} type="button" role="tab" aria-selected={tab === id}
+          aria-controls={`report-panel-${id}`} tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}>
+          {tabNames[id]}{id === "reviews" && hasReview ? ` (${reviews.length})` : ""}</button>)}
+      </div>}
 
-      {applicationId && <LearningPath applicationId={applicationId} />}
-
-      {!noAnswers && unverifiedNotes.length > 0 && (
-        <div className="evi-alert evi-alert--info">
-          <strong>Lưu ý khi xem kết quả</strong>
-          <ul>
-            {unverifiedNotes.map((note, idx) => (
-              <li key={idx}>{note}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {dialogue.length > 0 && <details className="report-history">
-        <summary>Xem lại hội thoại</summary>
-        {dialogue.map((line,i) => <p key={i}><strong>{line.role==="student"?"Bạn":"Evi"}</strong> {line.text}</p>)}
-      </details>}
-      {hasReview && events?.length > 0 && <ToolTimeline events={events} onSelectSource={onSelectSource} />}
+      <div id="report-panel-reviews" className="report-panel" hidden={tab !== "reviews"}
+        {...(tabs.length > 1 && { role: "tabpanel", "aria-labelledby": "report-tab-reviews" })}>
+        {reviews.map((review) => <ReviewCard key={review.key} review={review} busy={busy}
+          open={firstGaps.includes(review) || reviews.length === 1} onSelectSource={onSelectSource} onRetry={onRestart} />)}
+        {!noAnswers && unverifiedNotes.length > 0 && <details className="report-notes">
+          <summary>Lưu ý khi xem kết quả ({unverifiedNotes.length})</summary>
+          <ul>{unverifiedNotes.map((note, idx) => <li key={idx}>{note}</li>)}</ul>
+        </details>}
+      </div>
+      {applicationId && <div id="report-panel-path" className="report-panel" role="tabpanel" aria-labelledby="report-tab-path" hidden={tab !== "path"}>
+        <LearningPath applicationId={applicationId} />
+      </div>}
+      {replay && <div id="report-panel-replay" className="report-panel" role="tabpanel" aria-labelledby="report-tab-replay" hidden={tab !== "replay"}>
+        {dialogue.length > 0 && <div className="report-history">
+          {dialogue.map((line, i) => <p key={i} data-role={line.role}><strong>{line.role === "student" ? "Bạn" : "Evi"}</strong> {line.text}</p>)}
+        </div>}
+        {hasReview && events?.length > 0 && <ToolTimeline events={events} onSelectSource={onSelectSource} />}
+      </div>}
       <dialog ref={viewer} className="report-dialog" aria-label="Mã nguồn đối chiếu" onClose={() => setSource(null)}>
         <button type="button" className="btn-ghost" onClick={() => viewer.current.close()}>Đóng ×</button>
         {source && <EvidenceViewer sessionId={sessionId} sourceKeys={[source]} fetchSource={getStudentSource} />}
