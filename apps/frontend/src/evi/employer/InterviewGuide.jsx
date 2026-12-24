@@ -263,7 +263,7 @@ export function InterviewGuide({ evaluationId, sessionId, initialCapabilities = 
             variant="room"
             audioLevel={voice.audioLevel}
           />
-          {session && (
+          {session && session.status !== "PARTIAL" && (
             <span className="evi-status-pill" data-status={session.status}>
               {sessionStatusText[session.status] || session.status}
             </span>
@@ -287,9 +287,14 @@ export function InterviewGuide({ evaluationId, sessionId, initialCapabilities = 
               </button>
             )
           )}
-          <button type="button" className="btn-ghost btn-xs evi-btn-danger" disabled={actionBusy} onClick={handleDelete}>
-            Xóa phiên
-          </button>
+          <details className="evi-more">
+            <summary className="btn-ghost btn-xs">Khác</summary>
+            <div>
+              <button type="button" className="btn-ghost btn-xs evi-btn-danger" disabled={actionBusy} onClick={handleDelete}>
+                Xóa phiên
+              </button>
+            </div>
+          </details>
         </div>
       </header>
 

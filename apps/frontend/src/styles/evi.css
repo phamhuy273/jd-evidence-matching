@@ -1675,3 +1675,14 @@
   .evi-skill-check-main { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
   .evi-skill-check-meta { margin: 0; }
 }
+
+/* The guide's outline is navigation: the full question is right below it. */
+@media (min-width: 1121px) and (max-width: 1500px) {
+  .evi-hr-grid > .evi-outline-col { padding: 14px 20px; }
+  .evi-hr-grid > .evi-outline-col .evi-outline-list { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .evi-hr-grid > .evi-outline-col .evi-outline-preview { display: none; }
+}
+@media (max-width: 700px) {
+  .evi-topbar-actions { gap: 6px; }
+  .evi-topbar-actions .btn-xs { padding-inline: 8px; }
+}
