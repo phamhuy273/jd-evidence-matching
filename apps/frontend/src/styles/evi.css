@@ -1638,3 +1638,40 @@
   .evi-setup-shell .evi-topbar .evi-avatar { flex-direction: row; text-align: left; }
   .evi-topbar-actions > button { flex: 1 1 auto; }
 }
+
+/* One line per skill: the exception, not the rule, gets a badge. */
+.evi-skill-check { padding-block: 9px; }
+.evi-skill-check-meta { font-size: 0.9rem; }
+.evi-skill-proof { color: var(--success-text); }
+.evi-skill-proof::before { content: "·"; margin-right: 8px; color: var(--text-muted); }
+
+.evi-more { position: relative; }
+.evi-more > summary { list-style: none; cursor: pointer; }
+.evi-more > summary::-webkit-details-marker { display: none; }
+.evi-more > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  display: grid;
+  gap: 6px;
+  min-width: 150px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(15 27 66 / 14%);
+}
+.practice-host .practice-speaker { white-space: nowrap; }
+@media (max-width: 700px) {
+  .evi-practice-shell .evi-topbar { padding: 10px 12px; gap: 8px; }
+  .evi-practice-shell .evi-topbar-actions { width: 100%; }
+  .practice-auto-read { grid-column: 2; margin: 0; white-space: nowrap; }
+  .practice-host .evi-3d-wrap { grid-row: span 2; }
+  .evi-practice-shell .evi-topbar .evi-avatar { display: none; }
+  .evi-practice-shell .evi-topbar-left { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 700px) {
+  .evi-skill-check-main { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
+  .evi-skill-check-meta { margin: 0; }
+}

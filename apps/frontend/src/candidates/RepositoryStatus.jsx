@@ -7,6 +7,11 @@ function initials(name) {
   return ((parts[0]?.[0] || "") + (parts[parts.length - 1]?.[0] || "")).toUpperCase() || "UV";
 }
 
+/** Finished repositories need no attention, so they stay one line until someone opens them. */
+function RepoFold({ folded, count, children }) {
+  return folded ? <details className="repo-fold"><summary>{count} kho sẵn sàng</summary>{children}</details> : children;
+}
+
 export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, onRetry, refresh, jobId, revision }) {
   const [selected, setSelected] = useState([]);
   const [filter, setFilter] = useState("");
@@ -41,6 +46,7 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
       const incomplete = candidate.repositories.some((repo) => repo.status === "FAILED");
       const evaluateDisabled = busy || !canEvaluate || hasInFlight || !hasCompleted || withdrawn || running(candidate);
       const doneCount = candidate.repositories.filter((r) => r.status === "COMPLETED").length;
+      const allReady = doneCount > 0 && doneCount === candidate.repositories.length;
       const ratio = candidate.repositories.length ? Math.round((doneCount / candidate.repositories.length) * 100) : 0;
 
       return (
@@ -60,25 +66,25 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
                 </div>
               </div>
             </div>
-            <button
+            {!withdrawn && <button
               type="button"
               className="btn-evaluate"
               disabled={evaluateDisabled}
               onClick={() => { if (!incomplete || window.confirm("Chỉ đối sánh " + doneCount + "/" + candidate.repositories.length + " kho? Kết quả thiếu kho sẽ không được xếp hạng.")) onEvaluate(candidate, null, incomplete); }}
             >
               {incomplete && hasCompleted && !hasInFlight ? "Đối sánh một phần" : candidate.run?.status === "SUCCEEDED" ? "Mở kết quả" : "Đối sánh"}<span className="sr-only"> {candidate.name}</span>
-            </button>
+            </button>}
           </div>
 
-          <ApplicationActions candidate={candidate} refresh={refresh}/>
-          {!withdrawn && <div className="repo-progress-strip" aria-label={`Tiến độ kho: ${doneCount}/${candidate.repositories.length}`}>
+          {!withdrawn && <ApplicationActions candidate={candidate} refresh={refresh}/>}
+          {!withdrawn && !allReady && <div className="repo-progress-strip" aria-label={`Tiến độ kho: ${doneCount}/${candidate.repositories.length}`}>
             <div className="repo-progress-track">
               <span className={"repo-progress-fill" + (hasInFlight ? " is-active" : "")} style={{ width: `${ratio}%` }} />
             </div>
             <span className="repo-progress-label">{doneCount}/{candidate.repositories.length} kho sẵn sàng</span>
           </div>}
 
-          <ul className="repo-status-list">
+          {candidate.repositories.length > 0 && <RepoFold folded={allReady} count={doneCount}><ul className="repo-status-list">
             {candidate.repositories.map((repo) => (
               <li className="repo-row" key={repo.id}>
                 <div className="repo-row-main">
@@ -102,7 +108,7 @@ export function RepositoryStatus({ candidates, canEvaluate, busy, onEvaluate, on
                 {repo.error && <p className="field-error repo-error">{repo.error}</p>}
               </li>
             ))}
-          </ul>
+          </ul></RepoFold>}
         </article>
       );
     })}</div>}

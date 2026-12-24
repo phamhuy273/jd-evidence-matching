@@ -23,6 +23,8 @@ function initials(name) {
   return ((parts[0]?.[0] || "") + (parts[parts.length - 1]?.[0] || "")).toUpperCase() || "UV";
 }
 
+const levelNames = { INTERN: "Intern", FRESHER: "Fresher" };
+
 export function OverviewDashboard({
   catalog,
   catalogState = { status: "ready" },
@@ -39,6 +41,7 @@ export function OverviewDashboard({
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [filterStatus, setFilterStatus] = useState("ALL");
+  const [showAll, setShowAll] = useState(false);
 
   const known = catalogState.status === "ready";
   const readyRepos = candidates.reduce(
@@ -54,6 +57,8 @@ export function OverviewDashboard({
     const matchesQuery = !query.trim() || item.title.toLowerCase().includes(query.trim().toLowerCase());
     return matchesStatus && matchesQuery;
   });
+
+  const visibleJobs = showAll ? filteredCatalog : filteredCatalog.slice(0, 8);
 
   async function openJob(item, targetTab = "jd") {
     if (busy) return;
@@ -96,7 +101,7 @@ export function OverviewDashboard({
             </span>
           </div>
           <dd>{known ? candidates.length : "–"}</dd>
-          <span className="kpi-foot">{!known ? "Chưa có dữ liệu" : totalRepos > 0 ? `${readyRepos}/${totalRepos} kho sẵn sàng` : "Chưa nạp hồ sơ"}</span>
+          <span className="kpi-foot">{!known ? "Chưa có dữ liệu" : totalRepos > 0 ? `${readyRepos}/${totalRepos} kho sẵn sàng` : candidates.length ? "Chưa có kho mã nguồn" : "Chưa nạp hồ sơ"}</span>
         </div>
 
         <div className="kpi-tile kpi-tile--lavender">
@@ -203,7 +208,7 @@ export function OverviewDashboard({
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredCatalog.map((item) => {
+                  {visibleJobs.map((item) => {
                     const isSelected = activeJob?.id === item.id;
                     const meta = statusBadgeMap[item.status] ?? { label: item.status || "Bản nháp", tone: "neutral" };
                     return (
@@ -218,7 +223,7 @@ export function OverviewDashboard({
                           <span className={"context-badge context-badge--" + meta.tone}>{meta.label}</span>
                         </td>
                         <td>
-                          <span className="table-level-pill">{item.level || "INTERN"}</span>
+                          <span className="table-level-pill">{levelNames[item.level] || item.level || "Intern"}</span>
                         </td>
                         <td className="col-right">
                           <div className="table-actions">
@@ -237,6 +242,8 @@ export function OverviewDashboard({
                   })}
                 </tbody>
               </table>
+              {filteredCatalog.length > 8 && <button type="button" className="btn-ghost btn-xs table-more" aria-expanded={showAll}
+                onClick={() => setShowAll(!showAll)}>{showAll ? "Thu gọn" : `Xem thêm ${filteredCatalog.length - 8} vị trí`}</button>}
             </div>
           )}
         </section>

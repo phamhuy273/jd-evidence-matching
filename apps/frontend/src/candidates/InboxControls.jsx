@@ -31,7 +31,7 @@ export function ApplicationActions({ candidate: c, refresh }) {
     <strong>{stages[c.status]}</strong>
     {next[c.status] && <>
       <button type="button" disabled={saving} className="btn-ghost btn-xs" onClick={() => submit(next[c.status])}>
-        Chuyển sang {stages[next[c.status]]}
+        <span className="stage-long">Chuyển sang</span><span className="stage-short" aria-hidden="true">→</span> {stages[next[c.status]]}
       </button>
       <button type="button" disabled={saving} className="btn-ghost btn-xs" onClick={() => submit("REJECTED")}>Từ chối</button>
     </>}

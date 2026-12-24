@@ -10,6 +10,7 @@ export function OpeningList({ onOpen }) {
   const [input, setInput] = useState(filters);
   const [query, setQuery] = useState(filters);
   const [page, setPage] = useState(0);
+  const [showAll, setShowAll] = useState(false);
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -17,6 +18,7 @@ export function OpeningList({ onOpen }) {
   useEffect(() => {
     let active = true;
     setItems(null);
+    setShowAll(false);
     setError("");
     api("openings?" + new URLSearchParams({ ...query, page })).then((list) => { if (active) setItems(list); })
       .catch((failure) => { if (active) setError(failure.message); });
@@ -53,15 +55,18 @@ export function OpeningList({ onOpen }) {
     {!items && !error && <WaitState title="Đang tải danh sách việc làm…" />}
     {items?.length === 0 && <div className="panel student-empty"><Icon name="search" size={30}/><h2>Chưa có tin phù hợp</h2>
       <p>{filtered ? "Hãy thử bớt một điều kiện tìm kiếm." : "Tin tuyển dụng mới sẽ xuất hiện ở đây."}</p></div>}
-    <div className="portal-grid">{items?.map((item) => <article className="panel portal-job" key={item.id}>
+    <div className="portal-grid">{(showAll ? items : items?.slice(0, 9))?.map((item) => <article className="panel portal-job" key={item.id}>
       <JobInfo item={item}/>
       <h3>{item.title}</h3>
-      <div className="portal-skills">{item.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+      <div className="portal-skills">{item.skills.slice(0, 5).map((skill) => <span key={skill}>{skill}</span>)}
+        {item.skills.length > 5 && <span title={item.skills.slice(5).join(", ")}>+{item.skills.length - 5}</span>}</div>
       <footer><Deadline date={item.deadline}/>
         <button className="btn-ghost" disabled={busy} onClick={() => open(item.id)}>Xem chi tiết</button>
       </footer>
     </article>)}</div>
-    {(page > 0 || items?.length === 20) && <nav className="portal-actions" aria-label="Phân trang việc làm">
+    {!showAll && items?.length > 9 && <button type="button" className="btn-ghost portal-more" onClick={() => setShowAll(true)}>
+      Xem thêm {items.length - 9} việc làm</button>}
+    {(showAll || !(items?.length > 9)) && (page > 0 || items?.length === 20) && <nav className="portal-actions" aria-label="Phân trang việc làm">
       <button className="btn-ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>Trang trước</button>
       <button className="btn-ghost" disabled={items?.length !== 20} onClick={() => setPage(page + 1)}>Trang sau</button>
     </nav>}

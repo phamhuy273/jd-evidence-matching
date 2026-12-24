@@ -139,7 +139,8 @@ export function PrepareInterview({ candidate, onSessionReady, onBack }) {
                       <strong>{name}</strong>
                       <span className="evi-skill-check-meta">
                         <span>{skill.importance === "MANDATORY" ? "Bắt buộc" : "Ưu tiên"}</span>
-                        <span className={`evi-level-badge evi-level-badge--${lvl.tone}`}>{lvl.text}</span>
+                        {skill.evidence_level === "intent_match" ? <span className="evi-skill-proof">Đủ bằng chứng</span>
+                          : <span className={`evi-level-badge evi-level-badge--${lvl.tone}`}>{lvl.text}</span>}
                       </span>
                     </span>
                   </label>

@@ -402,7 +402,7 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outlin
 .rank-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rank-num.is-top { font-size: 2.1rem; color: var(--link); }
 
-.rank-person { display: grid; gap: 7px; min-width: 150px; }
+.rank-person { display: grid; gap: 7px; min-width: 104px; }
 .rank-person .avatar-badge { display: none; }
 .rank-person-name { font-size: 1.08rem; font-weight: 600; }
 .mono-cell { font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -416,7 +416,7 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outlin
 .skill-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.9rem; color: var(--text-secondary); }
 .skill-legend > span { display: inline-flex; align-items: center; gap: 8px; }
 
-.rank-cov-cell { display: grid; gap: 8px; min-width: 128px; }
+.rank-cov-cell { display: grid; gap: 8px; min-width: 96px; }
 .rank-cov-val { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .rank-cov-track { height: 6px; border-radius: 3px; background: var(--background-muted); overflow: hidden; }
 .rank-cov-fill { display: block; height: 100%; background: var(--primary); }
@@ -429,7 +429,7 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outlin
 .evidence-counts dd { margin: 0; white-space: nowrap; }
 .evidence-counts strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .evidence-counts-action strong { color: var(--success-text); }
-.evidence-counts--ranking { display: grid; gap: 3px; width: 292px; max-width: 100%; font-size: 0.92rem; }
+.evidence-counts--ranking { display: grid; gap: 3px; width: 292px; font-size: 0.92rem; }
 .evidence-counts--ranking > div { display: flex; justify-content: space-between; gap: 14px; }
 .evidence-counts--ranking dt { white-space: nowrap; }
 .evidence-counts--ranking dd { white-space: nowrap; text-align: right; }
@@ -860,8 +860,13 @@ html[data-theme="dark"] .tech-icon--badge { background: rgb(255 255 255 / 9%); }
   .rank-table .rank-cell-score { justify-self: end; }
   .rank-cov-cell { min-width: 74px; }
   .rank-table :is(.rank-cell-proof, .rank-cell-open) { grid-column: 1 / -1; }
-  .rank-table .mono-cell { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -8px; font-size: 0.92rem; }
-  .rank-table .mono-cell::before { content: attr(data-label); color: var(--text-secondary); }
+  .rank-table tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rank-table .rank-cell-num { grid-column: 1; }
+  .rank-table .rank-cell-num + td { grid-column: 1 / span 2; grid-row: 1; padding-left: 52px; align-self: center; }
+  .rank-table .rank-cell-num { grid-row: 1; align-self: center; }
+  .rank-table .rank-cell-score { grid-column: 3; grid-row: 1; }
+  .rank-table .mono-cell { display: grid; font-weight: 600; }
+  .rank-table .mono-cell::before { content: attr(data-label); color: var(--text-secondary); font-size: 0.88rem; font-weight: 400; }
   .rank-table .rank-cell-open button { width: 100%; }
 }
 
@@ -921,4 +926,20 @@ html[data-theme="dark"] .tech-icon--badge { background: rgb(255 255 255 / 9%); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+.table-more { display: block; margin: 14px auto; }
+.repo-fold > summary { width: fit-content; min-height: 28px; cursor: pointer; font-size: 0.92rem; font-weight: 600; color: var(--success-text); }
+.repo-fold > ul { margin-top: 8px; }
+.stage-short { display: none; }
+@media (min-width: 701px) {
+  .candidate-queue-card > .repo-fold:not([open]) { grid-column: 2; align-self: center; }
+  .rank-open-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 700px) {
+  .candidate-queue-card { gap: 12px; padding-block: 16px; }
+  .candidate-stage { gap: 6px; }
+  .stage-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stage-short { display: inline; }
+  .evidence-counts--ranking { width: auto; }
 }

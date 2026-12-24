@@ -744,7 +744,7 @@ function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, se
               <th>Bắt buộc</th>
               <th>Ưu tiên</th>
               <th>Kho nguồn</th>
-              <th className="col-right">Chi tiết</th>
+              <th className="col-right"><span className="sr-only">Chi tiết</span></th>
             </tr>
           </thead>
           <tbody>
@@ -796,7 +796,7 @@ function RankingMasterList({ ranking, skillsCount, totalCandidates, jobTitle, se
                       className="btn-ghost btn-xs"
                       onClick={(e) => { e.stopPropagation(); onOpenCandidate(candidate.id ?? index); }}
                     >
-                      Xem chi tiết
+                      Xem<span className="rank-open-long"> chi tiết</span>
                     </button>
                   </td>
                 </tr>

@@ -327,12 +327,10 @@ export function PracticeRoom({
             variant="room"
             audioLevel={voice.audioLevel}
           />
-          <span className="evi-status-pill" data-status={session?.status}>
+          {session?.status !== "PARTIAL" && <span className="evi-status-pill" data-status={session?.status}>
             {sessionStatusText[session?.status] || session?.status}
-          </span>
-          <span className="evi-time-pill">
-            {archived ? "Phiên cũ" : "Phỏng vấn thử"}
-          </span>
+          </span>}
+          {archived && <span className="evi-time-pill">Phiên cũ</span>}
           {!isFinished && (
             <span className={"evi-timer-pill" + (isOvertime ? " is-overtime" : "")}>
               {formatCountdown(remainingSec)}
@@ -359,24 +357,19 @@ export function PracticeRoom({
               >
                 Hoàn tất & xem tổng kết
               </button>
-              <button
-                type="button"
-                className="btn-ghost btn-xs"
-                disabled={actionBusy}
-                onClick={handleCancel}
-              >
-                Dừng phiên
-              </button>
             </>
           )}
-          <button
-            type="button"
-            className="btn-ghost btn-xs evi-btn-danger"
-            disabled={actionBusy}
-            onClick={handleDelete}
-          >
-            Xóa phiên
-          </button>
+          <details className="evi-more">
+            <summary className="btn-ghost">Khác</summary>
+            <div>
+              {!isFinished && <button type="button" className="btn-ghost btn-xs" disabled={actionBusy} onClick={handleCancel}>
+                Dừng phiên
+              </button>}
+              <button type="button" className="btn-ghost btn-xs evi-btn-danger" disabled={actionBusy} onClick={handleDelete}>
+                Xóa phiên
+              </button>
+            </div>
+          </details>
         </div>
       </div>
 
